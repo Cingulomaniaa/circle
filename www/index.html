@@ -1,0 +1,3208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Circle — Jurnal Privat</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <style>
+    /* Tema Siang (Default) */
+    :root {
+      --circle-red: #E62E25;
+      --circle-red-dark: #C8231B;
+      --bg-outer: #2A2623;
+      --bg-app: #F4F2EE;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EAE6DF;
+      --bg-popover: #1F1D1B;
+      --bg-nav: #F7F5F2;
+      --border-soft: #E5E0D8;
+      --timeline-line: #DCD6CD;
+      --text-main: #23201E;
+      --text-sub: #756F68;
+      --text-muted: #9E978E;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --cover-overlay: linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0.2) 100%);
+      --cover-img: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80');
+      --radius-card: 16px;
+    }
+
+    /* Tema Sore (Golden Hour) */
+    body[data-theme="sore"] {
+      --circle-red: #D94E28;
+      --circle-red-dark: #B53B19;
+      --bg-outer: #2B1F1B;
+      --bg-app: #F9EFE6;
+      --bg-card: #FFF9F4;
+      --bg-subtle: #EFE0D3;
+      --bg-popover: #261B17;
+      --bg-nav: #F5E8DC;
+      --border-soft: #E6D3C3;
+      --timeline-line: #DFC8B4;
+      --text-main: #2F211B;
+      --text-sub: #7A5C4E;
+      --text-muted: #A48677;
+      --cover-overlay: linear-gradient(to top, rgba(48,22,12,0.75) 0%, rgba(180,83,9,0.18) 60%, rgba(0,0,0,0.2) 100%);
+      --cover-img: url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=80');
+    }
+
+    /* Tema Malam (Dark Mode) */
+    body[data-theme="malam"] {
+      --circle-red: #E6392E;
+      --circle-red-dark: #C22B21;
+      --bg-outer: #09090B;
+      --bg-app: #121110;
+      --bg-card: #1C1A18;
+      --bg-subtle: #282522;
+      --bg-popover: #24211E;
+      --bg-nav: #181615;
+      --border-soft: #2E2A27;
+      --timeline-line: #332F2B;
+      --text-main: #F3EFEA;
+      --text-sub: #A8A096;
+      --text-muted: #766F66;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --cover-overlay: linear-gradient(to top, rgba(18,17,16,0.92) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.4) 100%);
+      --cover-img: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80');
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.35s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-app);
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 50px rgba(0,0,0,0.45);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Top Header Merah Khas Path */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, var(--circle-red) 0%, var(--circle-red-dark) 100%);
+      color: #FFFFFF;
+      height: 54px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .top-icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #FFFFFF;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .top-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .brand-logo {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 2.05rem;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      user-select: none;
+    }
+
+    /* Search & Pill Date Filter Bar */
+    .search-filter-area {
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px 12px;
+      transition: background-color 0.35s ease;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 12px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input-wrap input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .date-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .date-pills-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .date-pill {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .date-pill.active {
+      background: var(--text-main);
+      color: var(--bg-app);
+      border-color: var(--text-main);
+    }
+
+    /* Cover Photo Banner */
+    .cover-section {
+      position: relative;
+      height: 175px;
+      background-image: var(--cover-overlay), var(--cover-img);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px 20px;
+      color: #FFFFFF;
+      transition: background-image 0.5s ease;
+    }
+
+    .cover-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-avatar-ring {
+      position: relative;
+    }
+
+    .cover-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      background: #FFF;
+    }
+
+    .timeline-anchor-dot {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--circle-red);
+      z-index: 5;
+    }
+
+    .cover-info h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .cover-info p {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      margin-top: 2px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* Tab Views */
+    .tab-view {
+      display: none;
+      flex: 1;
+      padding-bottom: 100px;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Timeline Feed & Reference Card Style */
+    .timeline-container {
+      position: relative;
+      padding: 16px 14px 20px 26px;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--timeline-line);
+    }
+
+    .feed-item {
+      position: relative;
+      margin-bottom: 18px;
+      animation: slideUp 0.28s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feed-avatar-badge {
+      position: absolute;
+      left: -18px;
+      top: -4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--circle-red);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-app);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .feed-avatar-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feed-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      overflow: visible;
+      position: relative;
+    }
+
+    .card-media-top {
+      position: relative;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      overflow: hidden;
+    }
+
+    .photo-card-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 13px 15px 11px;
+    }
+
+    .card-headline {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .card-headline strong {
+      font-weight: 700;
+    }
+
+    .card-subnote {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .btn-delete-moment {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .btn-delete-moment:hover {
+      color: var(--circle-red);
+    }
+
+    /* Footer Bar Kartu (Reaksi & Komentar) */
+    .card-action-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--border-soft);
+      padding: 9px 15px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .card-action-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .card-action-btn.right {
+      justify-content: flex-end;
+    }
+
+    .card-action-btn:hover {
+      color: var(--text-main);
+    }
+
+    /* Popover Reaksi & Komentar */
+    .path-popover {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 44px;
+      background: var(--bg-popover);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      z-index: 25;
+      display: none;
+    }
+
+    .path-popover.open {
+      display: block;
+      animation: popScale 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popScale {
+      from { opacity: 0; transform: scale(0.92) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .emoji-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .emoji-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.55rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .emoji-btn:hover {
+      transform: scale(1.22);
+    }
+
+    .emoji-more-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .emoji-more-btn:hover {
+      background: var(--circle-red);
+    }
+
+    /* Drawer Pilihan Emoji Lengkap (Mobile Emoji Keyboard Style) */
+    .emoji-drawer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      max-height: 165px;
+      overflow-y: auto;
+    }
+
+    .emoji-drawer.open {
+      display: block;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .emoji-grid button {
+      background: rgba(255,255,255,0.06);
+      border: none;
+      border-radius: 8px;
+      font-size: 1.35rem;
+      padding: 5px 0;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s;
+    }
+
+    .emoji-grid button:hover {
+      background: rgba(255,255,255,0.18);
+      transform: scale(1.15);
+    }
+
+    .custom-emoji-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .custom-emoji-input-row input {
+      flex: 1;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .custom-emoji-input-row button {
+      background: var(--circle-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Bar Emoji Cepat di Form Cerita/Catatan */
+    .composer-emoji-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .composer-emoji-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .composer-emoji-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s;
+    }
+
+    .composer-emoji-chip:hover {
+      transform: scale(1.12);
+    }
+
+    .seen-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+      font-size: 0.72rem;
+      color: #B8B2AA;
+    }
+
+    .seen-avatars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .seen-avatars img {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .popover-comment-box {
+      margin-top: 10px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .popover-comment-box input {
+      flex: 1;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    .popover-comment-box button {
+      background: var(--circle-red);
+      color: #FFF;
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Sport, Game & Music Widgets inside Card */
+    .sport-box {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      padding: 14px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sport-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .game-box {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      padding: 14px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .music-player-box {
+      background: var(--bg-subtle);
+      padding: 13px 14px;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .vinyl-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--circle-red);
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(230, 46, 37, 0.3);
+    }
+
+    .equalizer-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+      margin-left: auto;
+    }
+
+    .equalizer-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--circle-red);
+      border-radius: 2px;
+    }
+
+    .music-player-box.playing .equalizer-bars span {
+      animation: eqBounce 0.6s infinite alternate;
+    }
+
+    .music-player-box.playing .equalizer-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .music-player-box.playing .equalizer-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .music-player-box.playing .equalizer-bars span:nth-child(4) { animation-delay: 0.1s; }
+
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 16px; }
+    }
+
+    /* New Music Card Layout (Reference Style) */
+    .music-inner-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .music-inner-card:hover {
+      border-color: var(--circle-red);
+    }
+
+    .vinyl-disc {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: conic-gradient(from 45deg, #F59E0B, #EA580C, #DC2626, #F59E0B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      position: relative;
+    }
+
+    .vinyl-disc::after {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-card);
+    }
+
+    .music-inner-card.playing .vinyl-disc {
+      animation: spinVinyl 2.8s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .music-soundbar {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .music-soundbar span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--text-muted);
+      transition: background-color 0.2s;
+    }
+
+    .music-inner-card.playing .music-soundbar span {
+      background: var(--circle-red);
+      animation: eqBounce 0.55s infinite alternate;
+    }
+
+    .music-inner-card.playing .music-soundbar span:nth-child(2) { animation-delay: 0.12s; }
+    .music-inner-card.playing .music-soundbar span:nth-child(3) { animation-delay: 0.28s; }
+    .music-inner-card.playing .music-soundbar span:nth-child(4) { animation-delay: 0.08s; }
+    .music-inner-card.playing .music-soundbar span:nth-child(5) { animation-delay: 0.22s; }
+
+    /* Walkie-Talkie Voice & Interactive Waveform */
+    .voice-note-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voice-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--circle-red);
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .waveform-track {
+      flex: 1;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      position: relative;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .wf-bar {
+      flex: 1;
+      background: var(--text-muted);
+      border-radius: 2px;
+      min-height: 4px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .wf-bar.played {
+      background: var(--circle-red);
+    }
+
+    .wf-pin {
+      position: absolute;
+      top: -6px;
+      transform: translateX(-50%);
+      font-size: 0.85rem;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
+      animation: popScale 0.25s ease;
+    }
+
+    .wt-hold-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #F03A30 0%, var(--circle-red) 100%);
+      color: #FFFFFF;
+      border: 4px solid rgba(230, 46, 37, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      cursor: pointer;
+      margin: 12px auto;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .wt-hold-btn.recording {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 12px rgba(230, 46, 37, 0.22);
+    }
+
+    .mini-wt-btn {
+      background: var(--bg-subtle);
+      color: var(--circle-red);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0 9px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-wt-btn.recording {
+      background: var(--circle-red);
+      color: #FFFFFF;
+    }
+
+    .comments-list {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .comment-row {
+      margin-bottom: 3px;
+    }
+
+    .comment-row strong {
+      color: var(--text-main);
+    }
+
+    /* Bottom Navigation Bar (5 Slot) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 62px;
+      background: var(--bg-nav);
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 1fr 1fr 68px 1fr 1fr;
+      align-items: center;
+      z-index: 60;
+      padding: 0 4px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--circle-red);
+    }
+
+    .nav-tab svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .center-plus-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .path-plus-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #F03A30 0%, var(--circle-red) 100%);
+      color: #FFFFFF;
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 4px 14px rgba(230, 46, 37, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      font-weight: 400;
+      cursor: pointer;
+      transform: translateY(-6px);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 70;
+    }
+
+    .path-plus-btn.open {
+      transform: translateY(-6px) rotate(45deg);
+    }
+
+    /* Swipeable Rotary Arc Menu Overlay */
+    .arc-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 55;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .arc-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .arc-wheel-zone {
+      position: fixed;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 250px;
+      z-index: 58;
+      pointer-events: none;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .arc-wheel-zone.open {
+      pointer-events: auto;
+    }
+
+    .arc-swipe-hint {
+      position: absolute;
+      bottom: 162px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.16);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 99px;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .arc-wheel-zone.open .arc-swipe-hint {
+      opacity: 1;
+    }
+
+    .arc-item {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.4);
+      will-change: transform, opacity;
+    }
+
+    .arc-circle-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #23201E;
+      border: 1.5px solid rgba(255,255,255,0.14);
+      color: var(--circle-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .arc-item:hover .arc-circle-icon,
+    .arc-item:active .arc-circle-icon {
+      transform: scale(1.1);
+      border-color: var(--circle-red);
+    }
+
+    .arc-circle-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--circle-red);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .arc-item span {
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
+
+    /* Other Views & Modals */
+    .section-card {
+      background: var(--bg-card);
+      margin: 14px;
+      border-radius: var(--radius-card);
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .activity-row, .friend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .activity-row:last-child, .friend-row:last-child { border-bottom: none; }
+
+    .activity-row img, .friend-row img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .friend-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .btn-add-friend {
+      background: var(--circle-red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-add-friend:hover {
+      background: var(--circle-red-dark);
+    }
+
+    .btn-remove-friend {
+      margin-left: auto;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-remove-friend:hover {
+      color: var(--circle-red);
+      border-color: var(--circle-red);
+    }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px 14px;
+    }
+
+    .moments-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Photo Lightbox Constrained Inside App Shell with Blurred Backdrop */
+    .photo-lightbox {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      z-index: 100;
+      background: rgba(15, 13, 12, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      width: 100%;
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: zoomInPhoto 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes zoomInPhoto {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      max-height: 70vh;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      text-align: center;
+      margin-top: 12px;
+      padding: 0 8px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Bottom Sheet Composer & Add Friend Modal */
+    .modal-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 100%);
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 28px;
+      z-index: 95;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.45);
+      border-top: 1px solid var(--border-soft);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-sheet.open {
+      transform: translate(-50%, 0);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .close-sheet {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .select-chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .select-chip.selected {
+      background: rgba(230, 46, 37, 0.14);
+      border-color: var(--circle-red);
+      color: var(--circle-red);
+    }
+
+    .btn-primary-red {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--circle-red);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* Custom Calendar Dropdown & Blurred Backdrop (Reference Style) */
+    .cal-backdrop {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: rgba(12, 11, 10, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 85;
+      display: none;
+    }
+
+    .cal-backdrop.open {
+      display: block;
+    }
+
+    .cal-popover-panel {
+      position: fixed;
+      top: 138px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 432px;
+      z-index: 90;
+      display: none;
+      animation: popScale 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cal-popover-panel.open {
+      display: block;
+    }
+
+    .cal-sampai-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E5E0D8;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .cal-date-input-bar {
+      background: #231F1D;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #B8B2AA;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .cal-card-box {
+      width: 286px;
+      margin-left: 12px;
+      background: #333333;
+      color: #F3F4F6;
+      border-radius: 10px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .cal-month-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cal-arrows {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cal-nav-btn {
+      background: transparent;
+      border: none;
+      color: #D1D5DB;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .cal-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #E5E7EB;
+      margin-bottom: 8px;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day-cell {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: #F3F4F6;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-day-cell:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .cal-day-cell.other-month {
+      color: #9CA3AF;
+    }
+
+    .cal-day-cell.has-moment::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--circle-red);
+    }
+
+    .cal-day-cell.selected {
+      background: #93C5FD;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .cal-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 4px 6px 0;
+    }
+
+    .cal-text-action {
+      background: transparent;
+      border: none;
+      color: #93C5FD;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cal-text-action:hover {
+      text-decoration: underline;
+    }
+  
+    /* ===== Penyesuaian aplikasi native (Capacitor) ===== */
+    :root {
+      --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+      --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+      --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+    }
+    html, body { overscroll-behavior: none; }
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; touch-action: manipulation;
+    }
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
+    .app-shell { min-height: 100vh; min-height: 100dvh; }
+    .top-bar { height: calc(54px + var(--sat)); padding: var(--sat) calc(14px + var(--sar)) 0 calc(14px + var(--sal)); }
+    .bottom-nav { height: calc(62px + var(--sab)); padding: 0 calc(4px + var(--sar)) var(--sab) calc(4px + var(--sal)); }
+    .arc-wheel-zone { bottom: calc(62px + var(--sab)); }
+    .tab-view { padding-bottom: calc(100px + var(--sab)); }
+    .modal-sheet { padding-bottom: calc(28px + var(--sab)); }
+    .cal-popover-panel { top: calc(138px + var(--sat)); }
+    .photo-lightbox { padding: calc(18px + var(--sat)) 18px calc(18px + var(--sab)); }
+    .lightbox-close-btn { top: calc(16px + var(--sat)); }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Red Bar -->
+  <header class="top-bar">
+    <button class="top-icon-btn" id="themeCycleBtn" title="Ganti Mode Siang / Sore / Malam">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">Auto</span>
+    </button>
+    <div class="brand-logo">Circle</div>
+    <button class="top-icon-btn" onclick="switchTab('friends')" title="Lingkaran Teman">
+      <span>👥</span>
+      <span id="topFriendsCount">5</span>
+    </button>
+  </header>
+
+  <!-- TAB 1: TIMELINE -->
+  <section id="tab-timeline" class="tab-view active">
+    <div class="search-filter-area">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search Timeline" />
+      </div>
+      <div class="date-pills-row" id="timelineDatePills">
+        <button type="button" class="date-pill active" data-range="all">Semua</button>
+        <button type="button" class="date-pill" data-range="today">Hari ini</button>
+        <button type="button" class="date-pill" data-range="7d">7 hari</button>
+        <button type="button" class="date-pill" data-range="30d">30 hari</button>
+        <button type="button" class="date-pill" id="customDatePill" data-range="custom">Pilih tanggal</button>
+      </div>
+    </div>
+
+    <div class="cover-section">
+      <div class="cover-profile">
+        <div class="cover-avatar-ring">
+          <img class="cover-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Kamu" />
+          <span class="timeline-anchor-dot"></span>
+        </div>
+        <div class="cover-info">
+          <h2 id="greetingTitle">Selamat Sore, Kamu</h2>
+          <p id="weatherSubtitle">Surabaya • Lingkaran Privat</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-container" id="timelineFeed"></div>
+  </section>
+
+  <!-- TAB 2: AKTIVITAS -->
+  <section id="tab-activity" class="tab-view">
+    <div class="section-card">
+      <div class="section-title">Aktivitas Lingkaran</div>
+      <div id="activityList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TEMAN -->
+  <section id="tab-friends" class="tab-view">
+    <div class="section-card">
+      <div class="friend-header-bar">
+        <div class="section-title" id="friendsCountTitle" style="margin-bottom:0;">Teman Dekat (5 / 100 Maks)</div>
+        <button type="button" class="btn-add-friend" onclick="openAddFriendModal()">+ Tambah Teman</button>
+      </div>
+      <div id="friendsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: MOMENTS -->
+  <section id="tab-moments" class="tab-view">
+    <div class="section-card" style="padding-bottom: 12px;">
+      <div class="section-title">Arsip Moments</div>
+      <div class="date-pills-row" id="momentsDatePills">
+        <button type="button" class="date-pill active" data-mrange="all">Semua</button>
+        <button type="button" class="date-pill" data-mrange="today">Hari ini</button>
+        <button type="button" class="date-pill" data-mrange="7d">7 hari</button>
+        <button type="button" class="date-pill" data-mrange="30d">30 hari</button>
+      </div>
+    </div>
+    <div class="moments-grid" id="momentsGrid"></div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" data-target="timeline" onclick="switchTab('timeline')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+      <span>Timeline</span>
+    </button>
+    <button class="nav-tab" data-target="activity" onclick="switchTab('activity')">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Aktivitas</span>
+    </button>
+    <div class="center-plus-slot">
+      <button class="path-plus-btn" id="plusBtn" aria-label="Tambah Momen">+</button>
+    </div>
+    <button class="nav-tab" data-target="friends" onclick="switchTab('friends')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Teman</span>
+    </button>
+    <button class="nav-tab" data-target="moments" onclick="switchTab('moments')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 14.5l-2.6-2.4a1.8 1.8 0 0 1 2.6-2.5 1.8 1.8 0 0 1 2.6 2.5L12 14.5z"/></svg>
+      <span>Moments</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Swipeable Rotary Arc Overlay & Wheel -->
+<div class="arc-overlay" id="arcOverlay"></div>
+<div class="arc-wheel-zone" id="arcWheelZone">
+  <div class="arc-swipe-hint">↔ Geser melingkar untuk memilih</div>
+
+  <button type="button" class="arc-item" data-type="text">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="12" y2="17"/></svg>
+    </div>
+    <span>Cerita</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="photo">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </div>
+    <span>Foto</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="location">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <span>Lokasi</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="sleep">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </div>
+    <span>Tidur</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="sport">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <span>Olahraga</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="game">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg>
+    </div>
+    <span>Game</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="music">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </div>
+    <span>Musik</span>
+  </button>
+
+  <button type="button" class="arc-item" data-type="voice">
+    <div class="arc-circle-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </div>
+    <span>Suara</span>
+  </button>
+</div>
+<!-- Custom Calendar Picker Popover with Blur Backdrop -->
+<div class="cal-backdrop" id="calBackdrop"></div>
+<div class="cal-popover-panel" id="calendarModal" onclick="event.stopPropagation()">
+  <div class="cal-sampai-label">Sampai</div>
+  <div class="cal-date-input-bar">
+    <span id="calInputDisplay">mm/dd/yyyy</span>
+    <span>📅</span>
+  </div>
+  <div class="cal-card-box">
+    <div class="cal-header">
+      <div class="cal-month-title">
+        <span id="calMonthLabel">December 2026</span>
+        <span style="font-size:0.65rem; opacity:0.85;">▼</span>
+      </div>
+      <div class="cal-arrows">
+        <button type="button" class="cal-nav-btn" id="calPrevMonth" title="Bulan sebelumnya">↑</button>
+        <button type="button" class="cal-nav-btn" id="calNextMonth" title="Bulan berikutnya">↓</button>
+      </div>
+    </div>
+    <div class="cal-weekdays">
+      <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+    </div>
+    <div class="cal-days-grid" id="calDaysGrid"></div>
+    <div class="cal-footer-actions">
+      <button type="button" class="cal-text-action" id="calClearBtn">Clear</button>
+      <button type="button" class="cal-text-action" id="calTodayBtn">Today</button>
+    </div>
+  </div>
+</div>
+
+<!-- Moment Composer Modal -->
+<div class="modal-sheet" id="composerModal">
+  <div class="modal-top">
+    <h3 id="modalTitle">Bagikan Momen</h3>
+    <button type="button" class="close-sheet" id="closeModalBtn">✕</button>
+  </div>
+  <form id="momentForm">
+    <div id="formDynamicBody"></div>
+    <button type="submit" class="btn-primary-red">Bagikan ke Circle</button>
+  </form>
+</div>
+
+<!-- Add Friend Modal -->
+<div class="modal-sheet" id="addFriendModal">
+  <div class="modal-top">
+    <h3>➕ Tambah Teman ke Circle</h3>
+    <button type="button" class="close-sheet" id="closeAddFriendBtn">✕</button>
+  </div>
+  <form id="addFriendForm">
+    <div class="field-group">
+      <label>Nama Teman</label>
+      <input type="text" class="input-box" id="friendNameInput" placeholder="Misal: Nadya, Farhan, Gilang..." required />
+    </div>
+    <div class="field-group">
+      <label>Status / Bio Singkat</label>
+      <input type="text" class="input-box" id="friendStatusInput" placeholder="Misal: Teman kampus • Surabaya" />
+    </div>
+    <div class="field-group">
+      <label>Pilih Foto Profil</label>
+      <select class="input-box" id="friendAvatarSelect">
+        <option value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80">Avatar 1 (Potret Hangat)</option>
+        <option value="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80">Avatar 2 (Kasual Pria)</option>
+        <option value="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80">Avatar 3 (Kasual Wanita)</option>
+        <option value="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=150&q=80">Avatar 4 (Outdoor)</option>
+        <option value="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=150&q=80">Avatar 5 (Minimalis)</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary-red">Undang ke Lingkaran</button>
+  </form>
+</div>
+
+<!-- Fullscreen Blurred Photo Zoom Modal -->
+<div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
+  <button type="button" class="lightbox-close-btn" onclick="closePhotoLightbox()" aria-label="Tutup Foto">✕</button>
+  <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Zoom Foto" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script>
+  // 1. State & Data
+  const CURRENT_USER = 'u1';
+  const MAX_FRIENDS = 100;
+  const DEFAULT_USERS = {
+    u1: { id: 'u1', name: 'Kamu', initial: 'K', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80', status: 'Online • Surabaya' },
+    u2: { id: 'u2', name: 'Rani', initial: 'R', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80', status: 'Mendengarkan musik' },
+    u3: { id: 'u3', name: 'Bima', initial: 'B', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80', status: 'Di Lapangan Padel' },
+    u4: { id: 'u4', name: 'Tara', initial: 'T', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80', status: 'Baru bangun tidur' },
+    u5: { id: 'u5', name: 'Dimas', initial: 'D', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80', status: 'Mabar malam' }
+  };
+
+  let USERS = JSON.parse(localStorage.getItem('circle_users_v1')) || { ...DEFAULT_USERS };
+
+  function saveUsers() {
+    localStorage.setItem('circle_users_v1', JSON.stringify(USERS));
+    updateFriendsCounters();
+  }
+
+  function updateFriendsCounters() {
+    const total = Object.keys(USERS).length;
+    const topEl = document.getElementById('topFriendsCount');
+    const titleEl = document.getElementById('friendsCountTitle');
+    if (topEl) topEl.textContent = total;
+    if (titleEl) titleEl.textContent = `Teman Dekat (${total} / ${MAX_FRIENDS} Maks)`;
+  }
+
+  const SPORTS_OPTIONS = [
+    { id: 'Bersepeda', icon: '🚴' },
+    { id: 'Lari', icon: '🏃' },
+    { id: 'Padel', icon: '🎾' },
+    { id: 'Bulutangkis', icon: '🏸' },
+    { id: 'Gym', icon: '🏋️' },
+    { id: 'Renang', icon: '🏊' },
+    { id: 'Olahraga Lain', icon: '⚡' }
+  ];
+
+  const GAMES_OPTIONS = [
+    { id: 'Mobile Legends', icon: '⚔️' },
+    { id: 'Valorant', icon: '🎯' },
+    { id: 'EA FC / FIFA', icon: '⚽' },
+    { id: 'Genshin Impact', icon: '✨' },
+    { id: 'Catur Online', icon: '♟️' },
+    { id: 'Game Lain', icon: '🕹️' }
+  ];
+
+  const SONG_SNIPPETS = [
+    { id: 's1', title: 'Dreams', artist: 'Fleetwood Mac', duration: '0:15', notes: [349.23, 392.00, 440.00, 392.00, 349.23, 329.63, 349.23] },
+    { id: 's2', title: 'Secukupnya', artist: 'Hindia', duration: '0:15', notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 392.00] },
+    { id: 's3', title: 'Bertaut', artist: 'Nadin Amizah', duration: '0:15', notes: [220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66] },
+    { id: 's4', title: 'Monokrom', artist: 'Tulus', duration: '0:15', notes: [293.66, 369.99, 440.00, 493.88, 440.00, 369.99, 293.66] }
+  ];
+
+  const INITIAL_MOMENTS = [
+    {
+      id: 'm1',
+      userId: 'u2',
+      type: 'music',
+      timestamp: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
+      payload: { snippetId: 's1', title: 'Dreams', artist: 'Fleetwood Mac', note: 'Cocok buat hujan sore ini.' },
+      reactions: { '❤️': ['u1', 'u4'] },
+      comments: []
+    },
+    {
+      id: 'm_voice_1',
+      userId: 'u3',
+      type: 'voice',
+      timestamp: new Date(Date.now() - 1000 * 60 * 55).toISOString(),
+      payload: {
+        duration: 14,
+        peaks: [28, 52, 85, 64, 92, 48, 70, 95, 60, 40, 78, 88, 54, 35, 66, 90, 72, 50, 82, 44, 62, 30],
+        timeReactions: [{ pct: 34, emoji: '😂', userId: 'u1' }, { pct: 72, emoji: '❤️', userId: 'u2' }]
+      },
+      reactions: { '😊': ['u1'] },
+      comments: []
+    },
+    {
+      id: 'm2',
+      userId: 'u2',
+      type: 'photo',
+      timestamp: new Date(Date.now() - 1000 * 60 * 180).toISOString(),
+      payload: {
+        imageUrl: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
+        caption: 'Sore santai bareng teman-teman lingkaran kecil.'
+      },
+      reactions: { '😊': ['u1', 'u3'], '❤️': ['u2', 'u5'] },
+      comments: [{ userId: 'u3', text: 'Seru banget sore ini!' }]
+    },
+    {
+      id: 'm3',
+      userId: 'u3',
+      type: 'sport',
+      timestamp: new Date(Date.now() - 1000 * 60 * 240).toISOString(),
+      payload: { sportName: 'Padel', icon: '🎾', duration: '60 Menit', detail: '2 Set • Lapangan Selatan' },
+      reactions: { '❤️': ['u1', 'u2'] },
+      comments: []
+    },
+    {
+      id: 'm4',
+      userId: 'u5',
+      type: 'game',
+      timestamp: new Date(Date.now() - 1000 * 60 * 320).toISOString(),
+      payload: { gameName: 'Mobile Legends', icon: '⚔️', status: 'Ranked • Victory MVP', note: 'Push bintang sebelum tidur.' },
+      reactions: { '😉': ['u1', 'u3'] },
+      comments: []
+    }
+  ];
+
+  let state = JSON.parse(localStorage.getItem('circle_app_v5')) || { moments: INITIAL_MOMENTS };
+  let openPopoverId = null;
+  let expandedEmojiPopoverId = null;
+  let timelineDateRange = 'all';
+  let timelineCustomDateValue = '';
+  let momentsDateRange = 'all';
+  let calendarCursorDate = new Date();
+  let playingMomentId = null;
+  let playTimer = null;
+  let musicCountdownInterval = null;
+  let audioCtx = null;
+  let activeMomentType = 'text';
+  let selectedSleep = 'sleep';
+  let selectedSport = SPORTS_OPTIONS[0];
+  let selectedGame = GAMES_OPTIONS[0];
+
+  const MOBILE_EMOJIS = [
+    '😀','😂','🥹','😍','🥰','😎','🥳','🤩','🤔','😴',
+    '😭','😱','😤','🥺','🤗','🤭','🤫','🫡','🫠','🤤',
+    '❤️','🧡','💛','💚','💙','💜','🖤','🤍','💖','💔',
+    '🔥','✨','👏','🙌','🫶','👍','👎','✌️','🤞','🙏',
+    '🎉','🎶','☕','🍵','🍕','🍜','🏃','🎾','🎮','🌙'
+  ];
+
+  function saveState() {
+    localStorage.setItem('circle_app_v5', JSON.stringify(state));
+  }
+
+  // 2. Adaptive Day/Evening/Night Mode
+  const THEME_MODES = ['auto', 'siang', 'sore', 'malam'];
+  let currentThemeSetting = localStorage.getItem('circle_theme_mode') || 'auto';
+
+  function detectSystemTimePeriod() {
+    const hour = new Date().getHours();
+    if (hour >= 6 && hour < 15) return 'siang';
+    if (hour >= 15 && hour < 18) return 'sore';
+    return 'malam';
+  }
+
+  function applyTheme() {
+    const activePeriod = currentThemeSetting === 'auto' ? detectSystemTimePeriod() : currentThemeSetting;
+    document.body.setAttribute('data-theme', activePeriod);
+
+    const iconEl = document.getElementById('themeIcon');
+    const labelEl = document.getElementById('themeLabel');
+    const greetEl = document.getElementById('greetingTitle');
+
+    if (activePeriod === 'siang') {
+      iconEl.textContent = '☀️';
+      greetEl.textContent = 'Selamat Siang, Kamu';
+    } else if (activePeriod === 'sore') {
+      iconEl.textContent = '🌅';
+      greetEl.textContent = 'Selamat Sore, Kamu';
+    } else {
+      iconEl.textContent = '🌙';
+      greetEl.textContent = 'Selamat Malam, Kamu';
+    }
+
+    labelEl.textContent = currentThemeSetting === 'auto'
+      ? `Auto (${activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1)})`
+      : activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1);
+  }
+
+  document.getElementById('themeCycleBtn').addEventListener('click', () => {
+    const nextIdx = (THEME_MODES.indexOf(currentThemeSetting) + 1) % THEME_MODES.length;
+    currentThemeSetting = THEME_MODES[nextIdx];
+    localStorage.setItem('circle_theme_mode', currentThemeSetting);
+    applyTheme();
+  });
+
+  // 3. Global Interaction Handlers (Declared early so inline HTML handlers always work)
+  window.openPhotoLightbox = function(imgUrl, caption = '', e) {
+    if (e) e.stopPropagation();
+    const lb = document.getElementById('photoLightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCap = document.getElementById('lightboxCaption');
+    if (!lb || !lbImg) return;
+    lbImg.src = imgUrl;
+    lbCap.textContent = caption || '';
+    lbCap.style.display = caption ? 'block' : 'none';
+    lb.classList.add('open');
+  };
+
+  window.closePhotoLightbox = function() {
+    const lb = document.getElementById('photoLightbox');
+    if (lb) lb.classList.remove('open');
+  };
+
+  window.toggleReactionPopover = function(id, e) {
+    if (e) e.stopPropagation();
+    openPopoverId = openPopoverId === id ? null : id;
+    if (!openPopoverId) expandedEmojiPopoverId = null;
+    renderTimeline();
+  };
+
+  window.toggleFullEmojiDrawer = function(id, e) {
+    if (e) e.stopPropagation();
+    expandedEmojiPopoverId = expandedEmojiPopoverId === id ? null : id;
+    renderTimeline();
+  };
+
+  window.submitNativeEmojiReaction = function(momentId, e) {
+    if (e) e.stopPropagation();
+    const input = document.getElementById(`native-emoji-${momentId}`);
+    if (!input) return;
+    const raw = input.value.trim();
+    if (!raw) return;
+    // Ambil karakter emoji pertama dari keyboard HP
+    const firstEmoji = Array.from(new Intl.Segmenter().segment(raw))[0]?.segment || raw;
+    window.reactMoment(momentId, firstEmoji, e);
+  };
+
+  window.insertEmojiToInput = function(targetId, emoji) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const start = el.selectionStart || el.value.length;
+    const end = el.selectionEnd || el.value.length;
+    el.value = el.value.slice(0, start) + emoji + el.value.slice(end);
+    el.focus();
+    el.setSelectionRange(start + emoji.length, start + emoji.length);
+  };
+
+  window.reactMoment = function(momentId, emoji, e) {
+    if (e) e.stopPropagation();
+    const m = state.moments.find(item => item.id === momentId);
+    if (!m) return;
+    if (!m.reactions[emoji]) m.reactions[emoji] = [];
+    const idx = m.reactions[emoji].indexOf(CURRENT_USER);
+    if (idx > -1) m.reactions[emoji].splice(idx, 1);
+    else m.reactions[emoji].push(CURRENT_USER);
+    openPopoverId = null;
+    expandedEmojiPopoverId = null;
+    document.querySelectorAll('.path-popover.open').forEach(el => el.classList.remove('open'));
+    saveState();
+    renderTimeline();
+  };
+
+  window.addComment = function(momentId, e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const input = document.getElementById(`comment-input-${momentId}`);
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    const m = state.moments.find(item => item.id === momentId);
+    if (!m) return;
+    if (!m.comments) m.comments = [];
+    m.comments.push({ userId: CURRENT_USER, text });
+    openPopoverId = null;
+    expandedEmojiPopoverId = null;
+    document.querySelectorAll('.path-popover.open').forEach(el => el.classList.remove('open'));
+    saveState();
+    renderTimeline();
+  };
+
+  window.deleteMoment = function(momentId, e) {
+    if (e) e.stopPropagation();
+    state.moments = state.moments.filter(m => m.id !== momentId);
+    saveState();
+    renderTimeline();
+    renderMomentsGrid();
+  };
+
+  // Walkie-Talkie Recording & Interactive Waveform Engine
+  let wtMediaRecorder = null;
+  let wtChunks = [];
+  let wtTimer = null;
+  let wtSeconds = 0;
+  let wtDraftAudio = null;
+  let activeVoicePlayback = { id: null, interval: null, audioEl: null };
+
+  function generateWaveformPeaks(count = 22) {
+    return Array.from({ length: count }, () => Math.floor(24 + Math.random() * 72));
+  }
+
+  window.startWalkieTalkie = async function(targetMomentId = null) {
+    if (wtTimer) return;
+    wtSeconds = 0;
+    wtChunks = [];
+    wtDraftAudio = null;
+
+    const statusEl = document.getElementById('wtStatusLabel');
+    const holdBtn = document.getElementById('wtHoldBtn');
+    if (holdBtn) holdBtn.classList.add('recording');
+    if (statusEl) statusEl.textContent = '🔴 Merekam... 00:00 / 00:30';
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      wtMediaRecorder = new MediaRecorder(stream);
+      wtMediaRecorder.ondataavailable = e => { if (e.data.size > 0) wtChunks.push(e.data); };
+      wtMediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(wtChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const finalDur = Math.max(2, wtSeconds);
+          const payload = {
+            audioDataUrl: reader.result,
+            duration: finalDur,
+            peaks: generateWaveformPeaks(),
+            timeReactions: []
+          };
+          if (targetMomentId) {
+            appendVoiceReply(targetMomentId, payload);
+          } else {
+            wtDraftAudio = payload;
+            if (statusEl) statusEl.textContent = `✅ Suara siap (${finalDur} detik)`;
+          }
+        };
+        reader.readAsDataURL(blob);
+      };
+      wtMediaRecorder.start();
+    } catch (err) {
+      // Fallback simulasi walkie-talkie jika izin mikrofon dibatasi browser
+      wtMediaRecorder = null;
+    }
+
+    wtTimer = setInterval(() => {
+      wtSeconds++;
+      if (statusEl) statusEl.textContent = `🔴 Merekam... 00:${String(wtSeconds).padStart(2, '0')} / 00:30`;
+      if (wtSeconds >= 30) {
+        window.stopWalkieTalkie(targetMomentId);
+      }
+    }, 1000);
+  };
+
+  window.stopWalkieTalkie = function(targetMomentId = null) {
+    if (!wtTimer) return;
+    clearInterval(wtTimer);
+    wtTimer = null;
+    const holdBtn = document.getElementById('wtHoldBtn');
+    const statusEl = document.getElementById('wtStatusLabel');
+    if (holdBtn) holdBtn.classList.remove('recording');
+
+    if (wtMediaRecorder && wtMediaRecorder.state !== 'inactive') {
+      wtMediaRecorder.stop();
+    } else {
+      const finalDur = Math.max(2, wtSeconds);
+      const payload = {
+        audioDataUrl: null,
+        duration: finalDur,
+        peaks: generateWaveformPeaks(),
+        timeReactions: []
+      };
+      if (targetMomentId) {
+        appendVoiceReply(targetMomentId, payload);
+      } else {
+        wtDraftAudio = payload;
+        if (statusEl) statusEl.textContent = `✅ Suara siap (${finalDur} detik)`;
+      }
+    }
+  };
+
+  function appendVoiceReply(momentId, voicePayload) {
+    const m = state.moments.find(item => item.id === momentId);
+    if (!m) return;
+    if (!m.comments) m.comments = [];
+    m.comments.push({
+      id: 'vc_' + Date.now(),
+      userId: CURRENT_USER,
+      isVoice: true,
+      voice: voicePayload
+    });
+    openPopoverId = null;
+    saveState();
+    renderTimeline();
+  }
+
+  window.toggleVoicePlay = function(voiceId, momentId, replyIndex = -1, e) {
+    if (e) e.stopPropagation();
+    if (activeVoicePlayback.interval) clearInterval(activeVoicePlayback.interval);
+    if (activeVoicePlayback.audioEl) {
+      activeVoicePlayback.audioEl.pause();
+      activeVoicePlayback.audioEl = null;
+    }
+
+    const wasPlaying = activeVoicePlayback.id === voiceId;
+    document.querySelectorAll('.wf-bar').forEach(b => b.classList.remove('played'));
+    document.querySelectorAll('.voice-play-btn').forEach(btn => btn.textContent = '▶');
+    activeVoicePlayback.id = null;
+
+    if (wasPlaying) return;
+
+    const m = state.moments.find(item => item.id === momentId);
+    if (!m) return;
+    const voiceObj = replyIndex >= 0 ? m.comments[replyIndex]?.voice : m.payload;
+    if (!voiceObj) return;
+
+    activeVoicePlayback.id = voiceId;
+    const playBtn = document.getElementById(`vplay-${voiceId}`);
+    if (playBtn) playBtn.textContent = '❚❚';
+
+    if (voiceObj.audioDataUrl) {
+      const audio = new Audio(voiceObj.audioDataUrl);
+      activeVoicePlayback.audioEl = audio;
+      audio.play().catch(() => {});
+    }
+
+    const totalBars = voiceObj.peaks.length;
+    const stepMs = (voiceObj.duration * 1000) / totalBars;
+    let currentBar = 0;
+
+    activeVoicePlayback.interval = setInterval(() => {
+      const barEl = document.getElementById(`wf-${voiceId}-${currentBar}`);
+      if (barEl) barEl.classList.add('played');
+      currentBar++;
+      if (currentBar >= totalBars) {
+        clearInterval(activeVoicePlayback.interval);
+        activeVoicePlayback.id = null;
+        if (playBtn) playBtn.textContent = '▶';
+        setTimeout(() => {
+          document.querySelectorAll(`[id^="wf-${voiceId}-"]`).forEach(b => b.classList.remove('played'));
+        }, 350);
+      }
+    }, Math.max(90, stepMs));
+  };
+
+  window.reactAtWaveformPoint = function(momentId, replyIndex, e) {
+    e.stopPropagation();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = Math.min(96, Math.max(4, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+    const m = state.moments.find(item => item.id === momentId);
+    if (!m) return;
+    const voiceObj = replyIndex >= 0 ? m.comments[replyIndex]?.voice : m.payload;
+    if (!voiceObj) return;
+    if (!voiceObj.timeReactions) voiceObj.timeReactions = [];
+
+    const quickEmojis = ['❤️', '😂', '🔥', '👏', '😮'];
+    const picked = quickEmojis[voiceObj.timeReactions.length % quickEmojis.length];
+    voiceObj.timeReactions.push({ pct, emoji: picked, userId: CURRENT_USER });
+    saveState();
+    renderTimeline();
+  };
+
+  function renderWaveformWidget(voiceId, momentId, replyIndex, voiceObj) {
+    const peaks = voiceObj.peaks || generateWaveformPeaks();
+    const pinsHtml = (voiceObj.timeReactions || []).map(tr =>
+      `<span class="wf-pin" style="left:${tr.pct}%" title="Reaksi di ${Math.round((tr.pct / 100) * voiceObj.duration)}d">${tr.emoji}</span>`
+    ).join('');
+
+    const barsHtml = peaks.map((h, i) =>
+      `<span class="wf-bar" id="wf-${voiceId}-${i}" style="height:${Math.round((h / 100) * 26)}px"></span>`
+    ).join('');
+
+    return `
+      <div class="voice-note-box">
+        <button type="button" class="voice-play-btn" id="vplay-${voiceId}" onclick="toggleVoicePlay('${voiceId}', '${momentId}', ${replyIndex}, event)">▶</button>
+        <div class="waveform-track" onclick="reactAtWaveformPoint('${momentId}', ${replyIndex}, event)" title="Ketuk gelombang di detik tertentu untuk memberi reaksi">
+          ${pinsHtml}
+          ${barsHtml}
+        </div>
+        <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); min-width:32px; text-align:right;">0:${String(voiceObj.duration).padStart(2, '0')}</span>
+      </div>`;
+  }
+  function stopSnippetPlayback() {
+    if (playingMomentId) {
+      const prevTimerEl = document.getElementById(`music-timer-${playingMomentId}`);
+      if (prevTimerEl) prevTimerEl.textContent = '▶ 0:15';
+    }
+    playingMomentId = null;
+    if (playTimer) clearTimeout(playTimer);
+    if (musicCountdownInterval) clearInterval(musicCountdownInterval);
+    document.querySelectorAll('.music-inner-card').forEach(el => {
+      el.classList.remove('playing');
+    });
+  }
+
+  window.toggleSnippetPlay = function(momentId, snippetId) {
+    if (playingMomentId === momentId) {
+      stopSnippetPlayback();
+      return;
+    }
+    stopSnippetPlayback();
+    playingMomentId = momentId;
+
+    const cardBox = document.getElementById(`music-box-${momentId}`);
+    if (cardBox) {
+      cardBox.classList.add('playing');
+    }
+
+    let remainingSec = 15;
+    const timerEl = document.getElementById(`music-timer-${momentId}`);
+    if (timerEl) timerEl.textContent = `0:${String(remainingSec).padStart(2, '0')}`;
+
+    musicCountdownInterval = setInterval(() => {
+      remainingSec--;
+      if (remainingSec <= 0) {
+        stopSnippetPlayback();
+        return;
+      }
+      const el = document.getElementById(`music-timer-${momentId}`);
+      if (el) el.textContent = `0:${String(remainingSec).padStart(2, '0')}`;
+    }, 1000);
+
+    const snippet = SONG_SNIPPETS.find(s => s.id === snippetId) || SONG_SNIPPETS[0];
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const totalSteps = Math.floor(15 / 0.32);
+      for (let i = 0; i < totalSteps; i++) {
+        const freq = snippet.notes[i % snippet.notes.length];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.32);
+        gain.gain.setValueAtTime(0.001, now + i * 0.32);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.32 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.32 + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.32);
+        osc.stop(now + i * 0.32 + 0.31);
+      }
+      playTimer = setTimeout(stopSnippetPlayback, 15050);
+    } catch (e) {
+      playTimer = setTimeout(stopSnippetPlayback, 15050);
+    }
+  };
+
+  // 5. Formatting & Filtering Helpers
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function toLocalDateStr(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatRelativeStamp(iso) {
+    const d = new Date(iso);
+    const diffMins = Math.max(1, Math.floor((Date.now() - d.getTime()) / 60000));
+    const timeStr = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
+    if (diffMins < 60) return `${diffMins} menit lalu · ${timeStr}`;
+    const diffHours = Math.floor(diffMins / 60);
+    if (diffHours < 24) return `${diffHours} jam lalu · ${timeStr}`;
+    const dateStr = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    return `${dateStr} · ${timeStr}`;
+  }
+
+  function passesDateRange(iso, range, customDate = '') {
+    if (range === 'all') return true;
+    const itemDate = new Date(iso);
+    const now = new Date();
+    if (range === 'today') {
+      return toLocalDateStr(itemDate) === toLocalDateStr(now);
+    }
+    if (range === '7d') {
+      return (now - itemDate) <= 7 * 24 * 60 * 60 * 1000;
+    }
+    if (range === '30d') {
+      return (now - itemDate) <= 30 * 24 * 60 * 60 * 1000;
+    }
+    if (range === 'custom' && customDate) {
+      return toLocalDateStr(itemDate) === customDate;
+    }
+    return true;
+  }
+
+  // 6. Render Timeline
+  function renderTimeline() {
+    const container = document.getElementById('timelineFeed');
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filtered = state.moments
+      .filter(m => passesDateRange(m.timestamp, timelineDateRange, timelineCustomDateValue))
+      .filter(m => {
+        if (!query) return true;
+        const user = USERS[m.userId]?.name.toLowerCase() || '';
+        const raw = JSON.stringify(m.payload).toLowerCase();
+        return user.includes(query) || raw.includes(query);
+      })
+      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="text-align:center; padding:42px 16px; color:var(--text-muted); font-size:0.86rem;">Tidak ada momen pada rentang waktu ini.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(m => {
+      const user = USERS[m.userId] || USERS.u1;
+      const isPopoverOpen = openPopoverId === m.id;
+      let topMediaHtml = '';
+      let headlineHtml = '';
+      let subnoteHtml = '';
+
+      if (m.type === 'photo') {
+        topMediaHtml = `
+          <div class="card-media-top">
+            <img class="photo-card-img" src="${m.payload.imageUrl}" alt="Foto" onclick="openPhotoLightbox('${m.payload.imageUrl}', '${escapeHtml(m.payload.caption || '')}', event)" />
+          </div>`;
+        headlineHtml = `<strong>${user.name}</strong> membagikan foto`;
+        if (m.payload.caption) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.caption)}</div>`;
+      } else if (m.type === 'location') {
+        if (m.payload.coverImg) {
+          topMediaHtml = `
+            <div class="card-media-top">
+              <img class="photo-card-img" src="${m.payload.coverImg}" alt="Lokasi" onclick="openPhotoLightbox('${m.payload.coverImg}', '${escapeHtml(m.payload.place || '')}', event)" />
+            </div>`;
+        }
+        headlineHtml = `<strong>${user.name}</strong> di ${escapeHtml(m.payload.place)}`;
+        if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
+      } else if (m.type === 'sport') {
+        topMediaHtml = `
+          <div class="sport-box">
+            <div>
+              <div style="font-size:0.7rem; opacity:0.88; font-weight:700; text-transform:uppercase;">Aktivitas Olahraga</div>
+              <div style="font-size:1.05rem; font-weight:700; margin-top:2px;">${m.payload.icon} ${escapeHtml(m.payload.sportName)}</div>
+              <div style="font-size:0.76rem; opacity:0.92; margin-top:2px;">${escapeHtml(m.payload.duration)} ${m.payload.detail ? '• ' + escapeHtml(m.payload.detail) : ''}</div>
+            </div>
+            <div class="sport-badge-icon">${m.payload.icon}</div>
+          </div>`;
+        headlineHtml = `<strong>${user.name}</strong> selesai ${escapeHtml(m.payload.sportName)}`;
+      } else if (m.type === 'game') {
+        topMediaHtml = `
+          <div class="game-box">
+            <div>
+              <div style="font-size:0.7rem; opacity:0.88; font-weight:700; text-transform:uppercase;">Sedang Bermain Game</div>
+              <div style="font-size:1.05rem; font-weight:700; margin-top:2px;">${m.payload.icon} ${escapeHtml(m.payload.gameName)}</div>
+              <div style="font-size:0.76rem; opacity:0.92; margin-top:2px;">${escapeHtml(m.payload.status || 'Mabar Santai')}</div>
+            </div>
+            <div class="sport-badge-icon">${m.payload.icon}</div>
+          </div>`;
+        headlineHtml = `<strong>${user.name}</strong> bermain ${escapeHtml(m.payload.gameName)}`;
+        if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
+      } else if (m.type === 'music') {
+        const isPlayingThis = playingMomentId === m.id;
+        headlineHtml = `<strong>${user.name}</strong> mendengarkan`;
+        topMediaHtml = `
+          <div style="padding: 13px 15px 0;">
+            <div class="card-headline">${headlineHtml}</div>
+            <div class="music-inner-card ${isPlayingThis ? 'playing' : ''}" id="music-box-${m.id}" onclick="toggleSnippetPlay('${m.id}', '${m.payload.snippetId}')">
+              <div class="vinyl-disc"></div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${escapeHtml(m.payload.title)}</div>
+                <div style="font-size:0.78rem; color:var(--text-sub); margin-top:2px;">${escapeHtml(m.payload.artist)}</div>
+              </div>
+              <div class="music-right-meta">
+                <div class="music-soundbar">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="music-timer-${m.id}" style="font-size:0.72rem; color:var(--text-muted); font-weight:700; font-variant-numeric: tabular-nums;">▶ 0:15</span>
+              </div>
+            </div>
+          </div>`;
+        headlineHtml = '';
+        if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
+      } else if (m.type === 'voice') {
+        headlineHtml = `<strong>${user.name}</strong> mengirim pesan suara`;
+        subnoteHtml = renderWaveformWidget(m.id, m.id, -1, m.payload);
+      } else if (m.type === 'sleep') {
+        const isWake = m.payload.status === 'wake';
+        headlineHtml = `<strong>${user.name}</strong> ${isWake ? '☀️ baru bangun tidur' : '🌙 mulai tidur'}`;
+        if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
+      } else {
+        headlineHtml = `<strong>${user.name}</strong>: ${escapeHtml(m.payload.text)}`;
+      }
+
+      const commentsHtml = (m.comments && m.comments.length > 0)
+        ? `<div class="comments-list">${m.comments.map((c, cIdx) => {
+            const cUser = USERS[c.userId]?.name || 'Teman';
+            if (c.isVoice && c.voice) {
+              return `<div class="comment-row" style="margin-top:6px;"><strong>${cUser}</strong> membalas dengan suara:${renderWaveformWidget(`${m.id}-c${cIdx}`, m.id, cIdx, c.voice)}</div>`;
+            }
+            return `<div class="comment-row"><strong>${cUser}:</strong> ${escapeHtml(c.text)}</div>`;
+          }).join('')}</div>`
+        : '';
+
+      const activeEmojis = Object.entries(m.reactions || {})
+        .filter(([, list]) => list.length > 0)
+        .map(([em, list]) => `${em} ${list.length}`)
+        .join(' ');
+
+      const badgeContent = m.userId === CURRENT_USER
+        ? user.initial
+        : `<img src="${user.avatar}" alt="${user.name}" />`;
+
+      return `
+        <article class="feed-item">
+          <div class="feed-avatar-badge">${badgeContent}</div>
+          <div class="feed-card">
+            ${topMediaHtml}
+            <div class="card-body" style="${m.type === 'music' ? 'padding-top: 8px;' : ''}">
+              ${headlineHtml ? `<div class="card-headline">${headlineHtml}</div>` : ''}
+              ${subnoteHtml}
+              <div class="card-meta-row">
+                <span>${formatRelativeStamp(m.timestamp)}</span>
+                ${m.userId === CURRENT_USER ? `<button type="button" class="btn-delete-moment" onclick="deleteMoment('${m.id}', event)">Hapus</button>` : ''}
+              </div>
+              ${commentsHtml}
+            </div>
+
+            <div class="card-action-footer">
+              <button type="button" class="card-action-btn" onclick="toggleReactionPopover('${m.id}', event)">
+                <span>😊</span>
+                <span>${activeEmojis || 'Reaksi'}</span>
+              </button>
+              <button type="button" class="card-action-btn right" onclick="toggleReactionPopover('${m.id}', event)">
+                <span>💬</span>
+                <span>Komentar${m.comments?.length ? ` (${m.comments.length})` : ''}</span>
+              </button>
+            </div>
+
+            <div class="path-popover ${isPopoverOpen ? 'open' : ''}" onclick="event.stopPropagation()">
+              <div class="emoji-row">
+                ${['😊','😉','😮','😢','❤️'].map(em => `<button type="button" class="emoji-btn" onclick="reactMoment('${m.id}', '${em}', event)">${em}</button>`).join('')}
+                <button type="button" class="emoji-more-btn" title="Pilih semua emoji HP" onclick="toggleFullEmojiDrawer('${m.id}', event)">+</button>
+              </div>
+              <div class="emoji-drawer ${expandedEmojiPopoverId === m.id ? 'open' : ''}">
+                <div class="emoji-grid">
+                  ${MOBILE_EMOJIS.map(em => `<button type="button" onclick="reactMoment('${m.id}', '${em}', event)">${em}</button>`).join('')}
+                </div>
+                <div class="custom-emoji-input-row">
+                  <input type="text" id="native-emoji-${m.id}" placeholder="Ketik emoji dari keyboard HP..." maxlength="8" onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitNativeEmojiReaction('${m.id}', event); }" />
+                  <button type="button" onclick="submitNativeEmojiReaction('${m.id}', event)">Pakai</button>
+                </div>
+              </div>
+              <div class="seen-row">
+                <div class="seen-avatars">
+                  ${Object.values(USERS).slice(0, 6).map(u => `<img src="${u.avatar}" title="${u.name}" />`).join('')}
+                </div>
+                <span>🔒 Seen by ${Object.keys(USERS).length} of ${Object.keys(USERS).length} friends</span>
+              </div>
+              <div class="popover-comment-box">
+                <input type="text" id="comment-input-${m.id}" placeholder="Comment atau emoji..." onclick="event.stopPropagation()" onkeydown="if(event.key==='Enter'){ event.preventDefault(); event.stopPropagation(); addComment('${m.id}', event); }" />
+                <button type="button" class="mini-wt-btn" title="Tahan untuk balas suara (Walkie-Talkie)"
+                  onmousedown="event.stopPropagation(); this.classList.add('recording'); startWalkieTalkie('${m.id}')"
+                  onmouseup="event.stopPropagation(); this.classList.remove('recording'); stopWalkieTalkie('${m.id}')"
+                  ontouchstart="event.stopPropagation(); this.classList.add('recording'); startWalkieTalkie('${m.id}')"
+                  ontouchend="event.stopPropagation(); this.classList.remove('recording'); stopWalkieTalkie('${m.id}')">🎙️</button>
+                <button type="button" onclick="event.stopPropagation(); addComment('${m.id}', event)">Kirim</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  // 7. Date Filter Pills & Custom Calendar Modal
+  const calendarModal = document.getElementById('calendarModal');
+  const calBackdrop = document.getElementById('calBackdrop');
+  const customDatePill = document.getElementById('customDatePill');
+
+  function closeCalendarPopover() {
+    calendarModal.classList.remove('open');
+    calBackdrop.classList.remove('open');
+  }
+
+  function openCalendarModal() {
+    if (timelineCustomDateValue) {
+      const [y, m, d] = timelineCustomDateValue.split('-').map(Number);
+      calendarCursorDate = new Date(y, m - 1, d);
+    } else {
+      calendarCursorDate = new Date();
+    }
+    renderCalendarGrid();
+    calBackdrop.classList.add('open');
+    calendarModal.classList.add('open');
+  }
+
+  function renderCalendarGrid() {
+    const year = calendarCursorDate.getFullYear();
+    const month = calendarCursorDate.getMonth();
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    document.getElementById('calMonthLabel').textContent = `${monthNames[month]} ${year}`;
+
+    const displayEl = document.getElementById('calInputDisplay');
+    if (timelineCustomDateValue) {
+      const [cy, cm, cd] = timelineCustomDateValue.split('-');
+      displayEl.textContent = `${cm}/${cd}/${cy}`;
+      displayEl.style.color = '#FFFFFF';
+    } else {
+      displayEl.textContent = 'mm/dd/yyyy';
+      displayEl.style.color = '#B8B2AA';
+    }
+
+    const firstDayIdx = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const prevMonthDays = new Date(year, month, 0).getDate();
+    const momentDates = new Set(state.moments.map(m => toLocalDateStr(new Date(m.timestamp))));
+    const activeHighlight = timelineCustomDateValue || toLocalDateStr(new Date());
+
+    let cellsHtml = '';
+    for (let i = firstDayIdx - 1; i >= 0; i--) {
+      const d = prevMonthDays - i;
+      const prevM = month === 0 ? 11 : month - 1;
+      const prevY = month === 0 ? year - 1 : year;
+      const dateStr = `${prevY}-${String(prevM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const isSelected = activeHighlight === dateStr ? 'selected' : '';
+      cellsHtml += `<button type="button" class="cal-day-cell other-month ${isSelected}" onclick="selectCustomCalendarDate('${dateStr}')">${d}</button>`;
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const hasMoment = momentDates.has(dateStr) ? 'has-moment' : '';
+      const isSelected = activeHighlight === dateStr ? 'selected' : '';
+      cellsHtml += `<button type="button" class="cal-day-cell ${hasMoment} ${isSelected}" onclick="selectCustomCalendarDate('${dateStr}')">${d}</button>`;
+    }
+
+    const totalCells = firstDayIdx + daysInMonth;
+    const remainder = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (let d = 1; d <= remainder; d++) {
+      const nextM = month === 11 ? 0 : month + 1;
+      const nextY = month === 11 ? year + 1 : year;
+      const dateStr = `${nextY}-${String(nextM + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const isSelected = activeHighlight === dateStr ? 'selected' : '';
+      cellsHtml += `<button type="button" class="cal-day-cell other-month ${isSelected}" onclick="selectCustomCalendarDate('${dateStr}')">${d}</button>`;
+    }
+
+    document.getElementById('calDaysGrid').innerHTML = cellsHtml;
+  }
+
+  window.selectCustomCalendarDate = function(dateStr) {
+    timelineCustomDateValue = dateStr;
+    timelineDateRange = 'custom';
+    document.querySelectorAll('#timelineDatePills .date-pill').forEach(p => p.classList.remove('active'));
+    customDatePill.classList.add('active');
+    const [y, m, d] = dateStr.split('-');
+    const labelDate = new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    customDatePill.textContent = `📅 ${labelDate}`;
+    closeCalendarPopover();
+    renderTimeline();
+  };
+
+  document.getElementById('calPrevMonth').addEventListener('click', () => {
+    calendarCursorDate.setMonth(calendarCursorDate.getMonth() - 1);
+    renderCalendarGrid();
+  });
+
+  document.getElementById('calNextMonth').addEventListener('click', () => {
+    calendarCursorDate.setMonth(calendarCursorDate.getMonth() + 1);
+    renderCalendarGrid();
+  });
+
+  document.getElementById('calClearBtn').addEventListener('click', () => {
+    timelineCustomDateValue = '';
+    timelineDateRange = 'all';
+    customDatePill.textContent = 'Pilih tanggal';
+    document.querySelectorAll('#timelineDatePills .date-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.range === 'all');
+    });
+    closeCalendarPopover();
+    renderTimeline();
+  });
+
+  document.getElementById('calTodayBtn').addEventListener('click', () => {
+    selectCustomCalendarDate(toLocalDateStr(new Date()));
+  });
+
+  calBackdrop.addEventListener('click', closeCalendarPopover);
+
+  document.querySelectorAll('#timelineDatePills .date-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const range = btn.dataset.range;
+      if (range === 'custom') {
+        openCalendarModal();
+        return;
+      }
+      timelineDateRange = range;
+      timelineCustomDateValue = '';
+      customDatePill.textContent = 'Pilih tanggal';
+      document.querySelectorAll('#timelineDatePills .date-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderTimeline();
+    });
+  });
+
+  document.querySelectorAll('#momentsDatePills .date-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      momentsDateRange = btn.dataset.mrange;
+      document.querySelectorAll('#momentsDatePills .date-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderMomentsGrid();
+    });
+  });
+
+  // 8. Swipeable Rotary Arc Menu (+)
+  const plusBtn = document.getElementById('plusBtn');
+  const arcOverlay = document.getElementById('arcOverlay');
+  const arcWheelZone = document.getElementById('arcWheelZone');
+  const arcItems = Array.from(document.querySelectorAll('.arc-item'));
+
+  let isArcOpen = false;
+  let wheelAngleOffset = 0;
+  let isDraggingWheel = false;
+  let dragStartX = 0;
+  let dragStartOffset = 0;
+  let hasDraggedSignificant = false;
+
+  function layoutArcItems(animate = true) {
+    const count = arcItems.length;
+    const radiusX = 148;
+    const radiusY = 112;
+    const arcSpanDeg = 152;
+    const stepDeg = arcSpanDeg / (count - 1);
+
+    arcItems.forEach((item, idx) => {
+      const baseDeg = -76 + idx * stepDeg;
+      let currentDeg = baseDeg + wheelAngleOffset;
+      while (currentDeg > 105) currentDeg -= (arcSpanDeg + stepDeg);
+      while (currentDeg < -105) currentDeg += (arcSpanDeg + stepDeg);
+
+      const rad = (currentDeg * Math.PI) / 180;
+      const x = Math.sin(rad) * radiusX;
+      const y = -Math.cos(rad) * radiusY;
+      const edgeFade = Math.abs(currentDeg) > 84 ? 0.35 : 1;
+
+      item.style.transition = animate ? 'transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s' : 'none';
+      if (isArcOpen) {
+        item.style.opacity = edgeFade;
+        item.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), ${y.toFixed(1)}px) scale(1)`;
+      } else {
+        item.style.opacity = '0';
+        item.style.transform = 'translate(-50%, 0px) scale(0.4)';
+      }
+    });
+  }
+
+  function toggleArcMenu(forceState) {
+    isArcOpen = typeof forceState === 'boolean' ? forceState : !isArcOpen;
+    if (isArcOpen) wheelAngleOffset = 0;
+    plusBtn.classList.toggle('open', isArcOpen);
+    arcOverlay.classList.toggle('open', isArcOpen);
+    arcWheelZone.classList.toggle('open', isArcOpen);
+    layoutArcItems(true);
+  }
+
+  plusBtn.addEventListener('click', () => toggleArcMenu());
+  arcOverlay.addEventListener('click', () => {
+    toggleArcMenu(false);
+    composerModal.classList.remove('open');
+    closeCalendarPopover();
+    addFriendModal.classList.remove('open');
+  });
+
+  function onWheelPointerDown(clientX) {
+    if (!isArcOpen) return;
+    isDraggingWheel = true;
+    hasDraggedSignificant = false;
+    dragStartX = clientX;
+    dragStartOffset = wheelAngleOffset;
+  }
+
+  function onWheelPointerMove(clientX) {
+    if (!isDraggingWheel || !isArcOpen) return;
+    const dx = clientX - dragStartX;
+    if (Math.abs(dx) > 6) hasDraggedSignificant = true;
+    wheelAngleOffset = dragStartOffset + dx * 0.45;
+    layoutArcItems(false);
+  }
+
+  function onWheelPointerUp() {
+    if (!isDraggingWheel) return;
+    isDraggingWheel = false;
+    layoutArcItems(true);
+  }
+
+  arcWheelZone.addEventListener('mousedown', e => onWheelPointerDown(e.clientX));
+  window.addEventListener('mousemove', e => onWheelPointerMove(e.clientX));
+  window.addEventListener('mouseup', onWheelPointerUp);
+
+  arcWheelZone.addEventListener('touchstart', e => {
+    if (e.touches.length > 0) onWheelPointerDown(e.touches[0].clientX);
+  }, { passive: true });
+  arcWheelZone.addEventListener('touchmove', e => {
+    if (e.touches.length > 0) onWheelPointerMove(e.touches[0].clientX);
+  }, { passive: true });
+  arcWheelZone.addEventListener('touchend', onWheelPointerUp);
+
+  arcItems.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (hasDraggedSignificant) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      const type = btn.dataset.type;
+      toggleArcMenu(false);
+      openComposer(type);
+    });
+  });
+
+  // 9. Composer Modal
+  const composerModal = document.getElementById('composerModal');
+  const formDynamicBody = document.getElementById('formDynamicBody');
+  const modalTitle = document.getElementById('modalTitle');
+
+  document.getElementById('closeModalBtn').addEventListener('click', () => composerModal.classList.remove('open'));
+
+  function openComposer(type) {
+    activeMomentType = type;
+    if (type === 'text') {
+      modalTitle.textContent = '✍️ Tulis Cerita';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Apa yang sedang terjadi?</label>
+          <textarea class="input-box" id="fText" rows="3" placeholder="Bagikan cerita singkat ke teman dekat..." required></textarea>
+          <div class="composer-emoji-strip">
+            ${MOBILE_EMOJIS.slice(0, 20).map(em => `<button type="button" class="composer-emoji-chip" onclick="insertEmojiToInput('fText', '${em}')">${em}</button>`).join('')}
+          </div>
+        </div>`;
+    } else if (type === 'photo') {
+      modalTitle.textContent = '📷 Unggah Foto';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Pilih Foto</label>
+          <input type="file" class="input-box" id="fFile" accept="image/*" required />
+        </div>
+        <div class="field-group">
+          <label>Keterangan</label>
+          <input type="text" class="input-box" id="fCaption" placeholder="Cerita di balik foto ini..." />
+        </div>`;
+    } else if (type === 'location') {
+      modalTitle.textContent = '📍 Check-in Lokasi';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Nama Tempat</label>
+          <input type="text" class="input-box" id="fPlace" placeholder="Misal: lantai 4 / Tunjungan Plaza" required />
+        </div>
+        <div class="field-group">
+          <label>Catatan</label>
+          <input type="text" class="input-box" id="fNote" placeholder="Lagi ngapain di sini?" />
+        </div>`;
+    } else if (type === 'sleep') {
+      selectedSleep = 'sleep';
+      modalTitle.textContent = '🌙 Status Tidur / Bangun';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Status</label>
+          <div class="chip-grid">
+            <button type="button" class="select-chip selected" id="chipSleep" onclick="pickSleep('sleep')">🌙 Mau Tidur</button>
+            <button type="button" class="select-chip" id="chipWake" onclick="pickSleep('wake')">☀️ Baru Bangun</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Pesan Singkat</label>
+          <input type="text" class="input-box" id="fNote" placeholder="Selamat malam / Selamat pagi..." />
+        </div>`;
+    } else if (type === 'sport') {
+      selectedSport = SPORTS_OPTIONS[0];
+      modalTitle.textContent = '🏅 Catat Olahraga';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Pilih Jenis Olahraga</label>
+          <div class="chip-grid">
+            ${SPORTS_OPTIONS.map((s, idx) => `
+              <button type="button" class="select-chip ${idx === 0 ? 'selected' : ''}" onclick="pickSport('${s.id}', this)">
+                <span>${s.icon}</span><span>${s.id}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+        <div class="field-group" id="customSportWrap" style="display:none;">
+          <label>Nama Olahraga Lainnya</label>
+          <input type="text" class="input-box" id="fCustomSport" placeholder="Misal: Futsal, Yoga, Pilates..." />
+        </div>
+        <div class="field-group">
+          <label>Durasi / Jarak</label>
+          <input type="text" class="input-box" id="fSportDuration" placeholder="Misal: 45 Menit / 5 KM" required />
+        </div>
+        <div class="field-group">
+          <label>Catatan (Opsional)</label>
+          <input type="text" class="input-box" id="fSportDetail" placeholder="Misal: Main bareng Bima" />
+        </div>`;
+    } else if (type === 'game') {
+      selectedGame = GAMES_OPTIONS[0];
+      modalTitle.textContent = '🎮 Bagikan Aktivitas Game';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Pilih Game</label>
+          <div class="chip-grid">
+            ${GAMES_OPTIONS.map((g, idx) => `
+              <button type="button" class="select-chip ${idx === 0 ? 'selected' : ''}" onclick="pickGame('${g.id}', this)">
+                <span>${g.icon}</span><span>${g.id}</span>
+              </button>`).join('')}
+          </div>
+        </div>
+        <div class="field-group" id="customGameWrap" style="display:none;">
+          <label>Nama Game Lainnya</label>
+          <input type="text" class="input-box" id="fCustomGame" placeholder="Misal: PUBG Mobile, Roblox, Dota 2..." />
+        </div>
+        <div class="field-group">
+          <label>Status / Skor Match</label>
+          <input type="text" class="input-box" id="fGameStatus" placeholder="Misal: Ranked • Win Streak / Push Mythic" required />
+        </div>
+        <div class="field-group">
+          <label>Catatan (Opsional)</label>
+          <input type="text" class="input-box" id="fGameNote" placeholder="Ajak teman lingkaran mabar..." />
+        </div>`;
+    } else if (type === 'music') {
+      modalTitle.textContent = '🎵 Bagikan Potongan Lagu';
+      formDynamicBody.innerHTML = `
+        <div class="field-group">
+          <label>Pilih Potongan Lagu (15 Detik)</label>
+          <select class="input-box" id="fSnippetSelect">
+            ${SONG_SNIPPETS.map(s => `<option value="${s.id}">${s.title} — ${s.artist} (${s.duration})</option>`).join('')}
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Catatan Perasaan</label>
+          <input type="text" class="input-box" id="fNote" placeholder="Cocok buat hujan sore ini..." />
+        </div>`;
+    } else if (type === 'voice') {
+      wtDraftAudio = null;
+      modalTitle.textContent = '🎙️ Walkie-Talkie Suara (Maks 30d)';
+      formDynamicBody.innerHTML = `
+        <div class="field-group" style="text-align:center;">
+          <p id="wtStatusLabel" style="font-size:0.84rem; font-weight:600; color:var(--text-sub); margin-bottom:6px;">Tahan tombol mikrofon untuk mulai merekam</p>
+          <button type="button" class="wt-hold-btn" id="wtHoldBtn"
+            onmousedown="startWalkieTalkie()"
+            onmouseup="stopWalkieTalkie()"
+            ontouchstart="startWalkieTalkie()"
+            ontouchend="stopWalkieTalkie()">🎙️</button>
+          <p style="font-size:0.74rem; color:var(--text-muted);">Lepas tombol setelah selesai berbicara (15–30 detik)</p>
+        </div>`;
+    }
+    composerModal.classList.add('open');
+  }
+
+  window.pickSleep = function(val) {
+    selectedSleep = val;
+    document.getElementById('chipSleep').classList.toggle('selected', val === 'sleep');
+    document.getElementById('chipWake').classList.toggle('selected', val === 'wake');
+  };
+
+  window.pickSport = function(sportId, el) {
+    selectedSport = SPORTS_OPTIONS.find(s => s.id === sportId) || SPORTS_OPTIONS[0];
+    document.querySelectorAll('#formDynamicBody .select-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('customSportWrap').style.display = sportId === 'Olahraga Lain' ? 'block' : 'none';
+  };
+
+  window.pickGame = function(gameId, el) {
+    selectedGame = GAMES_OPTIONS.find(g => g.id === gameId) || GAMES_OPTIONS[0];
+    document.querySelectorAll('#formDynamicBody .select-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('customGameWrap').style.display = gameId === 'Game Lain' ? 'block' : 'none';
+  };
+
+  document.getElementById('momentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let payload = {};
+
+    if (activeMomentType === 'text') {
+      payload = { text: document.getElementById('fText').value.trim() };
+    } else if (activeMomentType === 'photo') {
+      const file = document.getElementById('fFile').files[0];
+      const imageUrl = await new Promise(res => {
+        const reader = new FileReader();
+        reader.onload = () => res(reader.result);
+        reader.readAsDataURL(file);
+      });
+      payload = { imageUrl, caption: document.getElementById('fCaption').value.trim() };
+    } else if (activeMomentType === 'location') {
+      payload = {
+        place: document.getElementById('fPlace').value.trim(),
+        note: document.getElementById('fNote').value.trim(),
+        coverImg: 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=800&q=80'
+      };
+    } else if (activeMomentType === 'sleep') {
+      payload = { status: selectedSleep, note: document.getElementById('fNote').value.trim() };
+    } else if (activeMomentType === 'sport') {
+      const customName = document.getElementById('fCustomSport')?.value.trim();
+      const finalName = (selectedSport.id === 'Olahraga Lain' && customName) ? customName : selectedSport.id;
+      payload = {
+        sportName: finalName,
+        icon: selectedSport.icon,
+        duration: document.getElementById('fSportDuration').value.trim(),
+        detail: document.getElementById('fSportDetail').value.trim()
+      };
+    } else if (activeMomentType === 'game') {
+      const customName = document.getElementById('fCustomGame')?.value.trim();
+      const finalName = (selectedGame.id === 'Game Lain' && customName) ? customName : selectedGame.id;
+      payload = {
+        gameName: finalName,
+        icon: selectedGame.icon,
+        status: document.getElementById('fGameStatus').value.trim(),
+        note: document.getElementById('fGameNote').value.trim()
+      };
+    } else if (activeMomentType === 'music') {
+      const snipId = document.getElementById('fSnippetSelect').value;
+      const snip = SONG_SNIPPETS.find(s => s.id === snipId) || SONG_SNIPPETS[0];
+      payload = { snippetId: snip.id, title: snip.title, artist: snip.artist, note: document.getElementById('fNote').value.trim() };
+    } else if (activeMomentType === 'voice') {
+      payload = wtDraftAudio || {
+        audioDataUrl: null,
+        duration: 12,
+        peaks: generateWaveformPeaks(),
+        timeReactions: []
+      };
+    }
+
+    state.moments.unshift({
+      id: 'm_' + Date.now(),
+      userId: CURRENT_USER,
+      type: activeMomentType,
+      timestamp: new Date().toISOString(),
+      payload,
+      reactions: {},
+      comments: []
+    });
+
+    saveState();
+    composerModal.classList.remove('open');
+    switchTab('timeline');
+    renderTimeline();
+    renderMomentsGrid();
+  });
+
+  // 10. Navigation & Secondary Views
+  window.switchTab = function(tabName) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+    document.getElementById(`tab-${tabName}`).classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === tabName);
+    });
+    if (tabName === 'activity') renderActivity();
+    if (tabName === 'friends') renderFriends();
+    if (tabName === 'moments') renderMomentsGrid();
+  };
+
+  function renderActivity() {
+    const items = [
+      { user: USERS.u2, text: 'memberikan reaksi ❤️ pada lokasimu', time: '12 menit lalu' },
+      { user: USERS.u3, text: 'mengomentari foto sore ini: "Seru banget!"', time: '1 jam lalu' },
+      { user: USERS.u5, text: 'selesai bermain Mobile Legends', time: '3 jam lalu' }
+    ];
+    document.getElementById('activityList').innerHTML = items.map(i => `
+      <div class="activity-row">
+        <img src="${i.user.avatar}" alt="${i.user.name}" />
+        <div>
+          <div style="font-size:0.84rem;"><strong>${i.user.name}</strong> ${i.text}</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${i.time}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderFriends() {
+    updateFriendsCounters();
+    document.getElementById('friendsList').innerHTML = Object.values(USERS).map(u => `
+      <div class="friend-row">
+        <img src="${u.avatar}" alt="${u.name}" />
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:0.88rem; font-weight:700;">${escapeHtml(u.name)}</div>
+          <div style="font-size:0.76rem; color:var(--text-sub);">${escapeHtml(u.status)}</div>
+        </div>
+        ${u.id !== CURRENT_USER ? `<button type="button" class="btn-remove-friend" onclick="removeFriend('${u.id}')">Keluarkan</button>` : ''}
+      </div>`).join('');
+  }
+
+  // Add & Remove Friend Handlers
+  const addFriendModal = document.getElementById('addFriendModal');
+
+  window.openAddFriendModal = function() {
+    const total = Object.keys(USERS).length;
+    if (total >= MAX_FRIENDS) {
+      document.getElementById('friendsCountTitle').textContent = `Batas maksimal ${MAX_FRIENDS} teman tercapai!`;
+      return;
+    }
+    document.getElementById('friendNameInput').value = '';
+    document.getElementById('friendStatusInput').value = '';
+    addFriendModal.classList.add('open');
+  };
+
+  document.getElementById('closeAddFriendBtn').addEventListener('click', () => {
+    addFriendModal.classList.remove('open');
+  });
+
+  document.getElementById('addFriendForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const total = Object.keys(USERS).length;
+    if (total >= MAX_FRIENDS) return;
+
+    const name = document.getElementById('friendNameInput').value.trim();
+    if (!name) return;
+    const status = document.getElementById('friendStatusInput').value.trim() || 'Baru bergabung di Circle';
+    const avatar = document.getElementById('friendAvatarSelect').value;
+    const newId = 'u_' + Date.now();
+
+    USERS[newId] = {
+      id: newId,
+      name,
+      initial: name.charAt(0).toUpperCase(),
+      avatar,
+      status
+    };
+
+    saveUsers();
+    addFriendModal.classList.remove('open');
+    renderFriends();
+    renderTimeline();
+  });
+
+  window.removeFriend = function(userId) {
+    if (userId === CURRENT_USER) return;
+    delete USERS[userId];
+    saveUsers();
+    renderFriends();
+    renderTimeline();
+  };
+
+  function renderMomentsGrid() {
+    const photos = state.moments.filter(m => m.type === 'photo' && passesDateRange(m.timestamp, momentsDateRange));
+    const grid = document.getElementById('momentsGrid');
+    if (photos.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:0.84rem;">Belum ada foto pada filter ini.</div>`;
+      return;
+    }
+    grid.innerHTML = photos.map(p => `<img src="${p.payload.imageUrl}" alt="Moment" onclick="openPhotoLightbox('${p.payload.imageUrl}', '${escapeHtml(p.payload.caption || '')}', event)" />`).join('');
+  }
+
+  document.getElementById('searchInput').addEventListener('input', renderTimeline);
+  document.addEventListener('click', () => {
+    if (openPopoverId) {
+      openPopoverId = null;
+      renderTimeline();
+    }
+  });
+
+  // Boot
+  updateFriendsCounters();
+  applyTheme();
+  renderTimeline();
+  renderMomentsGrid();
+</script>
+
+<script>
+  // Tombol Back Android: tutup lapisan teratas dulu, lalu kembali ke Timeline, baru keluar.
+  (function () {
+    var cap = window.Capacitor;
+    if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+    var App = cap.Plugins && cap.Plugins.App;
+    if (!App) return;
+    App.addListener('backButton', function () {
+      var q = function (s) { return document.querySelector(s); };
+      if (q('#calBackdrop.open')) return q('#calBackdrop').click();
+      if (q('#photoLightbox.open')) return q('#photoLightbox').click();
+      if (q('#composerModal.open')) return q('#closeModalBtn').click();
+      if (q('#addFriendModal.open')) return q('#closeAddFriendBtn').click();
+      if (q('#arcOverlay.open')) return q('#arcOverlay').click();
+      if (q('.path-popover.open')) return document.body.click();
+      if (!q('#tab-timeline.active') && typeof switchTab === 'function') return switchTab('timeline');
+      App.exitApp();
+    });
+  })();
+</script>
+</body>
+</html>
