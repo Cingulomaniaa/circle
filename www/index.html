@@ -175,9 +175,9 @@
     .date-pills-row {
       display: flex;
       align-items: center;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
       padding-bottom: 2px;
     }
 
@@ -186,17 +186,26 @@
     }
 
     .date-pill {
-      flex-shrink: 0;
-      padding: 6px 14px;
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 6px 10px;
       border-radius: 99px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       border: 1px solid var(--border-soft);
       background: var(--bg-subtle);
       color: var(--text-sub);
       cursor: pointer;
-      transition: all 0.2s ease;
+      white-space: nowrap;
+      transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .date-pill:active {
+      transform: scale(0.94);
     }
 
     .date-pill.active {
@@ -214,6 +223,7 @@
       background-position: center;
       display: flex;
       align-items: flex-end;
+      justify-content: space-between;
       padding: 16px 20px;
       color: #FFFFFF;
       transition: background-image 0.5s ease;
@@ -229,6 +239,7 @@
 
     .cover-avatar-ring {
       position: relative;
+      cursor: pointer;
     }
 
     .cover-avatar {
@@ -239,6 +250,52 @@
       object-fit: cover;
       box-shadow: 0 4px 12px rgba(0,0,0,0.35);
       background: #FFF;
+      transition: transform 0.2s ease;
+    }
+
+    .cover-avatar-ring:hover .cover-avatar {
+      transform: scale(1.04);
+    }
+
+    .avatar-edit-badge {
+      position: absolute;
+      right: -2px;
+      top: -2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--circle-red);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      font-size: 0.62rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+
+    .cover-edit-btn {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s ease;
+    }
+
+    .cover-edit-btn:hover {
+      background: rgba(0, 0, 0, 0.58);
     }
 
     .timeline-anchor-dot {
@@ -281,13 +338,13 @@
     /* Timeline Feed & Reference Card Style */
     .timeline-container {
       position: relative;
-      padding: 16px 14px 20px 26px;
+      padding: 18px 14px 20px 34px;
     }
 
     .timeline-container::before {
       content: '';
       position: absolute;
-      left: 20px;
+      left: 22px;
       top: 0;
       bottom: 0;
       width: 2px;
@@ -296,7 +353,7 @@
 
     .feed-item {
       position: relative;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       animation: slideUp 0.28s ease;
     }
 
@@ -307,20 +364,20 @@
 
     .feed-avatar-badge {
       position: absolute;
-      left: -18px;
-      top: -4px;
-      width: 26px;
-      height: 26px;
+      left: -29px;
+      top: -5px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--circle-red);
       color: #FFFFFF;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid var(--bg-app);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      border: 2.5px solid var(--bg-app);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
       z-index: 4;
       overflow: hidden;
     }
@@ -804,6 +861,129 @@
     .music-inner-card.playing .music-soundbar span:nth-child(4) { animation-delay: 0.08s; }
     .music-inner-card.playing .music-soundbar span:nth-child(5) { animation-delay: 0.22s; }
 
+    /* Synchronized Lyrics Strip Below Music Card */
+    .music-lyrics-bar {
+      margin-top: 7px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: rgba(230, 46, 37, 0.08);
+      border: 1px dashed rgba(230, 46, 37, 0.24);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 30px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .music-lyrics-bar.active {
+      background: rgba(230, 46, 37, 0.14);
+      border-color: var(--circle-red);
+      color: var(--text-main);
+    }
+
+    .music-lyric-text {
+      display: inline-block;
+      animation: lyricFadeSlide 0.32s ease;
+    }
+
+    @keyframes lyricFadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Google Maps Location Card & Interactive Preview */
+    .gmaps-card-embed {
+      position: relative;
+      width: 100%;
+      height: 165px;
+      background: #E5E3DF;
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .gmaps-card-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .gmaps-open-pill {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1F2937;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      z-index: 3;
+    }
+
+    .gmaps-open-pill:hover {
+      background: #FFFFFF;
+      color: var(--circle-red);
+    }
+
+    .gmaps-picker-preview {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      margin-top: 8px;
+      position: relative;
+      background: var(--bg-subtle);
+    }
+
+    .gmaps-picker-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .gmaps-action-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .gmaps-mini-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .gmaps-mini-btn:hover {
+      border-color: var(--circle-red);
+      color: var(--circle-red);
+    }
+
     /* Walkie-Talkie Voice & Interactive Waveform */
     .voice-note-box {
       background: var(--bg-subtle);
@@ -1182,6 +1362,114 @@
       border-color: var(--circle-red);
     }
 
+    .btn-follow-toggle {
+      background: var(--circle-red);
+      color: #FFFFFF;
+      border: 1px solid var(--circle-red);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-follow-toggle.following {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-soft);
+    }
+
+    .btn-follow-toggle.mutual {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    body[data-theme="malam"] .btn-follow-toggle.mutual {
+      color: #34D399;
+    }
+
+    .friend-profile-clickable {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .friend-profile-clickable:hover {
+      opacity: 0.85;
+    }
+
+    .friend-profile-hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--circle-red) 0%, #261B17 100%);
+      padding: 18px 16px 16px;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .friend-profile-hero img {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    .mutual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .friend-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .friend-stat-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .friend-stat-box strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .friend-stat-box span {
+      font-size: 0.68rem;
+      color: var(--text-sub);
+    }
+
+    .friend-recent-item {
+      background: var(--bg-app);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
     .moments-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1292,6 +1580,8 @@
       box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.45);
       border-top: 1px solid var(--border-soft);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .modal-sheet.open {
@@ -1387,6 +1677,68 @@
       margin-top: 4px;
     }
 
+    /* Profile & Wallpaper Customizer Helpers */
+    .profile-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .preview-avatar-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--circle-red);
+      flex-shrink: 0;
+    }
+
+    .preview-cover-thumb {
+      width: 94px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .preset-thumbs-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 6px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .preset-thumbs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .preset-thumb-btn {
+      width: 54px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .preset-thumb-btn.round {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .preset-thumb-btn:hover {
+      border-color: var(--circle-red);
+    }
+
     /* Custom Calendar Dropdown & Blurred Backdrop (Reference Style) */
     .cal-backdrop {
       position: fixed;
@@ -1396,27 +1748,245 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 460px;
-      background: rgba(12, 11, 10, 0.55);
+      background: rgba(12, 11, 10, 0.52);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 85;
-      display: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
     }
 
     .cal-backdrop.open {
-      display: block;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .cal-popover-panel {
       position: fixed;
       top: 138px;
       left: 50%;
-      transform: translateX(-50%);
       width: calc(100% - 28px);
       max-width: 432px;
       z-index: 90;
-      display: none;
-      animation: popScale 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .cal-popover-panel.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%);
+    }
+
+    .cal-sampai-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #E5E0D8;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .cal-date-input-bar {
+      background: #231F1D;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #B8B2AA;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease;
+    }
+
+    .cal-card-box {
+      width: 286px;
+      margin-left: 12px;
+      background: #333333;
+      color: #F3F4F6;
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .cal-month-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .cal-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-nav-btn {
+      background: transparent;
+      border: none;
+      color: #D1D5DB;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cal-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .cal-nav-btn:active {
+      transform: scale(0.88);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #E5E7EB;
+      margin-bottom: 8px;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      will-change: transform, opacity;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cal-days-grid.slide-up-enter {
+      animation: calMonthUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cal-days-grid.slide-down-enter {
+      animation: calMonthDown 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes calMonthUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes calMonthDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cal-day-cell {
+      aspect-ratio: 1;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #F3F4F6;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.2s ease,
+                  transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cal-day-cell:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.06);
+    }
+
+    .cal-day-cell:active {
+      transform: scale(0.9);
+    }
+
+    .cal-day-cell.other-month {
+      color: #9CA3AF;
+    }
+
+    .cal-day-cell.has-moment::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--circle-red);
+      transition: transform 0.2s ease;
+    }
+
+    .cal-day-cell.selected {
+      background: #93C5FD;
+      color: #111827;
+      font-weight: 700;
+      transform: scale(1.05);
+      box-shadow: 0 2px 8px rgba(147, 197, 253, 0.35);
+    }
+
+    .cal-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 4px 6px 0;
+    }
+
+    .cal-text-action {
+      background: transparent;
+      border: none;
+      color: #93C5FD;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .cal-text-action:hover {
+      background: rgba(147, 197, 253, 0.12);
+    }
+
+    .cal-text-action:active {
+      transform: scale(0.94);
+    }
+
+    .cal-backdrop.open {
+      display: block;
     }
 
     .cal-popover-panel.open {
@@ -1720,10 +2290,11 @@
       </div>
     </div>
 
-    <div class="cover-section">
+    <div class="cover-section" id="coverSection">
       <div class="cover-profile">
-        <div class="cover-avatar-ring">
-          <img class="cover-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Kamu" />
+        <div class="cover-avatar-ring" onclick="openProfileCustomizeModal()" title="Ganti Foto Profil">
+          <img class="cover-avatar" id="userCoverAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Kamu" />
+          <span class="avatar-edit-badge">📷</span>
           <span class="timeline-anchor-dot"></span>
         </div>
         <div class="cover-info">
@@ -1731,6 +2302,7 @@
           <p id="weatherSubtitle">Surabaya • Lingkaran Privat</p>
         </div>
       </div>
+      <button type="button" class="cover-edit-btn" onclick="openProfileCustomizeModal()" title="Ubah Wallpaper & Foto Profil">🖼️ Ganti Sampul</button>
     </div>
 
     <div class="timeline-container" id="timelineFeed"></div>
@@ -1925,6 +2497,40 @@
   </form>
 </div>
 
+<!-- Profile & Wallpaper Customizer Modal -->
+<div class="modal-sheet" id="profileCustomizeModal">
+  <div class="modal-top">
+    <h3>🎨 Ubah Foto Profil & Wallpaper</h3>
+    <button type="button" class="close-sheet" id="closeProfileCustomizeBtn">✕</button>
+  </div>
+  <form id="profileCustomizeForm">
+    <div class="profile-preview-card">
+      <img id="previewAvatarImg" class="preview-avatar-thumb" src="" alt="Preview Profil" />
+      <img id="previewCoverImg" class="preview-cover-thumb" src="" alt="Preview Wallpaper" />
+      <div style="font-size:0.74rem; color:var(--text-sub); line-height:1.4;">
+        Pilih foto dari galeri HP/komputer atau gunakan preset di bawah.
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Foto Profil (Pilih dari Galeri)</label>
+      <input type="file" class="input-box" id="customAvatarFile" accept="image/*" />
+      <div class="preset-thumbs-row" id="presetAvatarRow"></div>
+    </div>
+
+    <div class="field-group">
+      <label>Wallpaper / Sampul (Pilih dari Galeri)</label>
+      <input type="file" class="input-box" id="customCoverFile" accept="image/*" />
+      <div class="preset-thumbs-row" id="presetCoverRow"></div>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn-remove-friend" style="margin-left:0; padding:11px 12px;" onclick="resetProfileAndCover()">Reset Default</button>
+      <button type="submit" class="btn-primary-red" style="margin-top:0; flex:1;">Simpan Perubahan</button>
+    </div>
+  </form>
+</div>
+
 <!-- Fullscreen Blurred Photo Zoom Modal -->
 <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
   <button type="button" class="lightbox-close-btn" onclick="closePhotoLightbox()" aria-label="Tutup Foto">✕</button>
@@ -1934,19 +2540,85 @@
   </div>
 </div>
 
+<!-- Friend Profile & Mutual Follow Detail Modal -->
+<div class="modal-sheet" id="friendProfileModal">
+  <div class="modal-top">
+    <h3 id="fpModalHeaderTitle">Profil Teman</h3>
+    <button type="button" class="close-sheet" id="closeFriendProfileBtn">✕</button>
+  </div>
+  <div id="friendProfileContent"></div>
+</div>
+
 <script>
   // 1. State & Data
   const CURRENT_USER = 'u1';
   const MAX_FRIENDS = 100;
   const DEFAULT_USERS = {
-    u1: { id: 'u1', name: 'Kamu', initial: 'K', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80', status: 'Online • Surabaya' },
-    u2: { id: 'u2', name: 'Rani', initial: 'R', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80', status: 'Mendengarkan musik' },
-    u3: { id: 'u3', name: 'Bima', initial: 'B', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80', status: 'Di Lapangan Padel' },
-    u4: { id: 'u4', name: 'Tara', initial: 'T', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80', status: 'Baru bangun tidur' },
-    u5: { id: 'u5', name: 'Dimas', initial: 'D', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80', status: 'Mabar malam' }
+    u1: { id: 'u1', name: 'Kamu', initial: 'K', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80', status: 'Online • Surabaya', bio: 'Menikmati momen kecil bersama lingkaran terdekat.', isFollowing: true, followsYou: true },
+    u2: { id: 'u2', name: 'Rani', initial: 'R', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80', status: 'Mendengarkan musik', bio: 'Pecinta kopi hujan sore & playlist lawas.', isFollowing: true, followsYou: true },
+    u3: { id: 'u3', name: 'Bima', initial: 'B', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80', status: 'Di Lapangan Padel', bio: 'Olahraga dulu, cerita kemudian.', isFollowing: true, followsYou: true },
+    u4: { id: 'u4', name: 'Tara', initial: 'T', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80', status: 'Baru bangun tidur', bio: 'Jurnal harian & catatan perjalanan.', isFollowing: true, followsYou: true },
+    u5: { id: 'u5', name: 'Dimas', initial: 'D', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80', status: 'Mabar malam', bio: 'Push rank santai bareng anak Circle.', isFollowing: false, followsYou: true }
   };
 
   let USERS = JSON.parse(localStorage.getItem('circle_users_v1')) || { ...DEFAULT_USERS };
+  Object.keys(USERS).forEach(uid => {
+    if (typeof USERS[uid].isFollowing !== 'boolean') USERS[uid].isFollowing = true;
+    if (typeof USERS[uid].followsYou !== 'boolean') USERS[uid].followsYou = true;
+    if (!USERS[uid].bio) USERS[uid].bio = USERS[uid].status || 'Anggota lingkaran privat Circle.';
+  });
+
+  const PRESET_AVATARS = [
+    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80',
+    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80'
+  ];
+
+  const PRESET_COVERS = [
+    'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+    'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'
+  ];
+
+  let customCoverImage = localStorage.getItem('circle_custom_cover_v1') || '';
+
+  function applyCustomCoverAndAvatar() {
+    const avatarEl = document.getElementById('userCoverAvatar');
+    if (avatarEl && USERS[CURRENT_USER]?.avatar) {
+      avatarEl.src = USERS[CURRENT_USER].avatar;
+    }
+    if (customCoverImage) {
+      document.documentElement.style.setProperty('--cover-img', `url('${customCoverImage}')`);
+    } else {
+      document.documentElement.style.removeProperty('--cover-img');
+    }
+  }
+
+  function compressImageToDataUrl(file, maxWidth = 1000, quality = 0.82) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(ev.target.result);
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  }
 
   function saveUsers() {
     localStorage.setItem('circle_users_v1', JSON.stringify(USERS));
@@ -1981,10 +2653,58 @@
   ];
 
   const SONG_SNIPPETS = [
-    { id: 's1', title: 'Dreams', artist: 'Fleetwood Mac', duration: '0:15', notes: [349.23, 392.00, 440.00, 392.00, 349.23, 329.63, 349.23] },
-    { id: 's2', title: 'Secukupnya', artist: 'Hindia', duration: '0:15', notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 392.00] },
-    { id: 's3', title: 'Bertaut', artist: 'Nadin Amizah', duration: '0:15', notes: [220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66] },
-    { id: 's4', title: 'Monokrom', artist: 'Tulus', duration: '0:15', notes: [293.66, 369.99, 440.00, 493.88, 440.00, 369.99, 293.66] }
+    {
+      id: 's1',
+      title: 'Dreams',
+      artist: 'Fleetwood Mac',
+      duration: '0:15',
+      notes: [349.23, 392.00, 440.00, 392.00, 349.23, 329.63, 349.23],
+      lyrics: [
+        '♪ Thunder only happens when it’s raining...',
+        '♪ Players only love you when they’re playing...',
+        '♪ Say women, they will come and they will go...',
+        '♪ When the rain washes you clean, you’ll know...'
+      ]
+    },
+    {
+      id: 's2',
+      title: 'Secukupnya',
+      artist: 'Hindia',
+      duration: '0:15',
+      notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 392.00],
+      lyrics: [
+        '♪ Kapan terakhir kali kamu dapat tertidur tenang...',
+        '♪ Tak perlu memikirkan tentang apa yang akan datang...',
+        '♪ Di esok hari, tubuh yang berpatah hati...',
+        '♪ Bergantung pada kerja hati yang tak pernah berhenti...'
+      ]
+    },
+    {
+      id: 's3',
+      title: 'Bertaut',
+      artist: 'Nadin Amizah',
+      duration: '0:15',
+      notes: [220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66],
+      lyrics: [
+        '♪ Bun, hidup berjalan seperti bajingan...',
+        '♪ Seperti landak yang tak punya teman...',
+        '♪ Ia menggonggong bak suara hujan...',
+        '♪ Dan kau pangeranku, mengambil peran...'
+      ]
+    },
+    {
+      id: 's4',
+      title: 'Monokrom',
+      artist: 'Tulus',
+      duration: '0:15',
+      notes: [293.66, 369.99, 440.00, 493.88, 440.00, 369.99, 293.66],
+      lyrics: [
+        '♪ Lembaran foto hitam-putih...',
+        '♪ Aku coba ingat lagi warna bajumu kala itu...',
+        '♪ Kali pertama di hidupku...',
+        '♪ Manusia lain memelukku...'
+      ]
+    }
   ];
 
   const INITIAL_MOMENTS = [
@@ -2057,6 +2777,12 @@
   let selectedSleep = 'sleep';
   let selectedSport = SPORTS_OPTIONS[0];
   let selectedGame = GAMES_OPTIONS[0];
+  let selectedLocationData = {
+    place: 'Gubeng, Surabaya',
+    lat: -7.2654,
+    lng: 112.7519,
+    mapsUrl: 'https://www.google.com/maps?q=-7.2654,112.7519'
+  };
 
   const MOBILE_EMOJIS = [
     '😀','😂','🥹','😍','🥰','😎','🥳','🤩','🤔','😴',
@@ -2088,21 +2814,24 @@
     const iconEl = document.getElementById('themeIcon');
     const labelEl = document.getElementById('themeLabel');
     const greetEl = document.getElementById('greetingTitle');
+    const userName = USERS[CURRENT_USER]?.name || 'Kamu';
 
     if (activePeriod === 'siang') {
-      iconEl.textContent = '☀️';
-      greetEl.textContent = 'Selamat Siang, Kamu';
+      if (iconEl) iconEl.textContent = '☀️';
+      if (greetEl) greetEl.textContent = `Selamat Siang, ${userName}`;
     } else if (activePeriod === 'sore') {
-      iconEl.textContent = '🌅';
-      greetEl.textContent = 'Selamat Sore, Kamu';
+      if (iconEl) iconEl.textContent = '🌅';
+      if (greetEl) greetEl.textContent = `Selamat Sore, ${userName}`;
     } else {
-      iconEl.textContent = '🌙';
-      greetEl.textContent = 'Selamat Malam, Kamu';
+      if (iconEl) iconEl.textContent = '🌙';
+      if (greetEl) greetEl.textContent = `Selamat Malam, ${userName}`;
     }
 
-    labelEl.textContent = currentThemeSetting === 'auto'
-      ? `Auto (${activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1)})`
-      : activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1);
+    if (labelEl) {
+      labelEl.textContent = currentThemeSetting === 'auto'
+        ? `Auto (${activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1)})`
+        : activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1);
+    }
   }
 
   document.getElementById('themeCycleBtn').addEventListener('click', () => {
@@ -2112,7 +2841,7 @@
     applyTheme();
   });
 
-  // 3. Global Interaction Handlers (Declared early so inline HTML handlers always work)
+  // 3. Global Interaction Handlers
   window.openPhotoLightbox = function(imgUrl, caption = '', e) {
     if (e) e.stopPropagation();
     const lb = document.getElementById('photoLightbox');
@@ -2402,6 +3131,12 @@
     if (playingMomentId) {
       const prevTimerEl = document.getElementById(`music-timer-${playingMomentId}`);
       if (prevTimerEl) prevTimerEl.textContent = '▶ 0:15';
+      const prevLyricBar = document.getElementById(`music-lyrics-${playingMomentId}`);
+      if (prevLyricBar) {
+        prevLyricBar.classList.remove('active');
+        const defaultLyric = prevLyricBar.dataset.defaultLyric || 'Ketuk kartu lagu untuk memutar & melihat lirik berjalan';
+        prevLyricBar.innerHTML = `<span>🎵</span><span class="music-lyric-text">${defaultLyric}</span>`;
+      }
     }
     playingMomentId = null;
     if (playTimer) clearTimeout(playTimer);
@@ -2419,10 +3154,27 @@
     stopSnippetPlayback();
     playingMomentId = momentId;
 
+    const snippet = SONG_SNIPPETS.find(s => s.id === snippetId) || SONG_SNIPPETS[0];
+    const lyricsList = snippet.lyrics || ['♪ Memutar potongan lagu...'];
+
     const cardBox = document.getElementById(`music-box-${momentId}`);
     if (cardBox) {
       cardBox.classList.add('playing');
     }
+
+    const updateLyricLine = (elapsedSec) => {
+      const lyricBar = document.getElementById(`music-lyrics-${momentId}`);
+      if (!lyricBar) return;
+      lyricBar.classList.add('active');
+      const lineIdx = Math.min(lyricsList.length - 1, Math.floor((elapsedSec / 15) * lyricsList.length));
+      const currentLine = lyricsList[lineIdx];
+      if (lyricBar.dataset.currentLine !== currentLine) {
+        lyricBar.dataset.currentLine = currentLine;
+        lyricBar.innerHTML = `<span>🎶</span><span class="music-lyric-text">${escapeHtml(currentLine)}</span>`;
+      }
+    };
+
+    updateLyricLine(0);
 
     let remainingSec = 15;
     const timerEl = document.getElementById(`music-timer-${momentId}`);
@@ -2436,9 +3188,9 @@
       }
       const el = document.getElementById(`music-timer-${momentId}`);
       if (el) el.textContent = `0:${String(remainingSec).padStart(2, '0')}`;
+      updateLyricLine(15 - remainingSec);
     }, 1000);
 
-    const snippet = SONG_SNIPPETS.find(s => s.id === snippetId) || SONG_SNIPPETS[0];
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const now = audioCtx.currentTime;
@@ -2541,14 +3293,29 @@
         headlineHtml = `<strong>${user.name}</strong> membagikan foto`;
         if (m.payload.caption) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.caption)}</div>`;
       } else if (m.type === 'location') {
-        if (m.payload.coverImg) {
+        const hasCoords = typeof m.payload.lat === 'number' && typeof m.payload.lng === 'number';
+        const mapsUrl = m.payload.mapsUrl || (hasCoords
+          ? `https://www.google.com/maps?q=${m.payload.lat},${m.payload.lng}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.payload.place || 'Surabaya')}`);
+
+        if (hasCoords) {
+          const embedUrl = `https://maps.google.com/maps?q=${m.payload.lat},${m.payload.lng}&z=16&output=embed`;
+          topMediaHtml = `
+            <div class="gmaps-card-embed">
+              <iframe src="${embedUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="gmaps-open-pill" onclick="event.stopPropagation()">
+                <span>📍</span><span>Buka Google Maps</span>
+              </a>
+            </div>`;
+        } else if (m.payload.coverImg) {
           topMediaHtml = `
             <div class="card-media-top">
               <img class="photo-card-img" src="${m.payload.coverImg}" alt="Lokasi" onclick="openPhotoLightbox('${m.payload.coverImg}', '${escapeHtml(m.payload.place || '')}', event)" />
             </div>`;
         }
-        headlineHtml = `<strong>${user.name}</strong> di ${escapeHtml(m.payload.place)}`;
-        if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
+        headlineHtml = `<strong>${user.name}</strong> di <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--circle-red); text-decoration:none; font-weight:700;">${escapeHtml(m.payload.place)}</a>`;
+        const coordTag = hasCoords ? `<div style="font-size:0.71rem; color:var(--text-muted); margin-top:3px;">Titik GPS: ${m.payload.lat.toFixed(5)}, ${m.payload.lng.toFixed(5)}</div>` : '';
+        subnoteHtml = `${m.payload.note ? `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>` : ''}${coordTag}`;
       } else if (m.type === 'sport') {
         topMediaHtml = `
           <div class="sport-box">
@@ -2574,6 +3341,8 @@
         if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
       } else if (m.type === 'music') {
         const isPlayingThis = playingMomentId === m.id;
+        const snipObj = SONG_SNIPPETS.find(s => s.id === m.payload.snippetId) || SONG_SNIPPETS[0];
+        const firstLyric = snipObj.lyrics?.[0] || '♪ Ketuk lagu untuk memutar lirik';
         headlineHtml = `<strong>${user.name}</strong> mendengarkan`;
         topMediaHtml = `
           <div style="padding: 13px 15px 0;">
@@ -2590,6 +3359,10 @@
                 </div>
                 <span id="music-timer-${m.id}" style="font-size:0.72rem; color:var(--text-muted); font-weight:700; font-variant-numeric: tabular-nums;">▶ 0:15</span>
               </div>
+            </div>
+            <div class="music-lyrics-bar ${isPlayingThis ? 'active' : ''}" id="music-lyrics-${m.id}" data-default-lyric="${escapeHtml(firstLyric)}">
+              <span>${isPlayingThis ? '🎶' : '🎵'}</span>
+              <span class="music-lyric-text">${escapeHtml(firstLyric)}</span>
             </div>
           </div>`;
         headlineHtml = '';
@@ -2620,13 +3393,11 @@
         .map(([em, list]) => `${em} ${list.length}`)
         .join(' ');
 
-      const badgeContent = m.userId === CURRENT_USER
-        ? user.initial
-        : `<img src="${user.avatar}" alt="${user.name}" />`;
+      const badgeContent = `<img src="${user.avatar}" alt="${user.name}" />`;
 
       return `
         <article class="feed-item">
-          <div class="feed-avatar-badge">${badgeContent}</div>
+          <div class="feed-avatar-badge friend-profile-clickable" onclick="openFriendProfile('${user.id}', event)" title="Lihat profil ${escapeHtml(user.name)}">${badgeContent}</div>
           <div class="feed-card">
             ${topMediaHtml}
             <div class="card-body" style="${m.type === 'music' ? 'padding-top: 8px;' : ''}">
@@ -2874,12 +3645,18 @@
     layoutArcItems(true);
   }
 
-  plusBtn.addEventListener('click', () => toggleArcMenu());
+  plusBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleArcMenu();
+  });
+
   arcOverlay.addEventListener('click', () => {
     toggleArcMenu(false);
     composerModal.classList.remove('open');
     closeCalendarPopover();
     addFriendModal.classList.remove('open');
+    profileCustomizeModal.classList.remove('open');
+    friendProfileModal.classList.remove('open');
   });
 
   function onWheelPointerDown(clientX) {
@@ -2936,6 +3713,81 @@
 
   document.getElementById('closeModalBtn').addEventListener('click', () => composerModal.classList.remove('open'));
 
+  function updateLocationPickerPreview(lat, lng, labelText) {
+    selectedLocationData = {
+      place: labelText,
+      lat,
+      lng,
+      mapsUrl: `https://www.google.com/maps?q=${lat},${lng}`
+    };
+    const frameEl = document.getElementById('gmapsPreviewFrame');
+    const coordEl = document.getElementById('gmapsCoordStatus');
+    if (frameEl) {
+      frameEl.src = `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
+    }
+    if (coordEl) {
+      coordEl.textContent = `📍 Titik Google Maps: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    }
+  }
+
+  window.detectCurrentGPSLocation = function() {
+    const statusEl = document.getElementById('gmapsCoordStatus');
+    const placeInput = document.getElementById('fPlace');
+    if (!navigator.geolocation) {
+      if (statusEl) statusEl.textContent = '⚠️ Browser tidak mendukung GPS.';
+      return;
+    }
+    if (statusEl) statusEl.textContent = '🛰️ Mendeteksi titik GPS akurat...';
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        let detectedName = placeInput?.value.trim() || `Lokasi GPS (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+        try {
+          const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=17`);
+          const data = await resp.json();
+          if (data && data.display_name) {
+            const parts = data.display_name.split(',').slice(0, 3).map(s => s.trim());
+            detectedName = parts.join(', ');
+          }
+        } catch (err) {}
+        if (placeInput) placeInput.value = detectedName;
+        updateLocationPickerPreview(lat, lng, detectedName);
+      },
+      () => {
+        if (statusEl) statusEl.textContent = '⚠️ Izin GPS ditolak, gunakan tombol Cari tempat di bawah.';
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
+  window.searchGoogleMapsPlace = async function() {
+    const placeInput = document.getElementById('fPlace');
+    const statusEl = document.getElementById('gmapsCoordStatus');
+    const query = placeInput?.value.trim();
+    if (!query) return;
+    if (statusEl) statusEl.textContent = `🔍 Mencari "${query}" di peta...`;
+    try {
+      const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`);
+      const results = await resp.json();
+      if (results && results.length > 0) {
+        const lat = parseFloat(results[0].lat);
+        const lng = parseFloat(results[0].lon);
+        updateLocationPickerPreview(lat, lng, query);
+      } else {
+        if (statusEl) statusEl.textContent = '⚠️ Titik koordinat spesifik tidak ditemukan, tautan pencarian Google Maps tetap aktif.';
+        selectedLocationData = {
+          place: query,
+          lat: null,
+          lng: null,
+          mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+        };
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = '⚠️ Mode offline: menggunakan nama lokasi langsung.';
+    }
+  };
+
   function openComposer(type) {
     activeMomentType = type;
     if (type === 'text') {
@@ -2960,11 +3812,23 @@
           <input type="text" class="input-box" id="fCaption" placeholder="Cerita di balik foto ini..." />
         </div>`;
     } else if (type === 'location') {
-      modalTitle.textContent = '📍 Check-in Lokasi';
+      modalTitle.textContent = '📍 Check-in Titik Google Maps';
       formDynamicBody.innerHTML = `
         <div class="field-group">
-          <label>Nama Tempat</label>
-          <input type="text" class="input-box" id="fPlace" placeholder="Misal: lantai 4 / Tunjungan Plaza" required />
+          <label>Nama Tempat / Alamat</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" class="input-box" id="fPlace" value="${escapeHtml(selectedLocationData.place)}" placeholder="Misal: Tunjungan Plaza, Surabaya" required />
+            <button type="button" class="gmaps-mini-btn" style="flex:0 0 auto; padding:0 12px;" onclick="searchGoogleMapsPlace()">🔍 Cari</button>
+          </div>
+          <div class="gmaps-action-row">
+            <button type="button" class="gmaps-mini-btn" onclick="detectCurrentGPSLocation()">🎯 Gunakan Titik GPS Saat Ini</button>
+          </div>
+          <div class="gmaps-picker-preview">
+            <iframe id="gmapsPreviewFrame" src="https://maps.google.com/maps?q=${selectedLocationData.lat || -7.2654},${selectedLocationData.lng || 112.7519}&z=16&output=embed" loading="lazy"></iframe>
+          </div>
+          <div id="gmapsCoordStatus" style="font-size:0.72rem; color:var(--text-sub); margin-top:5px;">
+            📍 Titik Google Maps: ${(selectedLocationData.lat || -7.2654).toFixed(5)}, ${(selectedLocationData.lng || 112.7519).toFixed(5)}
+          </div>
         </div>
         <div class="field-group">
           <label>Catatan</label>
@@ -3039,7 +3903,7 @@
       modalTitle.textContent = '🎵 Bagikan Potongan Lagu';
       formDynamicBody.innerHTML = `
         <div class="field-group">
-          <label>Pilih Potongan Lagu (15 Detik)</label>
+          <label>Pilih Potongan Lagu (15 Detik + Lirik Berjalan)</label>
           <select class="input-box" id="fSnippetSelect">
             ${SONG_SNIPPETS.map(s => `<option value="${s.id}">${s.title} — ${s.artist} (${s.duration})</option>`).join('')}
           </select>
@@ -3093,17 +3957,16 @@
       payload = { text: document.getElementById('fText').value.trim() };
     } else if (activeMomentType === 'photo') {
       const file = document.getElementById('fFile').files[0];
-      const imageUrl = await new Promise(res => {
-        const reader = new FileReader();
-        reader.onload = () => res(reader.result);
-        reader.readAsDataURL(file);
-      });
+      const imageUrl = await compressImageToDataUrl(file, 1080, 0.84);
       payload = { imageUrl, caption: document.getElementById('fCaption').value.trim() };
     } else if (activeMomentType === 'location') {
+      const typedPlace = document.getElementById('fPlace').value.trim();
       payload = {
-        place: document.getElementById('fPlace').value.trim(),
+        place: typedPlace,
         note: document.getElementById('fNote').value.trim(),
-        coverImg: 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=800&q=80'
+        lat: selectedLocationData.lat,
+        lng: selectedLocationData.lng,
+        mapsUrl: selectedLocationData.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(typedPlace)}`
       };
     } else if (activeMomentType === 'sleep') {
       payload = { status: selectedSleep, note: document.getElementById('fNote').value.trim() };
@@ -3171,10 +4034,11 @@
     const items = [
       { user: USERS.u2, text: 'memberikan reaksi ❤️ pada lokasimu', time: '12 menit lalu' },
       { user: USERS.u3, text: 'mengomentari foto sore ini: "Seru banget!"', time: '1 jam lalu' },
+      { user: USERS.u5, text: 'mulai mengikutimu di Circle', time: '2 jam lalu' },
       { user: USERS.u5, text: 'selesai bermain Mobile Legends', time: '3 jam lalu' }
     ];
     document.getElementById('activityList').innerHTML = items.map(i => `
-      <div class="activity-row">
+      <div class="activity-row friend-profile-clickable" onclick="openFriendProfile('${i.user.id}', event)">
         <img src="${i.user.avatar}" alt="${i.user.name}" />
         <div>
           <div style="font-size:0.84rem;"><strong>${i.user.name}</strong> ${i.text}</div>
@@ -3183,18 +4047,143 @@
       </div>`).join('');
   }
 
+  window.toggleFollowFriend = function(userId, e) {
+    if (e) e.stopPropagation();
+    if (userId === CURRENT_USER || !USERS[userId]) return;
+    USERS[userId].isFollowing = !USERS[userId].isFollowing;
+    saveUsers();
+    renderFriends();
+    if (friendProfileModal.classList.contains('open') && activeViewedFriendId === userId) {
+      openFriendProfile(userId);
+    }
+  };
+
+  function getFollowRelationBadge(u) {
+    if (u.id === CURRENT_USER) return '';
+    if (u.isFollowing && u.followsYou) {
+      return `<span style="display:inline-block; font-size:0.68rem; font-weight:700; color:#059669; background:rgba(16,185,129,0.14); padding:2px 7px; border-radius:99px; margin-top:3px;">🤝 Saling Mengikuti</span>`;
+    }
+    if (u.followsYou && !u.isFollowing) {
+      return `<span style="display:inline-block; font-size:0.68rem; font-weight:600; color:var(--text-sub); background:var(--bg-subtle); padding:2px 7px; border-radius:99px; margin-top:3px;">Mengikutimu</span>`;
+    }
+    if (u.isFollowing) {
+      return `<span style="display:inline-block; font-size:0.68rem; font-weight:600; color:var(--text-sub); background:var(--bg-subtle); padding:2px 7px; border-radius:99px; margin-top:3px;">Mengikuti</span>`;
+    }
+    return '';
+  }
+
   function renderFriends() {
     updateFriendsCounters();
-    document.getElementById('friendsList').innerHTML = Object.values(USERS).map(u => `
-      <div class="friend-row">
-        <img src="${u.avatar}" alt="${u.name}" />
-        <div style="flex:1; min-width:0;">
-          <div style="font-size:0.88rem; font-weight:700;">${escapeHtml(u.name)}</div>
-          <div style="font-size:0.76rem; color:var(--text-sub);">${escapeHtml(u.status)}</div>
-        </div>
-        ${u.id !== CURRENT_USER ? `<button type="button" class="btn-remove-friend" onclick="removeFriend('${u.id}')">Keluarkan</button>` : ''}
-      </div>`).join('');
+    document.getElementById('friendsList').innerHTML = Object.values(USERS).map(u => {
+      const isSelf = u.id === CURRENT_USER;
+      const isMutual = u.isFollowing && u.followsYou;
+      const followBtnLabel = isMutual ? '✓ Saling Ikuti' : (u.isFollowing ? 'Mengikuti' : '+ Ikuti Balik');
+      const followBtnClass = isMutual ? 'btn-follow-toggle mutual' : (u.isFollowing ? 'btn-follow-toggle following' : 'btn-follow-toggle');
+
+      return `
+        <div class="friend-row">
+          <img class="friend-profile-clickable" src="${u.avatar}" alt="${u.name}" onclick="openFriendProfile('${u.id}', event)" />
+          <div class="friend-profile-clickable" style="flex:1; min-width:0;" onclick="openFriendProfile('${u.id}', event)">
+            <div style="font-size:0.88rem; font-weight:700;">${escapeHtml(u.name)}</div>
+            <div style="font-size:0.75rem; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.status)}</div>
+            ${getFollowRelationBadge(u)}
+          </div>
+          ${!isSelf ? `
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button type="button" class="${followBtnClass}" onclick="toggleFollowFriend('${u.id}', event)">${followBtnLabel}</button>
+              <button type="button" class="btn-remove-friend" style="margin-left:0;" onclick="removeFriend('${u.id}')" title="Keluarkan dari Circle">✕</button>
+            </div>` : ''}
+        </div>`;
+    }).join('');
   }
+
+  // Friend Profile Detail Modal
+  const friendProfileModal = document.getElementById('friendProfileModal');
+  const friendProfileContent = document.getElementById('friendProfileContent');
+  let activeViewedFriendId = null;
+
+  document.getElementById('closeFriendProfileBtn').addEventListener('click', () => {
+    friendProfileModal.classList.remove('open');
+  });
+
+  window.openFriendProfile = function(userId, e) {
+    if (e) e.stopPropagation();
+    const u = USERS[userId];
+    if (!u) return;
+    activeViewedFriendId = userId;
+
+    const isSelf = u.id === CURRENT_USER;
+    const isMutual = u.isFollowing && u.followsYou;
+    const userMoments = state.moments
+      .filter(m => m.userId === userId)
+      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+    const relationText = isSelf
+      ? '👑 Akun Profilmu'
+      : (isMutual ? '🤝 Saling Mengikuti' : (u.followsYou ? '👋 Mengikutimu' : (u.isFollowing ? '✓ Kamu Mengikuti' : 'Anggota Circle')));
+
+    const actionBtnHtml = isSelf
+      ? `<button type="button" class="btn-primary-red" onclick="friendProfileModal.classList.remove('open'); openProfileCustomizeModal();">✏️ Edit Foto Profil & Sampul</button>`
+      : `<button type="button" class="btn-primary-red" style="${isMutual ? 'background:#059669;' : (u.isFollowing ? 'background:var(--bg-subtle); color:var(--text-main); border:1px solid var(--border-soft);' : '')}" onclick="toggleFollowFriend('${u.id}', event)">
+          ${isMutual ? '✓ Saling Mengikuti (Ketuk untuk Batal)' : (u.isFollowing ? '✓ Mengikuti' : '+ Ikuti Balik Sekarang')}
+        </button>`;
+
+    const recentHtml = userMoments.length > 0
+      ? userMoments.slice(0, 3).map(m => {
+          let desc = 'Membagikan momen';
+          if (m.type === 'text') desc = `✍️ "${escapeHtml(m.payload.text)}"`;
+          else if (m.type === 'photo') desc = `📷 Foto${m.payload.caption ? ': ' + escapeHtml(m.payload.caption) : ''}`;
+          else if (m.type === 'location') desc = `📍 Check-in di ${escapeHtml(m.payload.place)}`;
+          else if (m.type === 'music') desc = `🎵 Mendengarkan ${escapeHtml(m.payload.title)} — ${escapeHtml(m.payload.artist)}`;
+          else if (m.type === 'sport') desc = `${m.payload.icon} Olahraga ${escapeHtml(m.payload.sportName)} (${escapeHtml(m.payload.duration)})`;
+          else if (m.type === 'game') desc = `${m.payload.icon} Bermain ${escapeHtml(m.payload.gameName)}`;
+          else if (m.type === 'voice') desc = `🎙️ Mengirim pesan suara (${m.payload.duration} detik)`;
+          return `
+            <div class="friend-recent-item">
+              <div style="color:var(--text-main); font-weight:600;">${desc}</div>
+              <div style="font-size:0.7rem; color:var(--text-muted); margin-top:3px;">${formatRelativeStamp(m.timestamp)}</div>
+            </div>`;
+        }).join('')
+      : `<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:12px 0;">Belum ada unggahan terbaru dari ${escapeHtml(u.name)}.</div>`;
+
+    document.getElementById('fpModalHeaderTitle').textContent = `Profil ${u.name}`;
+    friendProfileContent.innerHTML = `
+      <div class="friend-profile-hero">
+        <img src="${u.avatar}" alt="${escapeHtml(u.name)}" onclick="openPhotoLightbox('${u.avatar}', '${escapeHtml(u.name)} — ${escapeHtml(u.status)}', event)" title="Ketuk untuk perbesar foto" />
+        <h4 style="font-size:1.05rem; font-weight:700; margin-top:8px;">${escapeHtml(u.name)}</h4>
+        <p style="font-size:0.76rem; opacity:0.9; margin-top:2px;">${escapeHtml(u.status)}</p>
+        <div class="mutual-pill">${relationText}</div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--text-sub); text-align:center; margin-bottom:12px; line-height:1.45;">
+        "${escapeHtml(u.bio || u.status)}"
+      </p>
+
+      <div class="friend-stats-strip">
+        <div class="friend-stat-box">
+          <strong>${userMoments.length}</strong>
+          <span>Momen</span>
+        </div>
+        <div class="friend-stat-box">
+          <strong>${isSelf ? Object.values(USERS).filter(x => x.id !== CURRENT_USER && x.isFollowing).length : (u.isFollowing ? 'Ya' : 'Belum')}</strong>
+          <span>${isSelf ? 'Mengikuti' : 'Kamu Ikuti'}</span>
+        </div>
+        <div class="friend-stat-box">
+          <strong>${isSelf ? Object.values(USERS).filter(x => x.id !== CURRENT_USER && x.followsYou).length : (u.followsYou ? 'Ya' : 'Belum')}</strong>
+          <span>${isSelf ? 'Pengikut' : 'Mengikutimu'}</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        ${actionBtnHtml}
+      </div>
+
+      <div style="font-size:0.78rem; font-weight:700; color:var(--text-sub); margin-bottom:8px;">Momen Terbaru ${escapeHtml(u.name)}</div>
+      ${recentHtml}
+    `;
+
+    friendProfileModal.classList.add('open');
+  };
 
   // Add & Remove Friend Handlers
   const addFriendModal = document.getElementById('addFriendModal');
@@ -3230,7 +4219,10 @@
       name,
       initial: name.charAt(0).toUpperCase(),
       avatar,
-      status
+      status,
+      bio: status,
+      isFollowing: true,
+      followsYou: true
     };
 
     saveUsers();
@@ -3246,6 +4238,94 @@
     renderFriends();
     renderTimeline();
   };
+
+  // Profile & Wallpaper Customizer Handlers
+  const profileCustomizeModal = document.getElementById('profileCustomizeModal');
+  let draftAvatarUrl = '';
+  let draftCoverUrl = '';
+
+  window.openProfileCustomizeModal = function() {
+    draftAvatarUrl = USERS[CURRENT_USER]?.avatar || PRESET_AVATARS[0];
+    draftCoverUrl = customCoverImage || PRESET_COVERS[0];
+
+    document.getElementById('previewAvatarImg').src = draftAvatarUrl;
+    document.getElementById('previewCoverImg').src = draftCoverUrl;
+    document.getElementById('customAvatarFile').value = '';
+    document.getElementById('customCoverFile').value = '';
+
+    document.getElementById('presetAvatarRow').innerHTML = PRESET_AVATARS.map(url =>
+      `<img src="${url}" class="preset-thumb-btn round" onclick="selectPresetAvatar('${url}')" alt="Preset Avatar" />`
+    ).join('');
+
+    document.getElementById('presetCoverRow').innerHTML = PRESET_COVERS.map(url =>
+      `<img src="${url}" class="preset-thumb-btn" onclick="selectPresetCover('${url}')" alt="Preset Sampul" />`
+    ).join('');
+
+    profileCustomizeModal.classList.add('open');
+  };
+
+  window.selectPresetAvatar = function(url) {
+    draftAvatarUrl = url;
+    document.getElementById('previewAvatarImg').src = url;
+  };
+
+  window.selectPresetCover = function(url) {
+    draftCoverUrl = url;
+    document.getElementById('previewCoverImg').src = url;
+  };
+
+  window.resetProfileAndCover = function() {
+    draftAvatarUrl = DEFAULT_USERS.u1.avatar;
+    draftCoverUrl = '';
+    customCoverImage = '';
+    localStorage.removeItem('circle_custom_cover_v1');
+    USERS[CURRENT_USER].avatar = draftAvatarUrl;
+    saveUsers();
+    applyCustomCoverAndAvatar();
+    renderTimeline();
+    renderFriends();
+    profileCustomizeModal.classList.remove('open');
+  };
+
+  document.getElementById('closeProfileCustomizeBtn').addEventListener('click', () => {
+    profileCustomizeModal.classList.remove('open');
+  });
+
+  document.getElementById('customAvatarFile').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressImageToDataUrl(file, 400, 0.85);
+    if (dataUrl) {
+      draftAvatarUrl = dataUrl;
+      document.getElementById('previewAvatarImg').src = dataUrl;
+    }
+  });
+
+  document.getElementById('customCoverFile').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await compressImageToDataUrl(file, 1080, 0.82);
+    if (dataUrl) {
+      draftCoverUrl = dataUrl;
+      document.getElementById('previewCoverImg').src = dataUrl;
+    }
+  });
+
+  document.getElementById('profileCustomizeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (draftAvatarUrl) {
+      USERS[CURRENT_USER].avatar = draftAvatarUrl;
+      saveUsers();
+    }
+    if (draftCoverUrl) {
+      customCoverImage = draftCoverUrl;
+      localStorage.setItem('circle_custom_cover_v1', customCoverImage);
+    }
+    applyCustomCoverAndAvatar();
+    renderTimeline();
+    renderFriends();
+    profileCustomizeModal.classList.remove('open');
+  });
 
   function renderMomentsGrid() {
     const photos = state.moments.filter(m => m.type === 'photo' && passesDateRange(m.timestamp, momentsDateRange));
@@ -3305,6 +4385,7 @@
 
   // Boot
   updateFriendsCounters();
+  applyCustomCoverAndAvatar();
   applyTheme();
   syncLoginState();
   renderTimeline();
