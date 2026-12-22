@@ -312,6 +312,50 @@
       text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
 
+    /* Quick Mood / Status Bar */
+    .quick-mood-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border-soft);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-mood-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-mood-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .quick-mood-pill:active {
+      transform: scale(0.95);
+    }
+
+    .quick-mood-pill.active {
+      background: rgba(230, 46, 37, 0.12);
+      border-color: var(--circle-red);
+      color: var(--circle-red);
+    }
+
     /* Tab Views */
     .tab-view {
       display: none;
@@ -2148,6 +2192,35 @@
       text-align: center;
       margin-bottom: 16px;
     }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .auth-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-mode-btn.active {
+      background: var(--bg-card);
+      color: var(--circle-red);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
   </style>
 </head>
 <body>
@@ -2160,18 +2233,22 @@
     <p>Jurnal privat hanya untuk teman dekatmu</p>
   </div>
   <div class="login-card">
-    <h2>Masuk ke Lingkaran</h2>
-    <p class="login-sub">Sederhana, hangat, tanpa kebisingan.</p>
+    <div class="auth-mode-tabs" id="authModeTabs">
+      <button type="button" class="auth-mode-btn active" id="authTabLogin" onclick="setAuthMode('login')">Masuk Akun</button>
+      <button type="button" class="auth-mode-btn" id="authTabRegister" onclick="setAuthMode('register')">Buat Akun Baru</button>
+    </div>
+    <h2 id="authCardTitle">Masuk ke Lingkaran</h2>
+    <p class="login-sub" id="authCardSub">Sederhana, hangat, tanpa kebisingan.</p>
     <form id="loginForm">
       <div class="field-group">
-        <label>Nama Panggilan</label>
+        <label id="loginNameLabel">Nama Panggilan</label>
         <input type="text" class="input-box" id="loginNameInput" placeholder="Masukkan namamu (misal: Kamu)" required />
       </div>
       <div class="field-group">
-        <label>Kata Sandi / PIN Lingkaran</label>
+        <label id="loginPassLabel">Kata Sandi / PIN Lingkaran</label>
         <input type="password" class="input-box" id="loginPassInput" placeholder="••••••••" required />
       </div>
-      <button type="submit" class="btn-primary-red">Masuk ke Circle</button>
+      <button type="submit" class="btn-primary-red" id="loginSubmitBtn">Masuk ke Circle</button>
     </form>
   </div>
 </div>
@@ -2227,6 +2304,8 @@
       </div>
       <button type="button" class="cover-edit-btn" onclick="openProfileCustomizeModal()" title="Ubah Wallpaper & Foto Profil">🖼️ Ganti Sampul</button>
     </div>
+
+    <div class="quick-mood-bar" id="quickMoodBar" aria-label="Status Suasana Singkat"></div>
 
     <div class="timeline-container" id="timelineFeed"></div>
   </section>
@@ -2588,6 +2667,69 @@
     if (!USERS[uid].bio) USERS[uid].bio = USERS[uid].status || 'Anggota lingkaran privat Circle.';
   });
 
+  const QUICK_MOOD_PRESETS = [
+    { emoji: '☕', label: 'Lagi ngopi' },
+    { emoji: '🎧', label: 'Dengerin lagu' },
+    { emoji: '📚', label: 'Fokus nugas' },
+    { emoji: '😴', label: 'Ngantuk' },
+    { emoji: '🎮', label: 'Lagi mabar' },
+    { emoji: '🏃', label: 'Lagi olahraga' },
+    { emoji: '🍜', label: 'Cari makan' },
+    { emoji: '✨', label: 'Santai aja' }
+  ];
+
+  function renderQuickMoodBar() {
+    const bar = document.getElementById('quickMoodBar');
+    if (!bar) return;
+    const currentStatus = USERS[CURRENT_USER]?.status || '';
+    const isPresetActive = QUICK_MOOD_PRESETS.some(p => `${p.emoji} ${p.label}` === currentStatus);
+
+    const pillsHtml = QUICK_MOOD_PRESETS.map(p => {
+      const fullText = `${p.emoji} ${p.label}`;
+      const active = currentStatus === fullText ? 'active' : '';
+      return `<button type="button" class="quick-mood-pill ${active}" onclick="setQuickMoodStatus('${escapeHtml(fullText)}')"><span>${p.emoji}</span><span>${p.label}</span></button>`;
+    }).join('');
+
+    const customBtnLabel = (!isPresetActive && currentStatus && !currentStatus.startsWith('Online') && !currentStatus.startsWith('Offline'))
+      ? escapeHtml(currentStatus)
+      : '✏️ Status lain';
+    const customBtnActive = (!isPresetActive && currentStatus && !currentStatus.startsWith('Online') && !currentStatus.startsWith('Offline')) ? 'active' : '';
+
+    bar.innerHTML = pillsHtml + `<button type="button" class="quick-mood-pill ${customBtnActive}" onclick="promptCustomQuickMood()">${customBtnLabel}</button>`;
+  }
+
+  function updateCoverSubtitleStatus() {
+    const subEl = document.getElementById('weatherSubtitle');
+    if (!subEl) return;
+    const st = USERS[CURRENT_USER]?.status || '';
+    subEl.textContent = st && !st.startsWith('Offline')
+      ? `Surabaya • ${st}`
+      : 'Surabaya • Lingkaran Privat';
+  }
+
+  window.setQuickMoodStatus = function(statusText) {
+    if (!USERS[CURRENT_USER]) return;
+    const current = USERS[CURRENT_USER].status || '';
+    const nextStatus = current === statusText ? 'Online • Surabaya' : statusText;
+    USERS[CURRENT_USER].status = nextStatus;
+    USERS[CURRENT_USER].bio = nextStatus;
+    USERS[CURRENT_USER].lastActiveAt = new Date().toISOString();
+    saveUsers();
+    renderQuickMoodBar();
+    updateCoverSubtitleStatus();
+    renderFriends();
+    pushCloudSync();
+  };
+
+  window.promptCustomQuickMood = function() {
+    const current = USERS[CURRENT_USER]?.status || '';
+    const initialVal = (!current.startsWith('Online') && !current.startsWith('Offline')) ? current : '';
+    const custom = window.prompt('Tulis status singkatmu (tampil langsung di profilmu di HP teman):', initialVal);
+    if (custom === null) return;
+    const trimmed = custom.trim();
+    window.setQuickMoodStatus(trimmed || 'Online • Surabaya');
+  };
+
   const PRESET_AVATARS = [
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
     'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
@@ -2876,6 +3018,7 @@
         const selfUser = USERS[CURRENT_USER];
         USERS = { ...USERS, ...data.users, [CURRENT_USER]: selfUser };
         saveUsers();
+        renderFriends();
       }
       if (Array.isArray(data.moments)) {
         const prevMap = new Map(state.moments.map(item => [item.id, item]));
@@ -3092,14 +3235,6 @@
     pushCloudSync();
   };
 
-  window.deleteMoment = function(momentId, e) {
-    if (e) e.stopPropagation();
-    state.moments = state.moments.filter(m => m.id !== momentId);
-    saveState();
-    renderTimeline();
-    renderMomentsGrid();
-  };
-
   // Walkie-Talkie Recording & Interactive Waveform Engine
   let wtMediaRecorder = null;
   let wtChunks = [];
@@ -3294,7 +3429,10 @@
   // Spotify Preview & Synth Playback
   function stopSnippetPlayback() {
     if (activeMusicAudio) {
-      activeMusicAudio.pause();
+      try {
+        activeMusicAudio.pause();
+        activeMusicAudio.src = '';
+      } catch (err) {}
       activeMusicAudio = null;
     }
     if (playingMomentId) {
@@ -3308,6 +3446,35 @@
     if (musicLyricInterval) clearInterval(musicLyricInterval);
     document.querySelectorAll('.music-inner-card').forEach(el => el.classList.remove('playing'));
     document.querySelectorAll('.album-track-row').forEach(el => el.classList.remove('playing'));
+  }
+
+  function playSynthFallback(snip) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx || audioCtx.state === 'closed') {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      const now = audioCtx.currentTime + 0.03;
+      const notes = snip?.notes || [349.23, 392.00, 440.00, 392.00, 349.23, 329.63, 349.23];
+      for (let i = 0; i < 24; i++) {
+        const freq = notes[i % notes.length];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.42);
+        gain.gain.setValueAtTime(0.001, now + i * 0.42);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.42 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.42 + 0.40);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.42);
+        osc.stop(now + i * 0.42 + 0.41);
+      }
+    } catch (err) {}
   }
 
   function getMomentLyrics(payload, snippetId) {
@@ -3340,40 +3507,33 @@
     playingTrackKey = currentKey;
 
     const previewUrl = trackObj.previewUrl || payload.previewUrl || '';
+    const snip = SONG_SNIPPETS.find(s => s.id === snippetId || s.title === payload.title) || SONG_SNIPPETS[0];
     const lyricsList = getMomentLyrics(payload, snippetId);
     let lyricStep = 0;
     let remainingSec = 15;
-    const timerEl = document.getElementById(`music-timer-${momentId}`);
-    if (timerEl) timerEl.textContent = `0:${String(remainingSec).padStart(2, '0')}`;
 
     if (previewUrl) {
-      activeMusicAudio = new Audio(previewUrl);
-      activeMusicAudio.onended = () => {
+      const audio = document.createElement('audio');
+      audio.src = previewUrl;
+      audio.preload = 'auto';
+      audio.playsInline = true;
+      audio.volume = 1.0;
+      activeMusicAudio = audio;
+      audio.onended = () => {
         stopSnippetPlayback();
         renderTimeline();
       };
-      activeMusicAudio.play().catch(() => {});
+      audio.onerror = () => {
+        if (playingMomentId === momentId) playSynthFallback(snip);
+      };
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (playingMomentId === momentId) playSynthFallback(snip);
+        });
+      }
     } else {
-      const snip = SONG_SNIPPETS.find(s => s.id === snippetId) || SONG_SNIPPETS[0];
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime;
-        const notes = snip.notes || [261.63, 329.63, 392.00, 329.63];
-        for (let i = 0; i < 16; i++) {
-          const freq = notes[i % notes.length];
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.35);
-          gain.gain.setValueAtTime(0.001, now + i * 0.35);
-          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.35 + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.35 + 0.33);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.35);
-          osc.stop(now + i * 0.35 + 0.34);
-        }
-      } catch (err) {}
+      playSynthFallback(snip);
     }
 
     musicLyricInterval = setInterval(() => {
@@ -3605,7 +3765,7 @@
     }
 
     const cardsHtml = await Promise.all(filtered.map(async m => {
-      const user = USERS[m.userId] || USERS.u1;
+      const user = USERS[m.userId] || USERS[CURRENT_USER];
       const isPopoverOpen = openPopoverId === m.id;
       let topMediaHtml = '';
       let headlineHtml = '';
@@ -4978,17 +5138,65 @@
   const loginForm = document.getElementById('loginForm');
   const loginNameInput = document.getElementById('loginNameInput');
   const loginPassInput = document.getElementById('loginPassInput');
+  let authMode = 'login';
+
+  window.setAuthMode = function(mode) {
+    authMode = mode === 'register' ? 'register' : 'login';
+    const tabLogin = document.getElementById('authTabLogin');
+    const tabReg = document.getElementById('authTabRegister');
+    const titleEl = document.getElementById('authCardTitle');
+    const subEl = document.getElementById('authCardSub');
+    const nameLabel = document.getElementById('loginNameLabel');
+    const passLabel = document.getElementById('loginPassLabel');
+    const btnEl = document.getElementById('loginSubmitBtn');
+
+    if (tabLogin) tabLogin.classList.toggle('active', authMode === 'login');
+    if (tabReg) tabReg.classList.toggle('active', authMode === 'register');
+    if (titleEl) titleEl.textContent = authMode === 'register' ? 'Buat Akun Baru' : 'Masuk ke Lingkaran';
+    if (subEl) {
+      subEl.style.color = '';
+      subEl.textContent = authMode === 'register'
+        ? 'Daftarkan akun barumu terlebih dahulu, lalu login untuk masuk.'
+        : 'Sederhana, hangat, tanpa kebisingan.';
+    }
+    if (nameLabel) nameLabel.textContent = authMode === 'register' ? 'Nama Panggilan Baru' : 'Nama Panggilan';
+    if (passLabel) passLabel.textContent = authMode === 'register' ? 'Buat Kata Sandi / PIN Lingkaran' : 'Kata Sandi / PIN Lingkaran';
+    if (btnEl) btnEl.textContent = authMode === 'register' ? 'Daftar Akun Baru' : 'Masuk ke Circle';
+
+    if (authMode === 'register') {
+      loginNameInput.value = '';
+      loginPassInput.value = '';
+      loginNameInput.placeholder = 'Masukkan nama panggilan barumu';
+      loginNameInput.focus();
+    } else {
+      loginNameInput.placeholder = 'Masukkan namamu (misal: Kamu)';
+    }
+  };
 
   function syncLoginState() {
     const savedSession = JSON.parse(localStorage.getItem('circle_auth_user') || 'null');
     if (savedSession && savedSession.name) {
       USERS[CURRENT_USER].name = savedSession.name;
       USERS[CURRENT_USER].initial = savedSession.name.charAt(0).toUpperCase();
+      if (!USERS[CURRENT_USER].status || USERS[CURRENT_USER].status.startsWith('Offline')) {
+        USERS[CURRENT_USER].status = 'Online • Surabaya';
+      }
+      USERS[CURRENT_USER].isOnline = true;
+      USERS[CURRENT_USER].lastActiveAt = new Date().toISOString();
+      saveUsers();
       loginScreen.classList.add('hidden');
       applyTheme();
+      renderQuickMoodBar();
+      updateCoverSubtitleStatus();
     } else {
-      loginNameInput.value = USERS[CURRENT_USER]?.name || 'Kamu';
-      loginPassInput.value = '123456';
+      USERS[CURRENT_USER].status = 'Offline';
+      USERS[CURRENT_USER].isOnline = false;
+      saveUsers();
+      const registeredAccounts = JSON.parse(localStorage.getItem('circle_registered_accounts_v1') || '[]');
+      const lastAccount = registeredAccounts[registeredAccounts.length - 1];
+      setAuthMode('login');
+      loginNameInput.value = lastAccount?.name || USERS[CURRENT_USER]?.name || 'Kamu';
+      loginPassInput.value = lastAccount ? '' : '123456';
       loginScreen.classList.remove('hidden');
     }
   }
@@ -4996,12 +5204,66 @@
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const enteredName = loginNameInput.value.trim() || 'Kamu';
+    const enteredPass = loginPassInput.value.trim();
+    const subEl = document.getElementById('authCardSub');
+    if (!enteredName || !enteredPass) return;
+
+    const registeredAccounts = JSON.parse(localStorage.getItem('circle_registered_accounts_v1') || '[]');
+
+    // Buat Akun Baru: simpan akun lalu arahkan ke form Masuk Akun (login dulu, tidak langsung masuk)
+    if (authMode === 'register') {
+      const existingIdx = registeredAccounts.findIndex(acc => acc.name.toLowerCase() === enteredName.toLowerCase());
+      if (existingIdx > -1) {
+        registeredAccounts[existingIdx] = { name: enteredName, pin: enteredPass, updatedAt: new Date().toISOString() };
+      } else {
+        registeredAccounts.push({ name: enteredName, pin: enteredPass, createdAt: new Date().toISOString() });
+      }
+      localStorage.setItem('circle_registered_accounts_v1', JSON.stringify(registeredAccounts));
+      localStorage.removeItem('circle_auth_user');
+
+      USERS[CURRENT_USER].name = enteredName;
+      USERS[CURRENT_USER].initial = enteredName.charAt(0).toUpperCase();
+      USERS[CURRENT_USER].status = 'Offline';
+      USERS[CURRENT_USER].isOnline = false;
+      saveUsers();
+
+      setAuthMode('login');
+      loginNameInput.value = enteredName;
+      loginPassInput.value = '';
+      loginPassInput.focus();
+      if (subEl) {
+        subEl.style.color = '#059669';
+        subEl.textContent = `✅ Akun "${enteredName}" berhasil dibuat! Silakan login terlebih dahulu.`;
+      }
+      pushCloudSync();
+      return;
+    }
+
+    // Masuk Akun (Login)
+    const matchedAccount = registeredAccounts.find(acc => acc.name.toLowerCase() === enteredName.toLowerCase());
+    if (matchedAccount && matchedAccount.pin !== enteredPass) {
+      if (subEl) {
+        subEl.style.color = 'var(--circle-red)';
+        subEl.textContent = '❌ Kata sandi / PIN tidak sesuai dengan akun yang didaftarkan.';
+      }
+      return;
+    }
+
     USERS[CURRENT_USER].name = enteredName;
     USERS[CURRENT_USER].initial = enteredName.charAt(0).toUpperCase();
+    USERS[CURRENT_USER].status = 'Online • Surabaya';
+    USERS[CURRENT_USER].isOnline = true;
+    USERS[CURRENT_USER].lastActiveAt = new Date().toISOString();
     saveUsers();
     localStorage.setItem('circle_auth_user', JSON.stringify({ name: enteredName }));
+    if (subEl) {
+      subEl.style.color = '';
+      subEl.textContent = 'Sederhana, hangat, tanpa kebisingan.';
+    }
     loginScreen.classList.add('hidden');
     applyTheme();
+    renderQuickMoodBar();
+    updateCoverSubtitleStatus();
     renderTimeline();
     renderFriends();
     pushCloudSync();
@@ -5009,7 +5271,21 @@
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
     localStorage.removeItem('circle_auth_user');
+    USERS[CURRENT_USER].status = 'Offline';
+    USERS[CURRENT_USER].isOnline = false;
+    USERS[CURRENT_USER].lastActiveAt = new Date().toISOString();
+    saveUsers();
+    renderFriends();
+    pushCloudSync();
     syncLoginState();
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (!localStorage.getItem('circle_auth_user')) return;
+    USERS[CURRENT_USER].status = 'Offline';
+    USERS[CURRENT_USER].isOnline = false;
+    USERS[CURRENT_USER].lastActiveAt = new Date().toISOString();
+    saveUsers();
   });
 
   const THEME_MODES = ['auto', 'siang', 'sore', 'malam'];
@@ -5044,6 +5320,8 @@
   applyCustomCoverAndAvatar();
   applyTheme();
   syncLoginState();
+  renderQuickMoodBar();
+  updateCoverSubtitleStatus();
   renderTimeline();
   renderMomentsGrid();
   renderActivity();
