@@ -1282,6 +1282,29 @@
       font-size: 0.66rem;
       font-weight: 600;
       cursor: pointer;
+      position: relative;
+    }
+
+    .nav-badge-dot {
+      position: absolute;
+      top: 4px;
+      right: 24%;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--circle-red);
+      color: #FFFFFF;
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--bg-nav);
+    }
+
+    .nav-badge-dot.visible {
+      display: inline-flex;
     }
 
     .nav-tab.active {
@@ -2211,7 +2234,10 @@
   <!-- TAB 2: AKTIVITAS -->
   <section id="tab-activity" class="tab-view">
     <div class="section-card">
-      <div class="section-title">Aktivitas Lingkaran</div>
+      <div class="friend-header-bar">
+        <div class="section-title" style="margin-bottom:0;">Aktivitas Lingkaran</div>
+        <button type="button" class="btn-remove-friend" onclick="markAllActivitiesRead()">Tandai Dibaca</button>
+      </div>
       <div id="activityList"></div>
     </div>
   </section>
@@ -2248,6 +2274,7 @@
       <span>Timeline</span>
     </button>
     <button class="nav-tab" data-target="activity" onclick="switchTab('activity')">
+      <span class="nav-badge-dot" id="activityNavBadge">0</span>
       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>Aktivitas</span>
     </button>
@@ -2851,17 +2878,27 @@
         saveUsers();
       }
       if (Array.isArray(data.moments)) {
-        const mergedMap = new Map(
-          [...state.moments, ...data.moments]
-            .filter(item => item && item.id)
-            .map(item => [item.id, item])
-        );
+        const prevMap = new Map(state.moments.map(item => [item.id, item]));
+        const mergedMap = new Map();
+        [...state.moments, ...data.moments]
+          .filter(item => item && item.id)
+          .forEach(item => {
+            const localCopy = prevMap.get(item.id);
+            if (localCopy && localCopy.payload?.imageUrl && !item.payload?.imageUrl) {
+              item.payload.imageUrl = localCopy.payload.imageUrl;
+            }
+            if (localCopy && localCopy.payload?.coverImg && !item.payload?.coverImg) {
+              item.payload.coverImg = localCopy.payload.coverImg;
+            }
+            mergedMap.set(item.id, item);
+          });
         state.moments = Array.from(mergedMap.values())
           .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
           .slice(0, 120);
         saveState();
         await renderTimeline();
         await renderMomentsGrid();
+        renderActivity();
       }
       if (pill) pill.textContent = 'Live';
     } catch (err) {
@@ -2877,17 +2914,25 @@
       Object.entries(USERS).forEach(([uid, u]) => {
         cleanUsers[uid] = {
           ...u,
-          avatar: (u.avatar || '').startsWith('data:') ? DEFAULT_USERS[CURRENT_USER].avatar : u.avatar
+          avatar: (u.avatar || '').startsWith('data:') && u.avatar.length > 35000
+            ? DEFAULT_USERS[CURRENT_USER].avatar
+            : u.avatar
         };
       });
-      const cleanMoments = state.moments.slice(0, 80).map(m => ({
-        ...m,
-        payload: {
-          ...(m.payload || {}),
-          imageUrl: (m.payload?.imageUrl || '').startsWith('data:') ? '' : (m.payload?.imageUrl || ''),
-          coverImg: (m.payload?.coverImg || '').startsWith('data:') ? '' : (m.payload?.coverImg || '')
-        }
-      }));
+      const cleanMoments = state.moments.slice(0, 60).map(m => {
+        const imgUrl = m.payload?.imageUrl || '';
+        const covImg = m.payload?.coverImg || '';
+        const safeImgUrl = imgUrl.startsWith('data:') && imgUrl.length > 180000 ? '' : imgUrl;
+        const safeCovImg = covImg.startsWith('data:') && covImg.length > 160000 ? '' : covImg;
+        return {
+          ...m,
+          payload: {
+            ...(m.payload || {}),
+            imageUrl: safeImgUrl,
+            coverImg: safeCovImg
+          }
+        };
+      });
       await fetch(cfg.endpoint.replace(/\/$/, ''), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -4178,12 +4223,16 @@
           </div>
         </div>`;
     } else if (type === 'photo') {
-      modalTitle.textContent = '📷 Unggah Foto / Video';
+      modalTitle.textContent = '📷 Unggah Moment Bersama (Foto / Video)';
       formDynamicBody.innerHTML = `
         <div class="field-group">
-          <label>Pilih Foto atau Video</label>
-          <input type="file" class="input-box" id="fFile" accept="image/*,video/*" required />
+          <label>Pilih Foto atau Video dari Perangkat</label>
+          <input type="file" class="input-box" id="fFile" accept="image/*,video/*" />
           <div id="fMediaPreviewWrap" style="margin-top:8px;"></div>
+        </div>
+        <div class="field-group">
+          <label>Atau Tautan Video / Foto Bersama (URL Publik — Opsional)</label>
+          <input type="url" class="input-box" id="fSharedMediaUrl" placeholder="https://... (agar video HD bisa diputar langsung di HP teman)" />
         </div>
         <div class="field-group">
           <label>Keterangan</label>
@@ -4199,9 +4248,9 @@
           if (!file || !previewWrap) return;
           const previewUrl = URL.createObjectURL(file);
           if (file.type.startsWith('video/')) {
-            previewWrap.innerHTML = `<video src="${previewUrl}" controls playsinline style="width:100%; max-height:200px; border-radius:12px; background:#000;"></video>`;
+            previewWrap.innerHTML = `<video src="${previewUrl}" controls playsinline style="width:100%; max-height:200px; border-radius:12px; background:#000;"></video><div style="font-size:0.7rem; color:var(--text-sub); margin-top:4px;">💡 Video lokal tersimpan di HP ini. Tempel tautan video di atas bila ingin diputar langsung di HP teman.</div>`;
           } else {
-            previewWrap.innerHTML = `<img src="${previewUrl}" alt="Pratinjau foto" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px;" />`;
+            previewWrap.innerHTML = `<img src="${previewUrl}" alt="Pratinjau foto" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px;" /><div style="font-size:0.7rem; color:#059669; margin-top:4px;">✅ Foto otomatis disinkronkan ke Timeline teman</div>`;
           }
         });
       }, 0);
@@ -4397,17 +4446,20 @@
       payload = { text: document.getElementById('fText').value.trim() };
     } else if (activeMomentType === 'photo') {
       const file = document.getElementById('fFile').files[0];
-      const isVideo = Boolean(file?.type?.startsWith('video/'));
+      const externalUrl = document.getElementById('fSharedMediaUrl')?.value.trim() || '';
+      if (!file && !externalUrl) return;
+      const isVideoByUrl = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(externalUrl);
+      const isVideo = file ? Boolean(file.type?.startsWith('video/')) : isVideoByUrl;
       const mediaId = 'med_' + Date.now();
       if (file) {
         await saveMediaBlob(mediaId, file, isVideo ? 'video' : 'image');
         runtimeMediaUrls.set(mediaId, URL.createObjectURL(file));
       }
-      const fallbackImageUrl = (!isVideo && file) ? await compressImageToDataUrl(file, 1080, 0.84) : '';
+      const syncedImageUrl = externalUrl || ((!isVideo && file) ? await compressImageToDataUrl(file, 720, 0.72) : '');
       payload = {
-        mediaId,
+        mediaId: file ? mediaId : '',
         mediaKind: isVideo ? 'video' : 'image',
-        imageUrl: fallbackImageUrl,
+        imageUrl: syncedImageUrl,
         caption: document.getElementById('fCaption').value.trim()
       };
     } else if (activeMomentType === 'location') {
@@ -4415,7 +4467,7 @@
       const locFile = document.getElementById('fLocPhoto')?.files?.[0];
       let locPhotoUrl = selectedLocationData.photoDataUrl;
       if (locFile && !locPhotoUrl) {
-        locPhotoUrl = await compressImageToDataUrl(locFile, 960, 0.8);
+        locPhotoUrl = await compressImageToDataUrl(locFile, 720, 0.72);
       }
       const hasCustomPhoto = Boolean(locPhotoUrl);
       payload = {
@@ -4489,34 +4541,124 @@
     switchTab('timeline');
     await renderTimeline();
     await renderMomentsGrid();
+    renderActivity();
     pushCloudSync();
   });
 
   // Navigation & Secondary Views
+  let lastSeenActivityCount = Number(localStorage.getItem('circle_last_seen_act_v1') || 0);
+
   window.switchTab = function(tabName) {
     document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
     document.getElementById(`tab-${tabName}`).classList.add('active');
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === tabName);
     });
-    if (tabName === 'activity') renderActivity();
+    if (tabName === 'activity') {
+      renderActivity(true);
+    }
     if (tabName === 'friends') renderFriends();
     if (tabName === 'moments') renderMomentsGrid();
   };
 
-  function renderActivity() {
-    const items = [
-      { user: USERS.u2, text: 'memberikan reaksi ❤️ pada lokasimu', time: '12 menit lalu' },
-      { user: USERS.u3, text: 'mengomentari foto sore ini: "Seru banget!"', time: '1 jam lalu' },
-      { user: USERS.u5, text: 'mulai mengikutimu di Circle', time: '2 jam lalu' },
-      { user: USERS.u5, text: 'selesai bermain Mobile Legends', time: '3 jam lalu' }
-    ];
-    document.getElementById('activityList').innerHTML = items.map(i => `
+  function buildDynamicActivities() {
+    const events = [];
+
+    state.moments.forEach(m => {
+      const actor = USERS[m.userId] || { id: m.userId, name: 'Teman', avatar: DEFAULT_USERS.u2.avatar };
+      let actionLabel = 'membagikan momen baru';
+      if (m.type === 'text') actionLabel = `menulis cerita: "${(m.payload?.text || '').slice(0, 42)}${(m.payload?.text || '').length > 42 ? '...' : ''}"`;
+      else if (m.type === 'photo') actionLabel = `mengunggah ${m.payload?.mediaKind === 'video' ? 'video' : 'foto'} baru${m.payload?.caption ? `: "${m.payload.caption}"` : ''}`;
+      else if (m.type === 'location') actionLabel = `check-in lokasi di ${m.payload?.place || 'suatu tempat'}`;
+      else if (m.type === 'music') actionLabel = `mendengarkan ${m.payload?.title || 'lagu'} — ${m.payload?.artist || ''}`;
+      else if (m.type === 'sport') actionLabel = `selesai olahraga ${m.payload?.sportName || ''} (${m.payload?.duration || ''})`;
+      else if (m.type === 'game') actionLabel = `bermain ${m.payload?.gameName || ''}`;
+      else if (m.type === 'sleep') actionLabel = m.payload?.status === 'wake' ? 'baru bangun tidur ☀️' : 'mulai tidur 🌙';
+      else if (m.type === 'voice') actionLabel = `mengirim pesan suara (${m.payload?.duration || 0}d)`;
+
+      events.push({
+        id: `act_m_${m.id}`,
+        user: actor,
+        text: actionLabel,
+        timestamp: m.timestamp,
+        isOtherUser: m.userId !== CURRENT_USER
+      });
+
+      Object.entries(m.reactions || {}).forEach(([emoji, uids]) => {
+        (uids || []).forEach(uid => {
+          const rUser = USERS[uid] || { id: uid, name: 'Teman', avatar: DEFAULT_USERS.u2.avatar };
+          events.push({
+            id: `act_r_${m.id}_${uid}_${emoji}`,
+            user: rUser,
+            text: `memberikan reaksi ${emoji} pada momen ${actor.id === CURRENT_USER ? 'kamu' : actor.name}`,
+            timestamp: m.timestamp,
+            isOtherUser: uid !== CURRENT_USER
+          });
+        });
+      });
+
+      (m.comments || []).forEach((c, idx) => {
+        const cUser = USERS[c.userId] || { id: c.userId, name: 'Teman', avatar: DEFAULT_USERS.u2.avatar };
+        const snippet = c.isVoice ? 'membalas dengan pesan suara 🎙️' : `mengomentari: "${(c.text || '').slice(0, 40)}"`;
+        events.push({
+          id: `act_c_${m.id}_${idx}`,
+          user: cUser,
+          text: `${snippet} pada momen ${actor.id === CURRENT_USER ? 'kamu' : actor.name}`,
+          timestamp: m.timestamp,
+          isOtherUser: c.userId !== CURRENT_USER
+        });
+      });
+    });
+
+    return events.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  }
+
+  window.markAllActivitiesRead = function() {
+    const allEvents = buildDynamicActivities();
+    lastSeenActivityCount = allEvents.length;
+    localStorage.setItem('circle_last_seen_act_v1', String(lastSeenActivityCount));
+    updateActivityBadge(0);
+    renderActivity(true);
+  };
+
+  function updateActivityBadge(unreadCount) {
+    const badge = document.getElementById('activityNavBadge');
+    if (!badge) return;
+    if (unreadCount > 0) {
+      badge.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+      badge.classList.add('visible');
+    } else {
+      badge.classList.remove('visible');
+    }
+  }
+
+  function renderActivity(markAsRead = false) {
+    const items = buildDynamicActivities();
+    const isTabOpen = document.getElementById('tab-activity')?.classList.contains('active');
+
+    if (markAsRead || isTabOpen) {
+      lastSeenActivityCount = items.length;
+      localStorage.setItem('circle_last_seen_act_v1', String(lastSeenActivityCount));
+      updateActivityBadge(0);
+    } else {
+      const unread = Math.max(0, items.length - lastSeenActivityCount);
+      updateActivityBadge(unread);
+    }
+
+    const listEl = document.getElementById('activityList');
+    if (!listEl) return;
+
+    if (items.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">Belum ada aktivitas di lingkaran.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items.slice(0, 40).map(i => `
       <div class="activity-row friend-profile-clickable" onclick="openFriendProfile('${i.user.id}', event)">
-        <img src="${i.user.avatar}" alt="${i.user.name}" />
-        <div>
-          <div style="font-size:0.84rem;"><strong>${i.user.name}</strong> ${i.text}</div>
-          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${i.time}</div>
+        <img src="${i.user.avatar}" alt="${escapeHtml(i.user.name)}" />
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:0.84rem; line-height:1.4;"><strong>${escapeHtml(i.user.name)}</strong> ${escapeHtml(i.text)}</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">${formatRelativeStamp(i.timestamp)}</div>
         </div>
       </div>`).join('');
   }
@@ -4904,6 +5046,7 @@
   syncLoginState();
   renderTimeline();
   renderMomentsGrid();
+  renderActivity();
   pullCloudSync();
   setInterval(pullCloudSync, 15000);
 </script>
