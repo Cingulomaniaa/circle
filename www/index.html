@@ -181,10 +181,6 @@
       padding-bottom: 2px;
     }
 
-    .date-pills-row::-webkit-scrollbar {
-      display: none;
-    }
-
     .date-pill {
       flex: 1 1 auto;
       text-align: center;
@@ -198,10 +194,7 @@
       color: var(--text-sub);
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s ease;
     }
 
     .date-pill:active {
@@ -291,11 +284,6 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background 0.2s ease;
-    }
-
-    .cover-edit-btn:hover {
-      background: rgba(0, 0, 0, 0.58);
     }
 
     .timeline-anchor-dot {
@@ -335,16 +323,16 @@
       display: block;
     }
 
-    /* Timeline Feed & Reference Card Style */
+    /* Timeline Feed & Reference Card Style (Profil Ukuran Sedang) */
     .timeline-container {
       position: relative;
-      padding: 18px 14px 20px 34px;
+      padding: 18px 14px 20px 44px;
     }
 
     .timeline-container::before {
       content: '';
       position: absolute;
-      left: 22px;
+      left: 26px;
       top: 0;
       bottom: 0;
       width: 2px;
@@ -353,7 +341,7 @@
 
     .feed-item {
       position: relative;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       animation: slideUp 0.28s ease;
     }
 
@@ -364,20 +352,20 @@
 
     .feed-avatar-badge {
       position: absolute;
-      left: -29px;
-      top: -5px;
-      width: 36px;
-      height: 36px;
+      left: -39px;
+      top: -4px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--circle-red);
       color: #FFFFFF;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid var(--bg-app);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+      border: 3px solid var(--bg-app);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
       z-index: 4;
       overflow: hidden;
     }
@@ -408,6 +396,13 @@
       height: auto;
       display: block;
       cursor: pointer;
+    }
+
+    .video-card-player {
+      width: 100%;
+      max-height: 400px;
+      display: block;
+      background: #000000;
     }
 
     .card-body {
@@ -544,14 +539,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s;
     }
 
-    .emoji-more-btn:hover {
-      background: var(--circle-red);
-    }
-
-    /* Drawer Pilihan Emoji Lengkap (Mobile Emoji Keyboard Style) */
     .emoji-drawer {
       display: none;
       margin-top: 10px;
@@ -579,12 +568,6 @@
       font-size: 1.35rem;
       padding: 5px 0;
       cursor: pointer;
-      transition: transform 0.12s, background 0.12s;
-    }
-
-    .emoji-grid button:hover {
-      background: rgba(255,255,255,0.18);
-      transform: scale(1.15);
     }
 
     .custom-emoji-input-row {
@@ -615,7 +598,6 @@
       cursor: pointer;
     }
 
-    /* Bar Emoji Cepat di Form Cerita/Catatan */
     .composer-emoji-strip {
       display: flex;
       gap: 6px;
@@ -636,11 +618,6 @@
       font-size: 1.15rem;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.12s;
-    }
-
-    .composer-emoji-chip:hover {
-      transform: scale(1.12);
     }
 
     .seen-row {
@@ -694,7 +671,7 @@
       cursor: pointer;
     }
 
-    /* Sport, Game & Music Widgets inside Card */
+    /* Sport, Game & Spotify Music Card */
     .sport-box {
       background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       color: #FFFFFF;
@@ -726,61 +703,11 @@
       justify-content: space-between;
     }
 
-    .music-player-box {
-      background: var(--bg-subtle);
-      padding: 13px 14px;
-      border-radius: var(--radius-card) var(--radius-card) 0 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .vinyl-play-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--circle-red);
-      color: #FFFFFF;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(230, 46, 37, 0.3);
-    }
-
-    .equalizer-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 16px;
-      margin-left: auto;
-    }
-
-    .equalizer-bars span {
-      width: 3px;
-      height: 5px;
-      background: var(--circle-red);
-      border-radius: 2px;
-    }
-
-    .music-player-box.playing .equalizer-bars span {
-      animation: eqBounce 0.6s infinite alternate;
-    }
-
-    .music-player-box.playing .equalizer-bars span:nth-child(2) { animation-delay: 0.15s; }
-    .music-player-box.playing .equalizer-bars span:nth-child(3) { animation-delay: 0.3s; }
-    .music-player-box.playing .equalizer-bars span:nth-child(4) { animation-delay: 0.1s; }
-
     @keyframes eqBounce {
       from { height: 4px; }
-      to { height: 16px; }
+      to { height: 15px; }
     }
 
-    /* New Music Card Layout (Reference Style) */
     .music-inner-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border-soft);
@@ -789,34 +716,50 @@
       margin-top: 10px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .music-inner-card:hover {
-      border-color: var(--circle-red);
+      border-color: #1DB954;
     }
 
     .vinyl-disc {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: conic-gradient(from 45deg, #F59E0B, #EA580C, #DC2626, #F59E0B);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
       position: relative;
+      overflow: hidden;
     }
 
     .vinyl-disc::after {
       content: '';
-      width: 9px;
-      height: 9px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--bg-card);
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .vinyl-disc img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .music-inner-card.playing {
+      border-color: var(--circle-red);
     }
 
     .music-inner-card.playing .vinyl-disc {
@@ -836,6 +779,19 @@
       flex-shrink: 0;
     }
 
+    .spotify-badge-link {
+      background: #1DB954;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .music-soundbar {
       display: flex;
       align-items: flex-end;
@@ -845,14 +801,19 @@
 
     .music-soundbar span {
       width: 3px;
-      height: 4px;
+      height: 5px;
       border-radius: 2px;
       background: var(--text-muted);
       transition: background-color 0.2s;
     }
 
+    .music-soundbar span:nth-child(2) { height: 9px; }
+    .music-soundbar span:nth-child(3) { height: 13px; }
+    .music-soundbar span:nth-child(4) { height: 8px; }
+    .music-soundbar span:nth-child(5) { height: 6px; }
+
     .music-inner-card.playing .music-soundbar span {
-      background: var(--circle-red);
+      background: #1DB954;
       animation: eqBounce 0.55s infinite alternate;
     }
 
@@ -861,64 +822,165 @@
     .music-inner-card.playing .music-soundbar span:nth-child(4) { animation-delay: 0.08s; }
     .music-inner-card.playing .music-soundbar span:nth-child(5) { animation-delay: 0.22s; }
 
-    /* Synchronized Lyrics Strip Below Music Card */
-    .music-lyrics-bar {
+    .music-lyric-inline {
       margin-top: 7px;
-      padding: 6px 11px;
-      border-radius: 9px;
-      background: rgba(230, 46, 37, 0.08);
-      border: 1px dashed rgba(230, 46, 37, 0.24);
-      font-size: 0.77rem;
+      padding: 0 2px;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--text-sub);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 7px;
-      min-height: 30px;
-      overflow: hidden;
-      transition: all 0.25s ease;
+      gap: 6px;
+      min-height: 18px;
+      transition: color 0.25s ease;
     }
 
-    .music-lyrics-bar.active {
-      background: rgba(230, 46, 37, 0.14);
-      border-color: var(--circle-red);
+    .music-lyric-inline.active {
+      color: var(--circle-red);
+    }
+
+    .music-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .music-mode-tab {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-app);
       color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
 
-    .music-lyric-text {
-      display: inline-block;
-      animation: lyricFadeSlide 0.32s ease;
+    .music-mode-tab.active {
+      border-color: var(--circle-red);
+      background: rgba(230, 46, 37, 0.14);
+      color: var(--circle-red);
     }
 
-    @keyframes lyricFadeSlide {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .spotify-selected-banner {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(29, 185, 84, 0.45);
+      background: rgba(29, 185, 84, 0.14);
+      margin-bottom: 10px;
     }
 
-    /* Google Maps Location Card & Interactive Preview */
-    .gmaps-card-embed {
-      position: relative;
+    .spotify-selected-banner img {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .spotify-results-list {
+      max-height: 225px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .spotify-result-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-app);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
       width: 100%;
-      height: 165px;
-      background: #E5E3DF;
+    }
+
+    .spotify-result-card.selected {
+      border-color: #1DB954;
+      background: rgba(29, 185, 84, 0.14);
+    }
+
+    .spotify-result-card img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .spotify-pick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #1DB954;
+      flex-shrink: 0;
+    }
+
+    .album-tracklist-box {
+      margin-top: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .album-track-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 4px;
+      font-size: 0.76rem;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+    }
+
+    .album-track-row:last-child {
+      border-bottom: none;
+    }
+
+    .album-track-row.playing {
+      color: var(--circle-red);
+      font-weight: 700;
+    }
+
+    /* Location Card & Optional Photo Upload */
+    .location-photo-wrap {
+      position: relative;
       border-radius: var(--radius-card) var(--radius-card) 0 0;
       overflow: hidden;
-      border-bottom: 1px solid var(--border-soft);
     }
 
-    .gmaps-card-embed iframe {
+    .location-map-embed {
       width: 100%;
-      height: 100%;
+      height: 195px;
       border: 0;
       display: block;
-      pointer-events: none;
+      background: var(--bg-subtle);
     }
 
     .gmaps-open-pill {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.94);
       color: #1F2937;
       border: 1px solid rgba(0, 0, 0, 0.12);
       border-radius: 99px;
@@ -940,7 +1002,7 @@
 
     .gmaps-picker-preview {
       width: 100%;
-      height: 150px;
+      height: 145px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border-soft);
@@ -954,6 +1016,68 @@
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    .map-center-pin {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 44px;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.38));
+      animation: pinDropBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .map-center-pin-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes pinDropBounce {
+      0% { transform: translate(-50%, -155%) scale(0.8); opacity: 0.4; }
+      75% { transform: translate(-50%, -94%) scale(1.06); opacity: 1; }
+      100% { transform: translate(-50%, -100%) scale(1); opacity: 1; }
+    }
+
+    .gmaps-suggestions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 6px;
+      max-height: 130px;
+      overflow-y: auto;
+    }
+
+    .gmaps-suggestion-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-app);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 10px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gmaps-suggestion-item:hover {
+      border-color: var(--circle-red);
+      background: rgba(230, 46, 37, 0.08);
     }
 
     .gmaps-action-row {
@@ -979,9 +1103,41 @@
       gap: 5px;
     }
 
-    .gmaps-mini-btn:hover {
-      border-color: var(--circle-red);
+    .loc-photo-preview-box {
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+    }
+
+    .loc-photo-preview-box img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .loc-photo-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+
+    .loc-clear-btn {
+      background: var(--bg-subtle);
       color: var(--circle-red);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Walkie-Talkie Voice & Interactive Waveform */
@@ -1041,7 +1197,6 @@
       font-size: 0.85rem;
       pointer-events: none;
       filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
-      animation: popScale 0.25s ease;
     }
 
     .wt-hold-btn {
@@ -1060,7 +1215,6 @@
       margin: 12px auto;
       user-select: none;
       touch-action: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .wt-hold-btn.recording {
@@ -1079,11 +1233,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .mini-wt-btn.recording {
-      background: var(--circle-red);
-      color: #FFFFFF;
     }
 
     .comments-list {
@@ -1177,12 +1326,12 @@
       transform: translateY(-6px) rotate(45deg);
     }
 
-    /* Swipeable Rotary Arc Menu Overlay */
+    /* Classic Path Fan-Arc Menu */
     .arc-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(2px);
       z-index: 55;
       opacity: 0;
       pointer-events: none;
@@ -1201,7 +1350,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 460px;
-      height: 250px;
+      height: 225px;
       z-index: 58;
       pointer-events: none;
       touch-action: none;
@@ -1214,12 +1363,12 @@
 
     .arc-swipe-hint {
       position: absolute;
-      bottom: 162px;
+      bottom: 168px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255,255,255,0.16);
+      background: rgba(24, 21, 19, 0.78);
       color: #FFFFFF;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 99px;
@@ -1240,7 +1389,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: transparent;
       border: none;
       cursor: pointer;
@@ -1250,16 +1399,16 @@
     }
 
     .arc-circle-icon {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #23201E;
-      border: 1.5px solid rgba(255,255,255,0.14);
+      border: 1.5px solid rgba(255,255,255,0.16);
       color: var(--circle-red);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
@@ -1270,18 +1419,18 @@
     }
 
     .arc-circle-icon svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       stroke: var(--circle-red);
       fill: none;
-      stroke-width: 2;
+      stroke-width: 2.1;
     }
 
     .arc-item span {
       color: #FFFFFF;
       font-size: 0.72rem;
       font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.95);
     }
 
     /* Other Views & Modals */
@@ -1337,11 +1486,6 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background 0.2s;
-    }
-
-    .btn-add-friend:hover {
-      background: var(--circle-red-dark);
     }
 
     .btn-remove-friend {
@@ -1357,11 +1501,6 @@
       cursor: pointer;
     }
 
-    .btn-remove-friend:hover {
-      color: var(--circle-red);
-      border-color: var(--circle-red);
-    }
-
     .btn-follow-toggle {
       background: var(--circle-red);
       color: #FFFFFF;
@@ -1372,7 +1511,6 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
       white-space: nowrap;
     }
 
@@ -1394,11 +1532,6 @@
 
     .friend-profile-clickable {
       cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .friend-profile-clickable:hover {
-      opacity: 0.85;
     }
 
     .friend-profile-hero {
@@ -1477,15 +1610,17 @@
       padding: 4px 14px;
     }
 
-    .moments-grid img {
+    .moments-grid img,
+    .moments-grid video {
       width: 100%;
       aspect-ratio: 1;
       object-fit: cover;
       border-radius: 6px;
       cursor: pointer;
+      background: #000000;
     }
 
-    /* Photo Lightbox Constrained Inside App Shell with Blurred Backdrop */
+    /* Photo Lightbox */
     .photo-lightbox {
       position: fixed;
       top: 0;
@@ -1519,21 +1654,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      animation: zoomInPhoto 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes zoomInPhoto {
-      from { transform: scale(0.88); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .lightbox-img-wrap img {
+    .lightbox-img-wrap img,
+    .lightbox-img-wrap video {
       width: 100%;
       max-height: 70vh;
       height: auto;
       border-radius: 16px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       object-fit: contain;
+      background: #000000;
     }
 
     .lightbox-caption {
@@ -1542,7 +1673,6 @@
       text-align: center;
       margin-top: 12px;
       padding: 0 8px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
     .lightbox-close-btn {
@@ -1561,10 +1691,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      backdrop-filter: blur(8px);
     }
 
-    /* Bottom Sheet Composer & Add Friend Modal */
+    /* Bottom Sheet Modals */
     .modal-sheet {
       position: fixed;
       bottom: 0;
@@ -1677,7 +1806,6 @@
       margin-top: 4px;
     }
 
-    /* Profile & Wallpaper Customizer Helpers */
     .profile-preview-card {
       display: flex;
       align-items: center;
@@ -1735,11 +1863,7 @@
       border-radius: 50%;
     }
 
-    .preset-thumb-btn:hover {
-      border-color: var(--circle-red);
-    }
-
-    /* Custom Calendar Dropdown & Blurred Backdrop (Reference Style) */
+    /* Custom Calendar Dropdown */
     .cal-backdrop {
       position: fixed;
       top: 0;
@@ -1755,7 +1879,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+      transition: opacity 0.25s ease;
     }
 
     .cal-backdrop.open {
@@ -1775,14 +1899,12 @@
       visibility: hidden;
       pointer-events: none;
       transform: translateX(-50%);
-      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .cal-popover-panel.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translateX(-50%);
     }
 
     .cal-sampai-label {
@@ -1790,7 +1912,6 @@
       font-weight: 600;
       color: #E5E0D8;
       margin-bottom: 6px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
     }
 
     .cal-date-input-bar {
@@ -1804,8 +1925,6 @@
       color: #B8B2AA;
       font-size: 0.88rem;
       margin-bottom: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.25s ease;
     }
 
     .cal-card-box {
@@ -1817,7 +1936,6 @@
       padding: 14px 14px 12px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      overflow: hidden;
     }
 
     .cal-header {
@@ -1835,7 +1953,6 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
     .cal-arrows {
@@ -1852,20 +1969,7 @@
       height: 26px;
       cursor: pointer;
       font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       border-radius: 8px;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .cal-nav-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-    }
-
-    .cal-nav-btn:active {
-      transform: scale(0.88);
     }
 
     .cal-weekdays {
@@ -1882,27 +1986,6 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 3px;
-      will-change: transform, opacity;
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cal-days-grid.slide-up-enter {
-      animation: calMonthUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cal-days-grid.slide-down-enter {
-      animation: calMonthDown 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes calMonthUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes calMonthDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .cal-day-cell {
@@ -1919,189 +2002,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  color 0.2s ease,
-                  transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .cal-day-cell:hover {
-      background: rgba(255, 255, 255, 0.16);
-      transform: scale(1.06);
-    }
-
-    .cal-day-cell:active {
-      transform: scale(0.9);
-    }
-
-    .cal-day-cell.other-month {
-      color: #9CA3AF;
-    }
-
-    .cal-day-cell.has-moment::after {
-      content: '';
-      position: absolute;
-      bottom: 3px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--circle-red);
-      transition: transform 0.2s ease;
-    }
-
-    .cal-day-cell.selected {
-      background: #93C5FD;
-      color: #111827;
-      font-weight: 700;
-      transform: scale(1.05);
-      box-shadow: 0 2px 8px rgba(147, 197, 253, 0.35);
-    }
-
-    .cal-footer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-      padding: 4px 6px 0;
-    }
-
-    .cal-text-action {
-      background: transparent;
-      border: none;
-      color: #93C5FD;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 6px;
-      transition: background-color 0.18s ease, transform 0.15s ease;
-    }
-
-    .cal-text-action:hover {
-      background: rgba(147, 197, 253, 0.12);
-    }
-
-    .cal-text-action:active {
-      transform: scale(0.94);
-    }
-
-    .cal-backdrop.open {
-      display: block;
-    }
-
-    .cal-popover-panel.open {
-      display: block;
-    }
-
-    .cal-sampai-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #E5E0D8;
-      margin-bottom: 6px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-    }
-
-    .cal-date-input-bar {
-      background: #231F1D;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #B8B2AA;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .cal-card-box {
-      width: 286px;
-      margin-left: 12px;
-      background: #333333;
-      color: #F3F4F6;
-      border-radius: 10px;
-      padding: 14px 14px 12px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding: 0 4px;
-    }
-
-    .cal-month-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .cal-arrows {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cal-nav-btn {
-      background: transparent;
-      border: none;
-      color: #D1D5DB;
-      width: 24px;
-      height: 24px;
-      cursor: pointer;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 6px;
-    }
-
-    .cal-nav-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #E5E7EB;
-      margin-bottom: 8px;
-    }
-
-    .cal-days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
-
-    .cal-day-cell {
-      aspect-ratio: 1;
-      border: none;
-      border-radius: 4px;
-      background: transparent;
-      color: #F3F4F6;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cal-day-cell:hover {
-      background: rgba(255, 255, 255, 0.14);
     }
 
     .cal-day-cell.other-month {
@@ -2140,10 +2040,6 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .cal-text-action:hover {
-      text-decoration: underline;
     }
 
     /* Simple Login Screen Overlay */
@@ -2266,6 +2162,10 @@
     </button>
     <div class="brand-logo">Circle</div>
     <div style="display:flex; align-items:center; gap:6px;">
+      <button class="top-icon-btn" onclick="openSyncModal()" title="Cloudflare Live Sync">
+        <span>🌐</span>
+        <span id="syncPillLabel">Live</span>
+      </button>
       <button class="top-icon-btn" onclick="switchTab('friends')" title="Lingkaran Teman">
         <span>👥</span>
         <span id="topFriendsCount">5</span>
@@ -2381,7 +2281,7 @@
     <div class="arc-circle-icon">
       <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     </div>
-    <span>Foto</span>
+    <span>Moment</span>
   </button>
 
   <button type="button" class="arc-item" data-type="location">
@@ -2426,6 +2326,7 @@
     <span>Suara</span>
   </button>
 </div>
+
 <!-- Custom Calendar Picker Popover with Blur Backdrop -->
 <div class="cal-backdrop" id="calBackdrop"></div>
 <div class="cal-popover-panel" id="calendarModal" onclick="event.stopPropagation()">
@@ -2531,11 +2432,11 @@
   </form>
 </div>
 
-<!-- Fullscreen Blurred Photo Zoom Modal -->
+<!-- Fullscreen Blurred Photo & Video Zoom Modal -->
 <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
-  <button type="button" class="lightbox-close-btn" onclick="closePhotoLightbox()" aria-label="Tutup Foto">✕</button>
-  <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
-    <img id="lightboxImg" src="" alt="Zoom Foto" />
+  <button type="button" class="lightbox-close-btn" onclick="closePhotoLightbox()" aria-label="Tutup Media">✕</button>
+  <div class="lightbox-img-wrap" id="lightboxMediaWrap" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Zoom Media" />
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 </div>
@@ -2549,12 +2450,97 @@
   <div id="friendProfileContent"></div>
 </div>
 
+<!-- Cloudflare Sync Config Modal -->
+<div class="modal-sheet" id="syncConfigModal">
+  <div class="modal-top">
+    <h3>🌐 Cloudflare Live Sync</h3>
+    <button type="button" class="close-sheet" id="closeSyncModalBtn">✕</button>
+  </div>
+  <form id="syncConfigForm">
+    <div class="field-group">
+      <label>Endpoint Cloudflare Worker</label>
+      <input type="url" class="input-box" id="syncEndpointInput" placeholder="https://nama-worker.workers.dev" required />
+    </div>
+    <div class="field-group">
+      <label>Kode Lingkaran (Samakan dengan Teman)</label>
+      <input type="text" class="input-box" id="syncCircleCodeInput" placeholder="GLOBAL-CIRCLE" required />
+    </div>
+    <p style="font-size:0.74rem; color:var(--text-sub); margin-bottom:10px;">
+      ID Perangkatmu: <strong id="syncDeviceIdLabel"></strong>
+    </p>
+    <button type="submit" class="btn-primary-red">Simpan & Sinkronkan Sekarang</button>
+  </form>
+</div>
+
 <script>
-  // 1. State & Data
-  const CURRENT_USER = 'u1';
+  const DEFAULT_SYNC_ENDPOINT = window.CIRCLE_SYNC_ENDPOINT || 'https://weathered-shape-5c9b.arfansetyawann.workers.dev';
+  const DEFAULT_CIRCLE_CODE = window.CIRCLE_DEFAULT_CODE || 'GLOBAL-CIRCLE';
+
+  function getDeviceUserId() {
+    let uid = localStorage.getItem('circle_device_uid_v1');
+    if (!uid) {
+      uid = 'u_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+      localStorage.setItem('circle_device_uid_v1', uid);
+    }
+    return uid;
+  }
+
+  const CURRENT_USER = getDeviceUserId();
   const MAX_FRIENDS = 100;
+  const runtimeMediaUrls = new Map();
+
+  function openMediaDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('circle_media_db_v1', 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains('blobs')) {
+          req.result.createObjectStore('blobs', { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveMediaBlob(id, file, kind) {
+    const db = await openMediaDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('blobs', 'readwrite');
+      tx.objectStore('blobs').put({ id, blob: file, kind });
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function getMediaRecord(id) {
+    if (!id) return null;
+    const db = await openMediaDB();
+    return new Promise((resolve) => {
+      const req = db.transaction('blobs', 'readonly').objectStore('blobs').get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function resolveMomentMedia(payload) {
+    const mediaId = payload?.mediaId;
+    const fallbackKind = payload?.mediaKind || 'image';
+    if (mediaId) {
+      if (runtimeMediaUrls.has(mediaId)) {
+        return { url: runtimeMediaUrls.get(mediaId), kind: fallbackKind };
+      }
+      const rec = await getMediaRecord(mediaId);
+      if (rec?.blob) {
+        const blobUrl = URL.createObjectURL(rec.blob);
+        runtimeMediaUrls.set(mediaId, blobUrl);
+        return { url: blobUrl, kind: rec.kind || fallbackKind };
+      }
+    }
+    return { url: payload?.imageUrl || '', kind: fallbackKind };
+  }
+
   const DEFAULT_USERS = {
-    u1: { id: 'u1', name: 'Kamu', initial: 'K', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80', status: 'Online • Surabaya', bio: 'Menikmati momen kecil bersama lingkaran terdekat.', isFollowing: true, followsYou: true },
+    [CURRENT_USER]: { id: CURRENT_USER, name: 'Kamu', initial: 'K', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80', status: 'Online • Surabaya', bio: 'Menikmati momen kecil bersama lingkaran terdekat.', isFollowing: true, followsYou: true },
     u2: { id: 'u2', name: 'Rani', initial: 'R', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80', status: 'Mendengarkan musik', bio: 'Pecinta kopi hujan sore & playlist lawas.', isFollowing: true, followsYou: true },
     u3: { id: 'u3', name: 'Bima', initial: 'B', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80', status: 'Di Lapangan Padel', bio: 'Olahraga dulu, cerita kemudian.', isFollowing: true, followsYou: true },
     u4: { id: 'u4', name: 'Tara', initial: 'T', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80', status: 'Baru bangun tidur', bio: 'Jurnal harian & catatan perjalanan.', isFollowing: true, followsYou: true },
@@ -2562,6 +2548,13 @@
   };
 
   let USERS = JSON.parse(localStorage.getItem('circle_users_v1')) || { ...DEFAULT_USERS };
+  if (USERS.u1 && !USERS[CURRENT_USER]) {
+    USERS[CURRENT_USER] = { ...USERS.u1, id: CURRENT_USER };
+    delete USERS.u1;
+  }
+  if (!USERS[CURRENT_USER]) {
+    USERS[CURRENT_USER] = { ...DEFAULT_USERS[CURRENT_USER] };
+  }
   Object.keys(USERS).forEach(uid => {
     if (typeof USERS[uid].isFollowing !== 'boolean') USERS[uid].isFollowing = true;
     if (typeof USERS[uid].followsYou !== 'boolean') USERS[uid].followsYou = true;
@@ -2584,17 +2577,27 @@
     'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80'
   ];
 
+  const DEFAULT_LOC_COVER = 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80';
   let customCoverImage = localStorage.getItem('circle_custom_cover_v1') || '';
 
   function applyCustomCoverAndAvatar() {
     const avatarEl = document.getElementById('userCoverAvatar');
+    const coverEl = document.getElementById('coverSection');
     if (avatarEl && USERS[CURRENT_USER]?.avatar) {
       avatarEl.src = USERS[CURRENT_USER].avatar;
     }
     if (customCoverImage) {
-      document.documentElement.style.setProperty('--cover-img', `url('${customCoverImage}')`);
+      document.documentElement.style.setProperty('--cover-img', `url("${customCoverImage}")`);
+      document.body.style.setProperty('--cover-img', `url("${customCoverImage}")`);
+      if (coverEl) {
+        coverEl.style.backgroundImage = `var(--cover-overlay), url("${customCoverImage}")`;
+      }
     } else {
       document.documentElement.style.removeProperty('--cover-img');
+      document.body.style.removeProperty('--cover-img');
+      if (coverEl) {
+        coverEl.style.backgroundImage = '';
+      }
     }
   }
 
@@ -2655,54 +2658,38 @@
   const SONG_SNIPPETS = [
     {
       id: 's1',
+      kind: 'track',
       title: 'Dreams',
       artist: 'Fleetwood Mac',
-      duration: '0:15',
+      albumName: 'Rumours',
+      duration: '0:30',
+      artwork: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80',
+      previewUrl: '',
+      spotifyUrl: 'https://open.spotify.com/track/1ofHAuZ3Vt2tkX01EKSMh8',
+      tracks: [],
       notes: [349.23, 392.00, 440.00, 392.00, 349.23, 329.63, 349.23],
       lyrics: [
-        '♪ Thunder only happens when it’s raining...',
-        '♪ Players only love you when they’re playing...',
+        '♪ Thunder only happens when it\'s raining...',
+        '♪ Players only love you when they\'re playing...',
         '♪ Say women, they will come and they will go...',
-        '♪ When the rain washes you clean, you’ll know...'
+        '♪ When the rain washes you clean, you\'ll know...'
       ]
     },
     {
       id: 's2',
+      kind: 'track',
       title: 'Secukupnya',
       artist: 'Hindia',
-      duration: '0:15',
+      albumName: 'Menari Dengan Bayangan',
+      duration: '0:30',
+      artwork: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80',
+      previewUrl: '',
+      spotifyUrl: 'https://open.spotify.com/search/Secukupnya%20Hindia',
+      tracks: [],
       notes: [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 392.00],
       lyrics: [
         '♪ Kapan terakhir kali kamu dapat tertidur tenang...',
-        '♪ Tak perlu memikirkan tentang apa yang akan datang...',
-        '♪ Di esok hari, tubuh yang berpatah hati...',
-        '♪ Bergantung pada kerja hati yang tak pernah berhenti...'
-      ]
-    },
-    {
-      id: 's3',
-      title: 'Bertaut',
-      artist: 'Nadin Amizah',
-      duration: '0:15',
-      notes: [220.00, 261.63, 329.63, 392.00, 349.23, 329.63, 293.66],
-      lyrics: [
-        '♪ Bun, hidup berjalan seperti bajingan...',
-        '♪ Seperti landak yang tak punya teman...',
-        '♪ Ia menggonggong bak suara hujan...',
-        '♪ Dan kau pangeranku, mengambil peran...'
-      ]
-    },
-    {
-      id: 's4',
-      title: 'Monokrom',
-      artist: 'Tulus',
-      duration: '0:15',
-      notes: [293.66, 369.99, 440.00, 493.88, 440.00, 369.99, 293.66],
-      lyrics: [
-        '♪ Lembaran foto hitam-putih...',
-        '♪ Aku coba ingat lagi warna bajumu kala itu...',
-        '♪ Kali pertama di hidupku...',
-        '♪ Manusia lain memelukku...'
+        '♪ Tak perlu memikirkan tentang apa yang akan datang...'
       ]
     }
   ];
@@ -2713,21 +2700,34 @@
       userId: 'u2',
       type: 'music',
       timestamp: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
-      payload: { snippetId: 's1', title: 'Dreams', artist: 'Fleetwood Mac', note: 'Cocok buat hujan sore ini.' },
+      payload: {
+        kind: 'track',
+        snippetId: 's1',
+        title: 'Dreams',
+        artist: 'Fleetwood Mac',
+        albumName: 'Rumours',
+        artwork: SONG_SNIPPETS[0].artwork,
+        previewUrl: '',
+        spotifyUrl: SONG_SNIPPETS[0].spotifyUrl,
+        note: 'Cocok buat hujan sore ini.'
+      },
       reactions: { '❤️': ['u1', 'u4'] },
       comments: []
     },
     {
-      id: 'm_voice_1',
-      userId: 'u3',
-      type: 'voice',
-      timestamp: new Date(Date.now() - 1000 * 60 * 55).toISOString(),
+      id: 'm_loc_1',
+      userId: 'u4',
+      type: 'location',
+      timestamp: new Date(Date.now() - 1000 * 60 * 90).toISOString(),
       payload: {
-        duration: 14,
-        peaks: [28, 52, 85, 64, 92, 48, 70, 95, 60, 40, 78, 88, 54, 35, 66, 90, 72, 50, 82, 44, 62, 30],
-        timeReactions: [{ pct: 34, emoji: '😂', userId: 'u1' }, { pct: 72, emoji: '❤️', userId: 'u2' }]
+        place: 'Kopi Sudut Kota, Surabaya',
+        note: 'Nugas sore ditemani es kopi susu.',
+        coverImg: DEFAULT_LOC_COVER,
+        lat: -7.2654,
+        lng: 112.7519,
+        mapsUrl: 'https://www.google.com/maps?q=-7.2654,112.7519'
       },
-      reactions: { '😊': ['u1'] },
+      reactions: { '❤️': ['u1', 'u2'] },
       comments: []
     },
     {
@@ -2770,8 +2770,11 @@
   let momentsDateRange = 'all';
   let calendarCursorDate = new Date();
   let playingMomentId = null;
+  let playingTrackKey = '';
+  let activeMusicAudio = null;
   let playTimer = null;
   let musicCountdownInterval = null;
+  let musicLyricInterval = null;
   let audioCtx = null;
   let activeMomentType = 'text';
   let selectedSleep = 'sleep';
@@ -2781,8 +2784,17 @@
     place: 'Gubeng, Surabaya',
     lat: -7.2654,
     lng: 112.7519,
-    mapsUrl: 'https://www.google.com/maps?q=-7.2654,112.7519'
+    mapsUrl: 'https://www.google.com/maps?q=-7.2654,112.7519',
+    photoDataUrl: '',
+    photoFileName: '',
+    photoPreviewUrl: ''
   };
+
+  // Spotify Search & Album Composer State
+  let musicComposerMode = 'track'; // 'track' | 'link'
+  let spotifySearchResults = [...SONG_SNIPPETS];
+  let selectedSpotifyItem = { ...SONG_SNIPPETS[0] };
+  let albumTracklistDraft = [];
 
   const MOBILE_EMOJIS = [
     '😀','😂','🥹','😍','🥰','😎','🥳','🤩','🤔','😴',
@@ -2792,63 +2804,154 @@
     '🎉','🎶','☕','🍵','🍕','🍜','🏃','🎾','🎮','🌙'
   ];
 
+  function releaseLocationDraftPreview() {
+    if (selectedLocationData.photoPreviewUrl) {
+      URL.revokeObjectURL(selectedLocationData.photoPreviewUrl);
+      selectedLocationData.photoPreviewUrl = '';
+    }
+    selectedLocationData.photoDataUrl = '';
+    selectedLocationData.photoFileName = '';
+  }
+
   function saveState() {
-    localStorage.setItem('circle_app_v5', JSON.stringify(state));
-  }
-
-  // 2. Adaptive Day/Evening/Night Mode
-  const THEME_MODES = ['auto', 'siang', 'sore', 'malam'];
-  let currentThemeSetting = localStorage.getItem('circle_theme_mode') || 'auto';
-
-  function detectSystemTimePeriod() {
-    const hour = new Date().getHours();
-    if (hour >= 6 && hour < 15) return 'siang';
-    if (hour >= 15 && hour < 18) return 'sore';
-    return 'malam';
-  }
-
-  function applyTheme() {
-    const activePeriod = currentThemeSetting === 'auto' ? detectSystemTimePeriod() : currentThemeSetting;
-    document.body.setAttribute('data-theme', activePeriod);
-
-    const iconEl = document.getElementById('themeIcon');
-    const labelEl = document.getElementById('themeLabel');
-    const greetEl = document.getElementById('greetingTitle');
-    const userName = USERS[CURRENT_USER]?.name || 'Kamu';
-
-    if (activePeriod === 'siang') {
-      if (iconEl) iconEl.textContent = '☀️';
-      if (greetEl) greetEl.textContent = `Selamat Siang, ${userName}`;
-    } else if (activePeriod === 'sore') {
-      if (iconEl) iconEl.textContent = '🌅';
-      if (greetEl) greetEl.textContent = `Selamat Sore, ${userName}`;
-    } else {
-      if (iconEl) iconEl.textContent = '🌙';
-      if (greetEl) greetEl.textContent = `Selamat Malam, ${userName}`;
-    }
-
-    if (labelEl) {
-      labelEl.textContent = currentThemeSetting === 'auto'
-        ? `Auto (${activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1)})`
-        : activePeriod.charAt(0).toUpperCase() + activePeriod.slice(1);
+    try {
+      localStorage.setItem('circle_app_v5', JSON.stringify(state));
+    } catch (err) {
+      console.warn('Penyimpanan lokal penuh:', err);
     }
   }
 
-  document.getElementById('themeCycleBtn').addEventListener('click', () => {
-    const nextIdx = (THEME_MODES.indexOf(currentThemeSetting) + 1) % THEME_MODES.length;
-    currentThemeSetting = THEME_MODES[nextIdx];
-    localStorage.setItem('circle_theme_mode', currentThemeSetting);
-    applyTheme();
+  function getSyncConfig() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('circle_sync_cfg_v1') || 'null') || {};
+      return {
+        endpoint: (saved.endpoint ?? DEFAULT_SYNC_ENDPOINT).trim(),
+        circleCode: (saved.circleCode || DEFAULT_CIRCLE_CODE).trim().toUpperCase()
+      };
+    } catch {
+      return { endpoint: DEFAULT_SYNC_ENDPOINT, circleCode: DEFAULT_CIRCLE_CODE };
+    }
+  }
+
+  async function pullCloudSync() {
+    const cfg = getSyncConfig();
+    const pill = document.getElementById('syncPillLabel');
+    if (!cfg.endpoint) {
+      if (pill) pill.textContent = 'Lokal';
+      return;
+    }
+    try {
+      const url = `${cfg.endpoint.replace(/\/$/, '')}?circleCode=${encodeURIComponent(cfg.circleCode)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Sync pull failed');
+      const data = await res.json();
+      if (data.users && typeof data.users === 'object') {
+        const selfUser = USERS[CURRENT_USER];
+        USERS = { ...USERS, ...data.users, [CURRENT_USER]: selfUser };
+        saveUsers();
+      }
+      if (Array.isArray(data.moments)) {
+        const mergedMap = new Map(
+          [...state.moments, ...data.moments]
+            .filter(item => item && item.id)
+            .map(item => [item.id, item])
+        );
+        state.moments = Array.from(mergedMap.values())
+          .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+          .slice(0, 120);
+        saveState();
+        await renderTimeline();
+        await renderMomentsGrid();
+      }
+      if (pill) pill.textContent = 'Live';
+    } catch (err) {
+      if (pill) pill.textContent = 'Offline';
+    }
+  }
+
+  async function pushCloudSync() {
+    const cfg = getSyncConfig();
+    if (!cfg.endpoint) return;
+    try {
+      const cleanUsers = {};
+      Object.entries(USERS).forEach(([uid, u]) => {
+        cleanUsers[uid] = {
+          ...u,
+          avatar: (u.avatar || '').startsWith('data:') ? DEFAULT_USERS[CURRENT_USER].avatar : u.avatar
+        };
+      });
+      const cleanMoments = state.moments.slice(0, 80).map(m => ({
+        ...m,
+        payload: {
+          ...(m.payload || {}),
+          imageUrl: (m.payload?.imageUrl || '').startsWith('data:') ? '' : (m.payload?.imageUrl || ''),
+          coverImg: (m.payload?.coverImg || '').startsWith('data:') ? '' : (m.payload?.coverImg || '')
+        }
+      }));
+      await fetch(cfg.endpoint.replace(/\/$/, ''), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          circleCode: cfg.circleCode,
+          users: cleanUsers,
+          moments: cleanMoments
+        })
+      });
+    } catch (err) {
+      console.warn('Cloud push gagal:', err);
+    }
+  }
+
+  window.openSyncModal = function() {
+    const cfg = getSyncConfig();
+    document.getElementById('syncEndpointInput').value = cfg.endpoint;
+    document.getElementById('syncCircleCodeInput').value = cfg.circleCode;
+    document.getElementById('syncDeviceIdLabel').textContent = CURRENT_USER;
+    document.getElementById('syncConfigModal').classList.add('open');
+  };
+
+  document.getElementById('closeSyncModalBtn').addEventListener('click', () => {
+    document.getElementById('syncConfigModal').classList.remove('open');
   });
 
-  // 3. Global Interaction Handlers
-  window.openPhotoLightbox = function(imgUrl, caption = '', e) {
+  document.getElementById('syncConfigForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const endpoint = document.getElementById('syncEndpointInput').value.trim();
+    const circleCode = (document.getElementById('syncCircleCodeInput').value.trim() || DEFAULT_CIRCLE_CODE).toUpperCase();
+    localStorage.setItem('circle_sync_cfg_v1', JSON.stringify({ endpoint, circleCode }));
+    document.getElementById('syncConfigModal').classList.remove('open');
+    await pushCloudSync();
+    await pullCloudSync();
+  });
+
+  // Global Interaction Handlers
+  window.openPhotoLightbox = function(mediaUrl, caption = '', e, mediaKind = 'image') {
     if (e) e.stopPropagation();
     const lb = document.getElementById('photoLightbox');
+    const wrap = document.getElementById('lightboxMediaWrap');
     const lbImg = document.getElementById('lightboxImg');
     const lbCap = document.getElementById('lightboxCaption');
-    if (!lb || !lbImg) return;
-    lbImg.src = imgUrl;
+    if (!lb || !lbImg || !wrap) return;
+
+    const existingVideo = wrap.querySelector('video');
+    if (existingVideo) {
+      existingVideo.pause();
+      existingVideo.remove();
+    }
+
+    if (mediaKind === 'video') {
+      lbImg.style.display = 'none';
+      const videoEl = document.createElement('video');
+      videoEl.src = mediaUrl;
+      videoEl.controls = true;
+      videoEl.autoplay = true;
+      videoEl.playsInline = true;
+      wrap.insertBefore(videoEl, lbCap);
+    } else {
+      lbImg.style.display = 'block';
+      lbImg.src = mediaUrl;
+    }
+
     lbCap.textContent = caption || '';
     lbCap.style.display = caption ? 'block' : 'none';
     lb.classList.add('open');
@@ -2856,6 +2959,12 @@
 
   window.closePhotoLightbox = function() {
     const lb = document.getElementById('photoLightbox');
+    const wrap = document.getElementById('lightboxMediaWrap');
+    const existingVideo = wrap?.querySelector('video');
+    if (existingVideo) {
+      existingVideo.pause();
+      existingVideo.remove();
+    }
     if (lb) lb.classList.remove('open');
   };
 
@@ -2878,7 +2987,6 @@
     if (!input) return;
     const raw = input.value.trim();
     if (!raw) return;
-    // Ambil karakter emoji pertama dari keyboard HP
     const firstEmoji = Array.from(new Intl.Segmenter().segment(raw))[0]?.segment || raw;
     window.reactMoment(momentId, firstEmoji, e);
   };
@@ -2906,6 +3014,7 @@
     document.querySelectorAll('.path-popover.open').forEach(el => el.classList.remove('open'));
     saveState();
     renderTimeline();
+    pushCloudSync();
   };
 
   window.addComment = function(momentId, e) {
@@ -2926,6 +3035,16 @@
     document.querySelectorAll('.path-popover.open').forEach(el => el.classList.remove('open'));
     saveState();
     renderTimeline();
+    pushCloudSync();
+  };
+
+  window.deleteMoment = function(momentId, e) {
+    if (e) e.stopPropagation();
+    state.moments = state.moments.filter(m => m.id !== momentId);
+    saveState();
+    renderTimeline();
+    renderMomentsGrid();
+    pushCloudSync();
   };
 
   window.deleteMoment = function(momentId, e) {
@@ -2986,7 +3105,6 @@
       };
       wtMediaRecorder.start();
     } catch (err) {
-      // Fallback simulasi walkie-talkie jika izin mikrofon dibatasi browser
       wtMediaRecorder = null;
     }
 
@@ -3127,95 +3245,266 @@
         <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); min-width:32px; text-align:right;">0:${String(voiceObj.duration).padStart(2, '0')}</span>
       </div>`;
   }
+
+  // Spotify Preview & Synth Playback
   function stopSnippetPlayback() {
+    if (activeMusicAudio) {
+      activeMusicAudio.pause();
+      activeMusicAudio = null;
+    }
     if (playingMomentId) {
       const prevTimerEl = document.getElementById(`music-timer-${playingMomentId}`);
-      if (prevTimerEl) prevTimerEl.textContent = '▶ 0:15';
-      const prevLyricBar = document.getElementById(`music-lyrics-${playingMomentId}`);
-      if (prevLyricBar) {
-        prevLyricBar.classList.remove('active');
-        const defaultLyric = prevLyricBar.dataset.defaultLyric || 'Ketuk kartu lagu untuk memutar & melihat lirik berjalan';
-        prevLyricBar.innerHTML = `<span>🎵</span><span class="music-lyric-text">${defaultLyric}</span>`;
-      }
+      if (prevTimerEl) prevTimerEl.textContent = '0:15';
     }
     playingMomentId = null;
+    playingTrackKey = '';
     if (playTimer) clearTimeout(playTimer);
     if (musicCountdownInterval) clearInterval(musicCountdownInterval);
-    document.querySelectorAll('.music-inner-card').forEach(el => {
-      el.classList.remove('playing');
-    });
+    if (musicLyricInterval) clearInterval(musicLyricInterval);
+    document.querySelectorAll('.music-inner-card').forEach(el => el.classList.remove('playing'));
+    document.querySelectorAll('.album-track-row').forEach(el => el.classList.remove('playing'));
   }
 
-  window.toggleSnippetPlay = function(momentId, snippetId) {
-    if (playingMomentId === momentId) {
+  function getMomentLyrics(payload, snippetId) {
+    if (Array.isArray(payload.lyrics) && payload.lyrics.length > 0) return payload.lyrics;
+    const snip = SONG_SNIPPETS.find(s => s.id === snippetId || s.title === payload.title);
+    if (snip?.lyrics?.length) return snip.lyrics;
+    return [
+      `♪ ${payload.title || 'Lagu'} — ${payload.artist || 'Spotify'}...`,
+      `♪ Mendengarkan ${payload.title || 'lagu favorit'} di Circle...`
+    ];
+  }
+
+  window.toggleSnippetPlay = function(momentId, snippetId, trackIdx = -1, e) {
+    if (e) e.stopPropagation();
+    const m = state.moments.find(item => item.id === momentId);
+    const payload = m?.payload || {};
+    const trackObj = (trackIdx >= 0 && Array.isArray(payload.tracks) && payload.tracks[trackIdx])
+      ? payload.tracks[trackIdx]
+      : payload;
+
+    const currentKey = `${momentId}:${trackIdx}`;
+    if (playingMomentId === momentId && playingTrackKey === currentKey) {
       stopSnippetPlayback();
+      renderTimeline();
       return;
     }
+
     stopSnippetPlayback();
     playingMomentId = momentId;
+    playingTrackKey = currentKey;
 
-    const snippet = SONG_SNIPPETS.find(s => s.id === snippetId) || SONG_SNIPPETS[0];
-    const lyricsList = snippet.lyrics || ['♪ Memutar potongan lagu...'];
-
-    const cardBox = document.getElementById(`music-box-${momentId}`);
-    if (cardBox) {
-      cardBox.classList.add('playing');
-    }
-
-    const updateLyricLine = (elapsedSec) => {
-      const lyricBar = document.getElementById(`music-lyrics-${momentId}`);
-      if (!lyricBar) return;
-      lyricBar.classList.add('active');
-      const lineIdx = Math.min(lyricsList.length - 1, Math.floor((elapsedSec / 15) * lyricsList.length));
-      const currentLine = lyricsList[lineIdx];
-      if (lyricBar.dataset.currentLine !== currentLine) {
-        lyricBar.dataset.currentLine = currentLine;
-        lyricBar.innerHTML = `<span>🎶</span><span class="music-lyric-text">${escapeHtml(currentLine)}</span>`;
-      }
-    };
-
-    updateLyricLine(0);
-
+    const previewUrl = trackObj.previewUrl || payload.previewUrl || '';
+    const lyricsList = getMomentLyrics(payload, snippetId);
+    let lyricStep = 0;
     let remainingSec = 15;
     const timerEl = document.getElementById(`music-timer-${momentId}`);
     if (timerEl) timerEl.textContent = `0:${String(remainingSec).padStart(2, '0')}`;
+
+    if (previewUrl) {
+      activeMusicAudio = new Audio(previewUrl);
+      activeMusicAudio.onended = () => {
+        stopSnippetPlayback();
+        renderTimeline();
+      };
+      activeMusicAudio.play().catch(() => {});
+    } else {
+      const snip = SONG_SNIPPETS.find(s => s.id === snippetId) || SONG_SNIPPETS[0];
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const notes = snip.notes || [261.63, 329.63, 392.00, 329.63];
+        for (let i = 0; i < 16; i++) {
+          const freq = notes[i % notes.length];
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.35);
+          gain.gain.setValueAtTime(0.001, now + i * 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.35 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.35 + 0.33);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.35);
+          osc.stop(now + i * 0.35 + 0.34);
+        }
+      } catch (err) {}
+    }
+
+    musicLyricInterval = setInterval(() => {
+      lyricStep = (lyricStep + 1) % lyricsList.length;
+      const lyricEl = document.getElementById(`music-lyric-${momentId}`);
+      if (lyricEl) lyricEl.textContent = lyricsList[lyricStep];
+    }, 3200);
 
     musicCountdownInterval = setInterval(() => {
       remainingSec--;
       if (remainingSec <= 0) {
         stopSnippetPlayback();
+        renderTimeline();
         return;
       }
       const el = document.getElementById(`music-timer-${momentId}`);
       if (el) el.textContent = `0:${String(remainingSec).padStart(2, '0')}`;
-      updateLyricLine(15 - remainingSec);
     }, 1000);
 
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const now = audioCtx.currentTime;
-      const totalSteps = Math.floor(15 / 0.32);
-      for (let i = 0; i < totalSteps; i++) {
-        const freq = snippet.notes[i % snippet.notes.length];
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now + i * 0.32);
-        gain.gain.setValueAtTime(0.001, now + i * 0.32);
-        gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.32 + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.32 + 0.3);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + i * 0.32);
-        osc.stop(now + i * 0.32 + 0.31);
-      }
-      playTimer = setTimeout(stopSnippetPlayback, 15050);
-    } catch (e) {
-      playTimer = setTimeout(stopSnippetPlayback, 15050);
-    }
+    playTimer = setTimeout(() => {
+      stopSnippetPlayback();
+      renderTimeline();
+    }, 15500);
+
+    renderTimeline();
   };
 
-  // 5. Formatting & Filtering Helpers
+  // Spotify Search & Album Lookup Helpers
+  window.searchSpotifyCatalog = async function() {
+    const input = document.getElementById('spotifySearchInput');
+    const statusEl = document.getElementById('spotifySearchStatus');
+    const query = (input?.value || '').trim();
+    if (!query) {
+      spotifySearchResults = [...SONG_SNIPPETS];
+      renderSpotifyResults();
+      return;
+    }
+    if (statusEl) statusEl.textContent = '🔍 Mencari lagu di katalog Spotify...';
+
+    try {
+      const resp = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=12`);
+      const data = await resp.json();
+      const items = data.results || [];
+
+      spotifySearchResults = items.map(it => ({
+        id: String(it.trackId),
+        kind: 'track',
+        title: it.trackName || 'Lagu',
+        artist: it.artistName || 'Artis',
+        albumName: it.collectionName || '',
+        artwork: (it.artworkUrl100 || '').replace('100x100', '300x300') || SONG_SNIPPETS[0].artwork,
+        previewUrl: it.previewUrl || '',
+        spotifyUrl: it.trackViewUrl || `https://open.spotify.com/search/${encodeURIComponent((it.trackName || '') + ' ' + (it.artistName || ''))}`,
+        tracks: []
+      }));
+      if (statusEl) statusEl.textContent = spotifySearchResults.length ? '' : 'Tidak ditemukan hasil untuk kata kunci tersebut.';
+    } catch (err) {
+      if (statusEl) statusEl.textContent = '⚠️ Gagal memuat katalog online, gunakan preset atau link Spotify.';
+    }
+    renderSpotifyResults();
+  };
+
+  window.selectSpotifyResult = function(idx) {
+    const picked = spotifySearchResults[idx];
+    if (!picked) return;
+    selectedSpotifyItem = { ...picked };
+    renderSelectedSpotifyBanner();
+    renderSpotifyResults();
+  };
+
+  function renderSelectedSpotifyBanner() {
+    const bannerEl = document.getElementById('spotifySelectedBanner');
+    if (!bannerEl || !selectedSpotifyItem) return;
+    bannerEl.innerHTML = `
+      <img src="${escapeHtml(selectedSpotifyItem.artwork || SONG_SNIPPETS[0].artwork)}" alt="${escapeHtml(selectedSpotifyItem.title)}" />
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:0.72rem; font-weight:700; color:#1DB954;">🟢 Terpilih untuk dibagikan</div>
+        <div style="font-size:0.9rem; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px;">${escapeHtml(selectedSpotifyItem.title)}</div>
+        <div style="font-size:0.75rem; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(selectedSpotifyItem.artist)}</div>
+      </div>`;
+  }
+
+  function renderSpotifyResults() {
+    const el = document.getElementById('spotifySearchResults');
+    if (!el) return;
+    el.innerHTML = spotifySearchResults.map((item, idx) => {
+      const isSel = selectedSpotifyItem && selectedSpotifyItem.title === item.title && selectedSpotifyItem.artist === item.artist;
+      return `
+        <button type="button" class="spotify-result-card ${isSel ? 'selected' : ''}" onclick="selectSpotifyResult(${idx})">
+          <img src="${escapeHtml(item.artwork)}" alt="${escapeHtml(item.title)}" />
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.title)}</div>
+            <div style="font-size:0.73rem; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.artist)}</div>
+          </div>
+          <span class="spotify-pick-pill">🟢 Pilih</span>
+        </button>`;
+    }).join('');
+  }
+
+  window.parseSpotifyUrlInput = async function() {
+    const input = document.getElementById('spotifyUrlInput');
+    const statusEl = document.getElementById('spotifyLinkStatus');
+    const url = (input?.value || '').trim();
+    if (!url) return;
+    if (statusEl) statusEl.textContent = '⏳ Mengambil metadata Spotify...';
+    const isAlbum = url.includes('/album/');
+    let title = isAlbum ? 'Album Spotify' : 'Lagu Spotify';
+    let artist = 'Spotify';
+    let artwork = SONG_SNIPPETS[0].artwork;
+
+    try {
+      const resp = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`);
+      if (resp.ok) {
+        const data = await resp.json();
+        title = data.title || title;
+        artwork = data.thumbnail_url || artwork;
+      }
+    } catch (err) {}
+
+    selectedSpotifyItem = {
+      id: 'sp_' + Date.now(),
+      kind: isAlbum ? 'album' : 'track',
+      title,
+      artist,
+      albumName: isAlbum ? title : '',
+      artwork,
+      previewUrl: '',
+      spotifyUrl: url,
+      tracks: []
+    };
+    renderSelectedSpotifyBanner();
+    if (statusEl) statusEl.textContent = `✅ Terpilih: ${title}`;
+  };
+
+  window.switchMusicComposerMode = function(mode) {
+    musicComposerMode = mode;
+    renderMusicComposerBody();
+  };
+
+  function renderMusicComposerBody() {
+    formDynamicBody.innerHTML = `
+      <div class="spotify-selected-banner" id="spotifySelectedBanner"></div>
+      <div class="music-mode-tabs">
+        <button type="button" class="music-mode-tab ${musicComposerMode === 'track' ? 'active' : ''}" onclick="switchMusicComposerMode('track')">🔍 Cari Lagu / Artis</button>
+        <button type="button" class="music-mode-tab ${musicComposerMode === 'link' ? 'active' : ''}" onclick="switchMusicComposerMode('link')">🟢 Tempel Link Spotify</button>
+      </div>
+      ${musicComposerMode === 'link' ? `
+        <div class="field-group">
+          <div style="display:flex; gap:6px;">
+            <input type="url" class="input-box" id="spotifyUrlInput" placeholder="https://open.spotify.com/track/..." />
+            <button type="button" class="gmaps-mini-btn" style="flex:0 0 auto; padding:0 14px;" onclick="parseSpotifyUrlInput()">Ambil</button>
+          </div>
+          <div id="spotifyLinkStatus" style="font-size:0.72rem; color:var(--text-sub); margin-top:5px;"></div>
+        </div>
+      ` : `
+        <div class="field-group">
+          <div style="display:flex; gap:6px;">
+            <input type="text" class="input-box" id="spotifySearchInput" placeholder="Ketik judul lagu atau nama penyanyi..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); searchSpotifyCatalog(); }" />
+            <button type="button" class="gmaps-mini-btn" style="flex:0 0 auto; padding:0 16px;" onclick="searchSpotifyCatalog()">Cari</button>
+          </div>
+          <div id="spotifySearchStatus" style="font-size:0.72rem; color:var(--text-sub); margin-top:4px;"></div>
+          <div class="spotify-results-list" id="spotifySearchResults"></div>
+        </div>
+      `}
+      <div class="field-group">
+        <label>Catatan Perasaan</label>
+        <input type="text" class="input-box" id="fNote" placeholder="Cocok buat hujan sore ini..." />
+      </div>`;
+
+    renderSelectedSpotifyBanner();
+    if (musicComposerMode !== 'link') {
+      renderSpotifyResults();
+    }
+  }
+
+  // Formatting & Filtering Helpers
   function escapeHtml(str) {
     if (!str) return '';
     return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -3243,23 +3532,15 @@
     if (range === 'all') return true;
     const itemDate = new Date(iso);
     const now = new Date();
-    if (range === 'today') {
-      return toLocalDateStr(itemDate) === toLocalDateStr(now);
-    }
-    if (range === '7d') {
-      return (now - itemDate) <= 7 * 24 * 60 * 60 * 1000;
-    }
-    if (range === '30d') {
-      return (now - itemDate) <= 30 * 24 * 60 * 60 * 1000;
-    }
-    if (range === 'custom' && customDate) {
-      return toLocalDateStr(itemDate) === customDate;
-    }
+    if (range === 'today') return toLocalDateStr(itemDate) === toLocalDateStr(now);
+    if (range === '7d') return (now - itemDate) <= 7 * 24 * 60 * 60 * 1000;
+    if (range === '30d') return (now - itemDate) <= 30 * 24 * 60 * 60 * 1000;
+    if (range === 'custom' && customDate) return toLocalDateStr(itemDate) === customDate;
     return true;
   }
 
-  // 6. Render Timeline
-  function renderTimeline() {
+  // Render Timeline
+  async function renderTimeline() {
     const container = document.getElementById('timelineFeed');
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
 
@@ -3278,7 +3559,7 @@
       return;
     }
 
-    container.innerHTML = filtered.map(m => {
+    const cardsHtml = await Promise.all(filtered.map(async m => {
       const user = USERS[m.userId] || USERS.u1;
       const isPopoverOpen = openPopoverId === m.id;
       let topMediaHtml = '';
@@ -3286,36 +3567,55 @@
       let subnoteHtml = '';
 
       if (m.type === 'photo') {
-        topMediaHtml = `
-          <div class="card-media-top">
-            <img class="photo-card-img" src="${m.payload.imageUrl}" alt="Foto" onclick="openPhotoLightbox('${m.payload.imageUrl}', '${escapeHtml(m.payload.caption || '')}', event)" />
-          </div>`;
-        headlineHtml = `<strong>${user.name}</strong> membagikan foto`;
+        const media = await resolveMomentMedia(m.payload);
+        if (media.kind === 'video' && media.url) {
+          topMediaHtml = `
+            <div class="card-media-top">
+              <video class="video-card-player" src="${media.url}" controls playsinline preload="metadata"></video>
+            </div>`;
+        } else if (media.url) {
+          topMediaHtml = `
+            <div class="card-media-top">
+              <img class="photo-card-img" src="${media.url}" alt="Foto" onclick="openPhotoLightbox('${media.url}', '${escapeHtml(m.payload.caption || '')}', event, 'image')" />
+            </div>`;
+        }
+        headlineHtml = `<strong>${user.name}</strong> membagikan ${media.kind === 'video' ? 'video' : 'foto'}`;
         if (m.payload.caption) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.caption)}</div>`;
       } else if (m.type === 'location') {
         const hasCoords = typeof m.payload.lat === 'number' && typeof m.payload.lng === 'number';
+        const mapQuery = hasCoords
+          ? `loc:${m.payload.lat},${m.payload.lng}`
+          : encodeURIComponent(m.payload.place || 'Surabaya');
         const mapsUrl = m.payload.mapsUrl || (hasCoords
-          ? `https://www.google.com/maps?q=${m.payload.lat},${m.payload.lng}`
+          ? `https://www.google.com/maps/search/?api=1&query=${m.payload.lat},${m.payload.lng}`
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.payload.place || 'Surabaya')}`);
+        const embedUrl = `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`;
+        const hasCustomPhoto = Boolean(m.payload.hasCustomPhoto && m.payload.coverImg);
+        const centerPinSvg = `
+          <span class="map-center-pin-dot"></span>
+          <svg class="map-center-pin" viewBox="0 0 36 46" aria-hidden="true">
+            <path d="M18 1C9.16 1 2 8.16 2 17c0 11.25 16 27 16 27s16-15.75 16-27C34 8.16 26.84 1 18 1z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"/>
+            <circle cx="18" cy="17" r="6" fill="#8E110E"/>
+          </svg>`;
 
-        if (hasCoords) {
-          const embedUrl = `https://maps.google.com/maps?q=${m.payload.lat},${m.payload.lng}&z=16&output=embed`;
-          topMediaHtml = `
-            <div class="gmaps-card-embed">
-              <iframe src="${embedUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="gmaps-open-pill" onclick="event.stopPropagation()">
-                <span>📍</span><span>Buka Google Maps</span>
-              </a>
-            </div>`;
-        } else if (m.payload.coverImg) {
-          topMediaHtml = `
-            <div class="card-media-top">
-              <img class="photo-card-img" src="${m.payload.coverImg}" alt="Lokasi" onclick="openPhotoLightbox('${m.payload.coverImg}', '${escapeHtml(m.payload.place || '')}', event)" />
-            </div>`;
-        }
+        topMediaHtml = hasCustomPhoto
+          ? `
+          <div class="location-photo-wrap">
+            <img class="photo-card-img" src="${m.payload.coverImg}" alt="Lokasi" onclick="openPhotoLightbox('${m.payload.coverImg}', '${escapeHtml(m.payload.place || '')}', event)" />
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="gmaps-open-pill" onclick="event.stopPropagation()">
+              <span>📍</span><span>Google Maps</span>
+            </a>
+          </div>`
+          : `
+          <div class="location-photo-wrap">
+            <iframe class="location-map-embed" src="${embedUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta ${escapeHtml(m.payload.place || 'Lokasi')}"></iframe>
+            ${centerPinSvg}
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="gmaps-open-pill" onclick="event.stopPropagation()">
+              <span>📍</span><span>Buka Google Maps</span>
+            </a>
+          </div>`;
         headlineHtml = `<strong>${user.name}</strong> di <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--circle-red); text-decoration:none; font-weight:700;">${escapeHtml(m.payload.place)}</a>`;
-        const coordTag = hasCoords ? `<div style="font-size:0.71rem; color:var(--text-muted); margin-top:3px;">Titik GPS: ${m.payload.lat.toFixed(5)}, ${m.payload.lng.toFixed(5)}</div>` : '';
-        subnoteHtml = `${m.payload.note ? `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>` : ''}${coordTag}`;
+        if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
       } else if (m.type === 'sport') {
         topMediaHtml = `
           <div class="sport-box">
@@ -3341,29 +3641,50 @@
         if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
       } else if (m.type === 'music') {
         const isPlayingThis = playingMomentId === m.id;
-        const snipObj = SONG_SNIPPETS.find(s => s.id === m.payload.snippetId) || SONG_SNIPPETS[0];
-        const firstLyric = snipObj.lyrics?.[0] || '♪ Ketuk lagu untuk memutar lirik';
-        headlineHtml = `<strong>${user.name}</strong> mendengarkan`;
+        const isAlbum = m.payload.kind === 'album';
+        const spotifyUrl = m.payload.spotifyUrl || `https://open.spotify.com/search/${encodeURIComponent((m.payload.title || '') + ' ' + (m.payload.artist || ''))}`;
+        const tracks = Array.isArray(m.payload.tracks) ? m.payload.tracks : [];
+        const lyricsList = getMomentLyrics(m.payload, m.payload.snippetId || 's1');
+
+        const albumTracksHtml = isAlbum && tracks.length > 0
+          ? `<div class="album-tracklist-box">
+              <div style="font-size:0.7rem; font-weight:700; color:var(--text-sub); margin-bottom:4px;">Daftar Lagu Album (${tracks.length} lagu)</div>
+              ${tracks.slice(0, 8).map((t, idx) => {
+                const isRowPlaying = isPlayingThis && playingTrackKey === `${m.id}:${idx}`;
+                const min = Math.floor((t.durationMs || 0) / 60000);
+                const sec = String(Math.floor(((t.durationMs || 0) % 60000) / 1000)).padStart(2, '0');
+                return `
+                  <div class="album-track-row ${isRowPlaying ? 'playing' : ''}" onclick="toggleSnippetPlay('${m.id}', '${m.payload.snippetId || 's1'}', ${idx}, event)">
+                    <span>${isRowPlaying ? '▶' : (idx + 1) + '.'} ${escapeHtml(t.title)}</span>
+                    <span style="color:var(--text-muted); font-size:0.7rem;">${t.durationMs ? `${min}:${sec}` : 'Spotify'}</span>
+                  </div>`;
+              }).join('')}
+            </div>`
+          : '';
+
         topMediaHtml = `
           <div style="padding: 13px 15px 0;">
-            <div class="card-headline">${headlineHtml}</div>
-            <div class="music-inner-card ${isPlayingThis ? 'playing' : ''}" id="music-box-${m.id}" onclick="toggleSnippetPlay('${m.id}', '${m.payload.snippetId}')">
-              <div class="vinyl-disc"></div>
+            <div class="card-headline" style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span><strong>${user.name}</strong> ${isAlbum ? 'membagikan album' : 'mendengarkan'}</span>
+              <a href="${escapeHtml(spotifyUrl)}" target="_blank" rel="noopener noreferrer" class="spotify-badge-link" onclick="event.stopPropagation()">🟢 Spotify</a>
+            </div>
+            <div class="music-inner-card ${isPlayingThis ? 'playing' : ''}" id="music-box-${m.id}" onclick="toggleSnippetPlay('${m.id}', '${m.payload.snippetId || 's1'}', -1, event)">
+              <div class="vinyl-disc">
+                ${m.payload.artwork ? `<img src="${escapeHtml(m.payload.artwork)}" alt="${escapeHtml(m.payload.title)}" />` : ''}
+              </div>
               <div style="flex:1; min-width:0;">
-                <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">${escapeHtml(m.payload.title)}</div>
-                <div style="font-size:0.78rem; color:var(--text-sub); margin-top:2px;">${escapeHtml(m.payload.artist)}</div>
+                <div style="font-size:0.95rem; font-weight:700; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.payload.title)}</div>
+                <div style="font-size:0.78rem; color:var(--text-sub); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.payload.artist)}${m.payload.albumName && !isAlbum ? ` • ${escapeHtml(m.payload.albumName)}` : ''}</div>
               </div>
               <div class="music-right-meta">
-                <div class="music-soundbar">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <span id="music-timer-${m.id}" style="font-size:0.72rem; color:var(--text-muted); font-weight:700; font-variant-numeric: tabular-nums;">▶ 0:15</span>
+                <div class="music-soundbar"><span></span><span></span><span></span><span></span><span></span></div>
+                <span id="music-timer-${m.id}" style="font-size:0.72rem; color:var(--text-muted); font-weight:600; font-variant-numeric: tabular-nums;">0:15</span>
               </div>
             </div>
-            <div class="music-lyrics-bar ${isPlayingThis ? 'active' : ''}" id="music-lyrics-${m.id}" data-default-lyric="${escapeHtml(firstLyric)}">
-              <span>${isPlayingThis ? '🎶' : '🎵'}</span>
-              <span class="music-lyric-text">${escapeHtml(firstLyric)}</span>
+            <div class="music-lyric-inline ${isPlayingThis ? 'active' : ''}">
+              <span id="music-lyric-${m.id}">${escapeHtml(lyricsList[0])}</span>
             </div>
+            ${albumTracksHtml}
           </div>`;
         headlineHtml = '';
         if (m.payload.note) subnoteHtml = `<div class="card-subnote">${escapeHtml(m.payload.note)}</div>`;
@@ -3453,10 +3774,12 @@
             </div>
           </div>
         </article>`;
-    }).join('');
+    }));
+
+    container.innerHTML = cardsHtml.join('');
   }
 
-  // 7. Date Filter Pills & Custom Calendar Modal
+  // Date Filter Pills & Custom Calendar Modal
   const calendarModal = document.getElementById('calendarModal');
   const calBackdrop = document.getElementById('calBackdrop');
   const customDatePill = document.getElementById('customDatePill');
@@ -3594,7 +3917,7 @@
     });
   });
 
-  // 8. Swipeable Rotary Arc Menu (+)
+  // Classic Path Semicircle Arc Menu (+)
   const plusBtn = document.getElementById('plusBtn');
   const arcOverlay = document.getElementById('arcOverlay');
   const arcWheelZone = document.getElementById('arcWheelZone');
@@ -3609,13 +3932,13 @@
 
   function layoutArcItems(animate = true) {
     const count = arcItems.length;
-    const radiusX = 148;
-    const radiusY = 112;
-    const arcSpanDeg = 152;
+    const radiusX = 165;
+    const radiusY = 128;
+    const arcSpanDeg = 156;
     const stepDeg = arcSpanDeg / (count - 1);
 
     arcItems.forEach((item, idx) => {
-      const baseDeg = -76 + idx * stepDeg;
+      const baseDeg = -78 + idx * stepDeg;
       let currentDeg = baseDeg + wheelAngleOffset;
       while (currentDeg > 105) currentDeg -= (arcSpanDeg + stepDeg);
       while (currentDeg < -105) currentDeg += (arcSpanDeg + stepDeg);
@@ -3623,7 +3946,7 @@
       const rad = (currentDeg * Math.PI) / 180;
       const x = Math.sin(rad) * radiusX;
       const y = -Math.cos(rad) * radiusY;
-      const edgeFade = Math.abs(currentDeg) > 84 ? 0.35 : 1;
+      const edgeFade = Math.abs(currentDeg) > 86 ? 0.35 : 1;
 
       item.style.transition = animate ? 'transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s' : 'none';
       if (isArcOpen) {
@@ -3652,6 +3975,7 @@
 
   arcOverlay.addEventListener('click', () => {
     toggleArcMenu(false);
+    releaseLocationDraftPreview();
     composerModal.classList.remove('open');
     closeCalendarPopover();
     addFriendModal.classList.remove('open');
@@ -3706,29 +4030,59 @@
     });
   });
 
-  // 9. Composer Modal
+  // Composer Modal
   const composerModal = document.getElementById('composerModal');
   const formDynamicBody = document.getElementById('formDynamicBody');
   const modalTitle = document.getElementById('modalTitle');
 
-  document.getElementById('closeModalBtn').addEventListener('click', () => composerModal.classList.remove('open'));
+  document.getElementById('closeModalBtn').addEventListener('click', () => {
+    releaseLocationDraftPreview();
+    composerModal.classList.remove('open');
+  });
+
+  window.clearLocationPhotoDraft = function() {
+    releaseLocationDraftPreview();
+    const fileInput = document.getElementById('fLocPhoto');
+    if (fileInput) fileInput.value = '';
+    const previewWrap = document.getElementById('fLocPhotoPreviewWrap');
+    if (previewWrap) previewWrap.innerHTML = '';
+  };
 
   function updateLocationPickerPreview(lat, lng, labelText) {
     selectedLocationData = {
+      ...selectedLocationData,
       place: labelText,
       lat,
       lng,
-      mapsUrl: `https://www.google.com/maps?q=${lat},${lng}`
+      mapsUrl: `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
     };
     const frameEl = document.getElementById('gmapsPreviewFrame');
     const coordEl = document.getElementById('gmapsCoordStatus');
+    const openLinkEl = document.getElementById('gmapsDraftOpenLink');
+    const pinEl = document.getElementById('gmapsDraftPin');
     if (frameEl) {
-      frameEl.src = `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
+      frameEl.src = `https://maps.google.com/maps?q=loc:${lat},${lng}&z=17&output=embed`;
+    }
+    if (pinEl) {
+      pinEl.style.animation = 'none';
+      void pinEl.offsetWidth;
+      pinEl.style.animation = '';
+    }
+    if (openLinkEl) {
+      openLinkEl.href = selectedLocationData.mapsUrl;
     }
     if (coordEl) {
-      coordEl.textContent = `📍 Titik Google Maps: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      coordEl.textContent = `📍 Pin Lokasi Terkunci: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
     }
   }
+
+  window.pickLocationSearchResult = function(lat, lng, displayName) {
+    const placeInput = document.getElementById('fPlace');
+    const sugBox = document.getElementById('gmapsSuggestionsBox');
+    if (placeInput) placeInput.value = displayName;
+    if (sugBox) sugBox.innerHTML = '';
+    updateLocationPickerPreview(lat, lng, displayName);
+  };
 
   window.detectCurrentGPSLocation = function() {
     const statusEl = document.getElementById('gmapsCoordStatus');
@@ -3764,27 +4118,50 @@
   window.searchGoogleMapsPlace = async function() {
     const placeInput = document.getElementById('fPlace');
     const statusEl = document.getElementById('gmapsCoordStatus');
+    const frameEl = document.getElementById('gmapsPreviewFrame');
+    const openLinkEl = document.getElementById('gmapsDraftOpenLink');
+    const sugBox = document.getElementById('gmapsSuggestionsBox');
     const query = placeInput?.value.trim();
     if (!query) return;
+
+    const fallbackMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    if (frameEl) {
+      frameEl.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+    }
+    if (openLinkEl) {
+      openLinkEl.href = fallbackMapsUrl;
+    }
+    selectedLocationData = {
+      ...selectedLocationData,
+      place: query,
+      lat: null,
+      lng: null,
+      mapsUrl: fallbackMapsUrl
+    };
+
     if (statusEl) statusEl.textContent = `🔍 Mencari "${query}" di peta...`;
     try {
-      const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`);
+      const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=4`);
       const results = await resp.json();
       if (results && results.length > 0) {
         const lat = parseFloat(results[0].lat);
         const lng = parseFloat(results[0].lon);
         updateLocationPickerPreview(lat, lng, query);
+        if (sugBox) {
+          sugBox.innerHTML = results.map(r => {
+            const rLat = parseFloat(r.lat);
+            const rLng = parseFloat(r.lon);
+            const shortLabel = r.display_name.split(',').slice(0, 3).map(s => s.trim()).join(', ');
+            return `<button type="button" class="gmaps-suggestion-item" onclick="pickLocationSearchResult(${rLat}, ${rLng}, '${escapeHtml(shortLabel).replace(/'/g, "\\'")}')"><span>📍</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.display_name)}</span></button>`;
+          }).join('');
+        }
       } else {
-        if (statusEl) statusEl.textContent = '⚠️ Titik koordinat spesifik tidak ditemukan, tautan pencarian Google Maps tetap aktif.';
-        selectedLocationData = {
-          place: query,
-          lat: null,
-          lng: null,
-          mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
-        };
+        if (sugBox) sugBox.innerHTML = '';
+        if (statusEl) statusEl.textContent = `📍 Menampilkan "${query}" di Google Maps`;
       }
     } catch (e) {
-      if (statusEl) statusEl.textContent = '⚠️ Mode offline: menggunakan nama lokasi langsung.';
+      if (sugBox) sugBox.innerHTML = '';
+      if (statusEl) statusEl.textContent = `📍 Menampilkan "${query}" di Google Maps`;
     }
   };
 
@@ -3801,39 +4178,109 @@
           </div>
         </div>`;
     } else if (type === 'photo') {
-      modalTitle.textContent = '📷 Unggah Foto';
+      modalTitle.textContent = '📷 Unggah Foto / Video';
       formDynamicBody.innerHTML = `
         <div class="field-group">
-          <label>Pilih Foto</label>
-          <input type="file" class="input-box" id="fFile" accept="image/*" required />
+          <label>Pilih Foto atau Video</label>
+          <input type="file" class="input-box" id="fFile" accept="image/*,video/*" required />
+          <div id="fMediaPreviewWrap" style="margin-top:8px;"></div>
         </div>
         <div class="field-group">
           <label>Keterangan</label>
-          <input type="text" class="input-box" id="fCaption" placeholder="Cerita di balik foto ini..." />
+          <input type="text" class="input-box" id="fCaption" placeholder="Cerita di balik foto atau video ini..." />
         </div>`;
+
+      setTimeout(() => {
+        const fileInput = document.getElementById('fFile');
+        if (!fileInput) return;
+        fileInput.addEventListener('change', (ev) => {
+          const file = ev.target.files?.[0];
+          const previewWrap = document.getElementById('fMediaPreviewWrap');
+          if (!file || !previewWrap) return;
+          const previewUrl = URL.createObjectURL(file);
+          if (file.type.startsWith('video/')) {
+            previewWrap.innerHTML = `<video src="${previewUrl}" controls playsinline style="width:100%; max-height:200px; border-radius:12px; background:#000;"></video>`;
+          } else {
+            previewWrap.innerHTML = `<img src="${previewUrl}" alt="Pratinjau foto" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px;" />`;
+          }
+        });
+      }, 0);
     } else if (type === 'location') {
-      modalTitle.textContent = '📍 Check-in Titik Google Maps';
+      releaseLocationDraftPreview();
+      modalTitle.textContent = '📍 Check-in Lokasi';
       formDynamicBody.innerHTML = `
         <div class="field-group">
           <label>Nama Tempat / Alamat</label>
           <div style="display:flex; gap:6px;">
-            <input type="text" class="input-box" id="fPlace" value="${escapeHtml(selectedLocationData.place)}" placeholder="Misal: Tunjungan Plaza, Surabaya" required />
+            <input type="text" class="input-box" id="fPlace" value="${escapeHtml(selectedLocationData.place)}" placeholder="Misal: Tunjungan Plaza, Surabaya" onkeydown="if(event.key==='Enter'){ event.preventDefault(); searchGoogleMapsPlace(); }" required />
             <button type="button" class="gmaps-mini-btn" style="flex:0 0 auto; padding:0 12px;" onclick="searchGoogleMapsPlace()">🔍 Cari</button>
           </div>
+          <div id="gmapsSuggestionsBox" class="gmaps-suggestions-list"></div>
           <div class="gmaps-action-row">
             <button type="button" class="gmaps-mini-btn" onclick="detectCurrentGPSLocation()">🎯 Gunakan Titik GPS Saat Ini</button>
           </div>
           <div class="gmaps-picker-preview">
-            <iframe id="gmapsPreviewFrame" src="https://maps.google.com/maps?q=${selectedLocationData.lat || -7.2654},${selectedLocationData.lng || 112.7519}&z=16&output=embed" loading="lazy"></iframe>
+            <iframe id="gmapsPreviewFrame" src="https://maps.google.com/maps?q=loc:${selectedLocationData.lat || -7.2654},${selectedLocationData.lng || 112.7519}&z=17&output=embed" loading="lazy"></iframe>
+            <span class="map-center-pin-dot"></span>
+            <svg id="gmapsDraftPin" class="map-center-pin" viewBox="0 0 36 46" aria-hidden="true">
+              <path d="M18 1C9.16 1 2 8.16 2 17c0 11.25 16 27 16 27s16-15.75 16-27C34 8.16 26.84 1 18 1z" fill="#EA4335" stroke="#B31412" stroke-width="1.5"/>
+              <circle cx="18" cy="17" r="6" fill="#8E110E"/>
+            </svg>
+            <a id="gmapsDraftOpenLink" href="${escapeHtml(selectedLocationData.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="gmaps-open-pill">↗ Buka Maps</a>
           </div>
           <div id="gmapsCoordStatus" style="font-size:0.72rem; color:var(--text-sub); margin-top:5px;">
-            📍 Titik Google Maps: ${(selectedLocationData.lat || -7.2654).toFixed(5)}, ${(selectedLocationData.lng || 112.7519).toFixed(5)}
+            📍 Pin Lokasi Terkunci: ${(selectedLocationData.lat || -7.2654).toFixed(5)}, ${(selectedLocationData.lng || 112.7519).toFixed(5)}
           </div>
+        </div>
+        <div class="field-group">
+          <label>Foto Tempat (Opsional — dari galeri)</label>
+          <input type="file" class="input-box" id="fLocPhoto" accept="image/*" />
+          <div id="fLocPhotoPreviewWrap"></div>
         </div>
         <div class="field-group">
           <label>Catatan</label>
           <input type="text" class="input-box" id="fNote" placeholder="Lagi ngapain di sini?" />
         </div>`;
+
+      setTimeout(() => {
+        let locSearchDebounce = null;
+        const placeInputEl = document.getElementById('fPlace');
+        if (placeInputEl) {
+          placeInputEl.addEventListener('input', () => {
+            clearTimeout(locSearchDebounce);
+            locSearchDebounce = setTimeout(() => {
+              if (placeInputEl.value.trim().length >= 3) {
+                searchGoogleMapsPlace();
+              }
+            }, 650);
+          });
+        }
+
+        const locPhotoInput = document.getElementById('fLocPhoto');
+        if (!locPhotoInput) return;
+        locPhotoInput.addEventListener('change', async (ev) => {
+          const file = ev.target.files?.[0];
+          if (!file) return;
+          if (selectedLocationData.photoPreviewUrl) {
+            URL.revokeObjectURL(selectedLocationData.photoPreviewUrl);
+          }
+          const previewUrl = URL.createObjectURL(file);
+          selectedLocationData.photoPreviewUrl = previewUrl;
+          selectedLocationData.photoFileName = file.name;
+          const previewWrap = document.getElementById('fLocPhotoPreviewWrap');
+          if (previewWrap) {
+            previewWrap.innerHTML = `
+              <div class="loc-photo-preview-box">
+                <img src="${previewUrl}" alt="Pratinjau foto tempat" />
+              </div>
+              <div class="loc-photo-toolbar">
+                <span>📎 ${escapeHtml(file.name)}</span>
+                <button type="button" class="loc-clear-btn" onclick="clearLocationPhotoDraft()">Hapus foto</button>
+              </div>`;
+          }
+          selectedLocationData.photoDataUrl = await compressImageToDataUrl(file, 960, 0.8);
+        });
+      }, 0);
     } else if (type === 'sleep') {
       selectedSleep = 'sleep';
       modalTitle.textContent = '🌙 Status Tidur / Bangun';
@@ -3900,18 +4347,11 @@
           <input type="text" class="input-box" id="fGameNote" placeholder="Ajak teman lingkaran mabar..." />
         </div>`;
     } else if (type === 'music') {
-      modalTitle.textContent = '🎵 Bagikan Potongan Lagu';
-      formDynamicBody.innerHTML = `
-        <div class="field-group">
-          <label>Pilih Potongan Lagu (15 Detik + Lirik Berjalan)</label>
-          <select class="input-box" id="fSnippetSelect">
-            ${SONG_SNIPPETS.map(s => `<option value="${s.id}">${s.title} — ${s.artist} (${s.duration})</option>`).join('')}
-          </select>
-        </div>
-        <div class="field-group">
-          <label>Catatan Perasaan</label>
-          <input type="text" class="input-box" id="fNote" placeholder="Cocok buat hujan sore ini..." />
-        </div>`;
+      musicComposerMode = 'track';
+      spotifySearchResults = [...SONG_SNIPPETS];
+      selectedSpotifyItem = { ...SONG_SNIPPETS[0] };
+      modalTitle.textContent = '🎵 Musik & Spotify';
+      renderMusicComposerBody();
     } else if (type === 'voice') {
       wtDraftAudio = null;
       modalTitle.textContent = '🎙️ Walkie-Talkie Suara (Maks 30d)';
@@ -3957,17 +4397,37 @@
       payload = { text: document.getElementById('fText').value.trim() };
     } else if (activeMomentType === 'photo') {
       const file = document.getElementById('fFile').files[0];
-      const imageUrl = await compressImageToDataUrl(file, 1080, 0.84);
-      payload = { imageUrl, caption: document.getElementById('fCaption').value.trim() };
+      const isVideo = Boolean(file?.type?.startsWith('video/'));
+      const mediaId = 'med_' + Date.now();
+      if (file) {
+        await saveMediaBlob(mediaId, file, isVideo ? 'video' : 'image');
+        runtimeMediaUrls.set(mediaId, URL.createObjectURL(file));
+      }
+      const fallbackImageUrl = (!isVideo && file) ? await compressImageToDataUrl(file, 1080, 0.84) : '';
+      payload = {
+        mediaId,
+        mediaKind: isVideo ? 'video' : 'image',
+        imageUrl: fallbackImageUrl,
+        caption: document.getElementById('fCaption').value.trim()
+      };
     } else if (activeMomentType === 'location') {
       const typedPlace = document.getElementById('fPlace').value.trim();
+      const locFile = document.getElementById('fLocPhoto')?.files?.[0];
+      let locPhotoUrl = selectedLocationData.photoDataUrl;
+      if (locFile && !locPhotoUrl) {
+        locPhotoUrl = await compressImageToDataUrl(locFile, 960, 0.8);
+      }
+      const hasCustomPhoto = Boolean(locPhotoUrl);
       payload = {
         place: typedPlace,
         note: document.getElementById('fNote').value.trim(),
+        hasCustomPhoto,
+        coverImg: locPhotoUrl || '',
         lat: selectedLocationData.lat,
         lng: selectedLocationData.lng,
         mapsUrl: selectedLocationData.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(typedPlace)}`
       };
+      releaseLocationDraftPreview();
     } else if (activeMomentType === 'sleep') {
       payload = { status: selectedSleep, note: document.getElementById('fNote').value.trim() };
     } else if (activeMomentType === 'sport') {
@@ -3989,9 +4449,22 @@
         note: document.getElementById('fGameNote').value.trim()
       };
     } else if (activeMomentType === 'music') {
-      const snipId = document.getElementById('fSnippetSelect').value;
-      const snip = SONG_SNIPPETS.find(s => s.id === snipId) || SONG_SNIPPETS[0];
-      payload = { snippetId: snip.id, title: snip.title, artist: snip.artist, note: document.getElementById('fNote').value.trim() };
+      if (musicComposerMode === 'link' && document.getElementById('spotifyUrlInput')?.value.trim()) {
+        await parseSpotifyUrlInput();
+      }
+      const chosen = selectedSpotifyItem || SONG_SNIPPETS[0];
+      payload = {
+        snippetId: chosen.id || 's1',
+        kind: chosen.kind || (musicComposerMode === 'album' ? 'album' : 'track'),
+        title: chosen.title,
+        artist: chosen.artist,
+        albumName: chosen.albumName || '',
+        artwork: chosen.artwork || SONG_SNIPPETS[0].artwork,
+        previewUrl: chosen.previewUrl || '',
+        spotifyUrl: chosen.spotifyUrl || `https://open.spotify.com/search/${encodeURIComponent(chosen.title + ' ' + chosen.artist)}`,
+        tracks: chosen.kind === 'album' ? (albumTracklistDraft.length ? albumTracklistDraft : (chosen.tracks || [])) : [],
+        note: document.getElementById('fNote')?.value.trim() || ''
+      };
     } else if (activeMomentType === 'voice') {
       payload = wtDraftAudio || {
         audioDataUrl: null,
@@ -4014,11 +4487,12 @@
     saveState();
     composerModal.classList.remove('open');
     switchTab('timeline');
-    renderTimeline();
-    renderMomentsGrid();
+    await renderTimeline();
+    await renderMomentsGrid();
+    pushCloudSync();
   });
 
-  // 10. Navigation & Secondary Views
+  // Navigation & Secondary Views
   window.switchTab = function(tabName) {
     document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
     document.getElementById(`tab-${tabName}`).classList.add('active');
@@ -4097,7 +4571,6 @@
     }).join('');
   }
 
-  // Friend Profile Detail Modal
   const friendProfileModal = document.getElementById('friendProfileModal');
   const friendProfileContent = document.getElementById('friendProfileContent');
   let activeViewedFriendId = null;
@@ -4132,9 +4605,9 @@
       ? userMoments.slice(0, 3).map(m => {
           let desc = 'Membagikan momen';
           if (m.type === 'text') desc = `✍️ "${escapeHtml(m.payload.text)}"`;
-          else if (m.type === 'photo') desc = `📷 Foto${m.payload.caption ? ': ' + escapeHtml(m.payload.caption) : ''}`;
+          else if (m.type === 'photo') desc = `${m.payload.mediaKind === 'video' ? '🎥 Video' : '📷 Foto'}${m.payload.caption ? ': ' + escapeHtml(m.payload.caption) : ''}`;
           else if (m.type === 'location') desc = `📍 Check-in di ${escapeHtml(m.payload.place)}`;
-          else if (m.type === 'music') desc = `🎵 Mendengarkan ${escapeHtml(m.payload.title)} — ${escapeHtml(m.payload.artist)}`;
+          else if (m.type === 'music') desc = `🎵 ${m.payload.kind === 'album' ? 'Album' : 'Lagu'} ${escapeHtml(m.payload.title)} — ${escapeHtml(m.payload.artist)}`;
           else if (m.type === 'sport') desc = `${m.payload.icon} Olahraga ${escapeHtml(m.payload.sportName)} (${escapeHtml(m.payload.duration)})`;
           else if (m.type === 'game') desc = `${m.payload.icon} Bermain ${escapeHtml(m.payload.gameName)}`;
           else if (m.type === 'voice') desc = `🎙️ Mengirim pesan suara (${m.payload.duration} detik)`;
@@ -4185,7 +4658,6 @@
     friendProfileModal.classList.add('open');
   };
 
-  // Add & Remove Friend Handlers
   const addFriendModal = document.getElementById('addFriendModal');
 
   window.openAddFriendModal = function() {
@@ -4239,7 +4711,6 @@
     renderTimeline();
   };
 
-  // Profile & Wallpaper Customizer Handlers
   const profileCustomizeModal = document.getElementById('profileCustomizeModal');
   let draftAvatarUrl = '';
   let draftCoverUrl = '';
@@ -4275,7 +4746,7 @@
   };
 
   window.resetProfileAndCover = function() {
-    draftAvatarUrl = DEFAULT_USERS.u1.avatar;
+    draftAvatarUrl = DEFAULT_USERS[CURRENT_USER].avatar;
     draftCoverUrl = '';
     customCoverImage = '';
     localStorage.removeItem('circle_custom_cover_v1');
@@ -4304,7 +4775,7 @@
   document.getElementById('customCoverFile').addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await compressImageToDataUrl(file, 1080, 0.82);
+    const dataUrl = await compressImageToDataUrl(file, 850, 0.76);
     if (dataUrl) {
       draftCoverUrl = dataUrl;
       document.getElementById('previewCoverImg').src = dataUrl;
@@ -4315,11 +4786,19 @@
     e.preventDefault();
     if (draftAvatarUrl) {
       USERS[CURRENT_USER].avatar = draftAvatarUrl;
-      saveUsers();
+      try {
+        saveUsers();
+      } catch (err) {
+        console.warn('Penyimpanan avatar melebihi kuota lokal:', err);
+      }
     }
     if (draftCoverUrl) {
       customCoverImage = draftCoverUrl;
-      localStorage.setItem('circle_custom_cover_v1', customCoverImage);
+      try {
+        localStorage.setItem('circle_custom_cover_v1', customCoverImage);
+      } catch (err) {
+        console.warn('Penyimpanan sampul melebihi kuota lokal:', err);
+      }
     }
     applyCustomCoverAndAvatar();
     renderTimeline();
@@ -4327,14 +4806,22 @@
     profileCustomizeModal.classList.remove('open');
   });
 
-  function renderMomentsGrid() {
+  async function renderMomentsGrid() {
     const photos = state.moments.filter(m => m.type === 'photo' && passesDateRange(m.timestamp, momentsDateRange));
     const grid = document.getElementById('momentsGrid');
     if (photos.length === 0) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:0.84rem;">Belum ada foto pada filter ini.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted); font-size:0.84rem;">Belum ada foto atau video pada filter ini.</div>`;
       return;
     }
-    grid.innerHTML = photos.map(p => `<img src="${p.payload.imageUrl}" alt="Moment" onclick="openPhotoLightbox('${p.payload.imageUrl}', '${escapeHtml(p.payload.caption || '')}', event)" />`).join('');
+    const itemsHtml = await Promise.all(photos.map(async p => {
+      const media = await resolveMomentMedia(p.payload);
+      if (!media.url) return '';
+      if (media.kind === 'video') {
+        return `<video src="${media.url}" muted playsinline preload="metadata" onclick="openPhotoLightbox('${media.url}', '${escapeHtml(p.payload.caption || '')}', event, 'video')"></video>`;
+      }
+      return `<img src="${media.url}" alt="Moment" onclick="openPhotoLightbox('${media.url}', '${escapeHtml(p.payload.caption || '')}', event, 'image')" />`;
+    }));
+    grid.innerHTML = itemsHtml.join('');
   }
 
   document.getElementById('searchInput').addEventListener('input', renderTimeline);
@@ -4345,7 +4832,6 @@
     }
   });
 
-  // Simple Login & Logout Logic
   const loginScreen = document.getElementById('loginScreen');
   const loginForm = document.getElementById('loginForm');
   const loginNameInput = document.getElementById('loginNameInput');
@@ -4376,6 +4862,7 @@
     applyTheme();
     renderTimeline();
     renderFriends();
+    pushCloudSync();
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -4383,13 +4870,42 @@
     syncLoginState();
   });
 
-  // Boot
+  const THEME_MODES = ['auto', 'siang', 'sore', 'malam'];
+  let currentThemeSetting = localStorage.getItem('circle_theme_mode') || 'auto';
+
+  function applyTheme() {
+    const hour = new Date().getHours();
+    const resolvedTheme = currentThemeSetting === 'auto'
+      ? (hour >= 6 && hour < 15 ? 'siang' : hour >= 15 && hour < 18 ? 'sore' : 'malam')
+      : currentThemeSetting;
+    document.body.setAttribute('data-theme', resolvedTheme);
+
+    const iconEl = document.getElementById('themeIcon');
+    const labelEl = document.getElementById('themeLabel');
+    const greetEl = document.getElementById('greetingTitle');
+    if (iconEl) iconEl.textContent = resolvedTheme === 'siang' ? '☀️' : resolvedTheme === 'sore' ? '🌅' : '🌙';
+    if (labelEl) labelEl.textContent = currentThemeSetting === 'auto' ? `Auto (${resolvedTheme})` : resolvedTheme;
+    if (greetEl) {
+      const salutation = resolvedTheme === 'siang' ? 'Selamat Siang' : resolvedTheme === 'sore' ? 'Selamat Sore' : 'Selamat Malam';
+      greetEl.textContent = `${salutation}, ${USERS[CURRENT_USER]?.name || 'Kamu'}`;
+    }
+  }
+
+  document.getElementById('themeCycleBtn').addEventListener('click', () => {
+    currentThemeSetting = THEME_MODES[(THEME_MODES.indexOf(currentThemeSetting) + 1) % THEME_MODES.length];
+    localStorage.setItem('circle_theme_mode', currentThemeSetting);
+    applyTheme();
+    applyCustomCoverAndAvatar();
+  });
+
   updateFriendsCounters();
   applyCustomCoverAndAvatar();
   applyTheme();
   syncLoginState();
   renderTimeline();
   renderMomentsGrid();
+  pullCloudSync();
+  setInterval(pullCloudSync, 15000);
 </script>
 </body>
 </html>
